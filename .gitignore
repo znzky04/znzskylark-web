@@ -15,6 +15,7 @@ dist-ssr
 # Local rollback snapshots and visual QA artifacts are not application source.
 backups/
 .qa-screenshots/
+.vercel/
 
 # Editor directories and files
 .vscode/*
@@ -26,3 +27,5 @@ backups/
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
