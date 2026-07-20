@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local rollback snapshots and visual QA artifacts are not application source.
+backups/
+.qa-screenshots/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
