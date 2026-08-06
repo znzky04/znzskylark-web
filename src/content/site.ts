@@ -8,7 +8,10 @@ export const siteConfig = {
   },
   homeBackground: '/images/backgrounds/home-anime-sakura-v1.png',
   notesBackground: '/images/backgrounds/notes-school-sunset.png',
-  backgroundMusic: '/audio/site-theme.mp3',
+  backgroundMusic: [
+    { src: '/audio/site-theme.mp3', label: 'Cosmetic (Instrumental)' },
+    { src: '/audio/unwritten-in-the-stars-instrumental.mp3', label: '若能触及群星 (伴奏)' },
+  ],
   backgroundMusicPlaceholder: false,
   links: {
     github: 'https://github.com/znzky04',

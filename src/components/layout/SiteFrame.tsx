@@ -73,7 +73,7 @@ export function SiteFrame({ children }: PropsWithChildren) {
             <Mail size={16} /> 19962171153@163.com
           </a>
           <span className="inline-flex items-center gap-2 text-[var(--gold)]">
-            <Music2 size={16} /> Cosmetic (Instrumental)
+            <Music2 size={16} /> Background music
           </span>
         </div>
       </footer>

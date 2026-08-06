@@ -103,7 +103,7 @@ export function HeroSection() {
           <div className="interest-orbit-ring" />
           <div className="interest-orbit-core animate-slow-spin" />
           <div className="interest-orbit-halo" />
-          <AudioWaveCanvas source={siteConfig.backgroundMusic} />
+          <AudioWaveCanvas source={siteConfig.backgroundMusic[0].src} />
 
           {signalNodes.map(({ label, icon: Icon, color, className }) => (
           <motion.div
