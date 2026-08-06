@@ -43,7 +43,7 @@ export function NotesPortalSection() {
                 >
                   <span>{note.date.slice(5).replace('-', '.')}</span>
                   <h2>{note.title}</h2>
-                  <p>{note.summary}</p>
+                  {note.summary ? <p>{note.summary}</p> : null}
                   <ArrowUpRight size={19} />
                 </Link>
               </motion.div>

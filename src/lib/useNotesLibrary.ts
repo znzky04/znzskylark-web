@@ -31,7 +31,7 @@ function toLibraryNote(note: LocalNote): LibraryNote {
     source: 'local',
     date: note.updatedAt.slice(0, 10),
     categoryLabel: categoryLabel(note.category),
-    summary: note.plainText.slice(0, 92) || undefined,
+    summary: undefined,
   }
 }
 
@@ -41,7 +41,7 @@ function toCloudLibraryNote(note: CloudNote): CloudLibraryNote {
     source: 'cloud',
     date: note.updatedAt.slice(0, 10),
     categoryLabel: categoryLabel(note.category),
-    summary: note.plainText.slice(0, 92) || undefined,
+    summary: undefined,
   }
 }
 
