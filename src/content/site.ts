@@ -7,7 +7,7 @@ export const siteConfig = {
     socialPreview: '/brand/znzskylark-social-preview.png',
   },
   homeBackground: '/images/backgrounds/home-anime-sakura-v1.png',
-  notesBackground: '/images/backgrounds/notes-bg.png',
+  notesBackground: '/images/backgrounds/notes-school-sunset.png',
   backgroundMusic: '/audio/site-theme.mp3',
   backgroundMusicPlaceholder: false,
   links: {
