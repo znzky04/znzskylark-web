@@ -1,11 +1,6 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowDownRight, Sparkles } from 'lucide-react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react'
 import { projects } from '../../../content/projects'
-
-gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const projectVisuals = {
   'avatar-motion': '/images/larkhesia/archive-greenhouse-anime-v2.webp',
@@ -15,78 +10,135 @@ const projectVisuals = {
 } as const
 
 export function ProjectDeck() {
-  const sectionRef = useRef<HTMLElement | null>(null)
-  const trackRef = useRef<HTMLDivElement | null>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const pointerStartRef = useRef<number | null>(null)
+  const slideCount = projects.length + 1
 
-  useGSAP(() => {
-    const section = sectionRef.current
-    const track = trackRef.current
-    if (!section || !track) return
+  const moveTo = (index: number) => {
+    setActiveIndex(Math.min(Math.max(index, 0), slideCount - 1))
+  }
 
-    const media = gsap.matchMedia()
-    media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
-      const movement = gsap.to(track, {
-        x: () => -distance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${distance() * 1.08}`,
-          scrub: 0.85,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      })
-      return () => movement.kill()
-    })
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      moveTo(activeIndex - 1)
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      moveTo(activeIndex + 1)
+    }
+  }
 
-    return () => media.revert()
-  }, { scope: sectionRef })
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    pointerStartRef.current = event.clientX
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = pointerStartRef.current
+    pointerStartRef.current = null
+    if (start === null) return
+
+    const distance = event.clientX - start
+    if (Math.abs(distance) < 48) return
+    moveTo(activeIndex + (distance < 0 ? 1 : -1))
+  }
 
   return (
-    <section ref={sectionRef} id="projects" className="project-cinema" aria-labelledby="project-title">
+    <section id="projects" className="project-cinema" aria-labelledby="project-title">
       <header className="project-cinema__heading">
-        <span>SELECTED WORKS · 01—04</span>
+        <span>SELECTED WORKS · 01 / 04</span>
         <h2 id="project-title">项目章节</h2>
-        <ArrowDownRight aria-hidden="true" />
       </header>
 
-      <div ref={trackRef} className="project-cinema__track">
-        {projects.map((project, index) => {
-          const Icon = project.icon
-          return (
-            <article key={project.id} className={`project-film project-film--${index + 1}`}>
-              <div className="project-film__image" aria-hidden="true">
-                <img src={projectVisuals[project.id]} alt="" loading="lazy" />
-              </div>
-              <div className="project-film__wash" aria-hidden="true" />
-              <div className="project-film__index" aria-hidden="true">0{index + 1}</div>
+      <div
+        className="project-cinema__viewport"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => { pointerStartRef.current = null }}
+        aria-label="项目展映台，可使用左右方向键切换"
+      >
+        <div
+          className="project-cinema__track"
+          style={{ '--project-offset': `${activeIndex * -100}%` } as CSSProperties}
+        >
+          {projects.map((project, index) => {
+            const Icon = project.icon
+            return (
+              <article
+                key={project.id}
+                className={`project-film project-film--${index + 1}`}
+                aria-hidden={activeIndex !== index}
+              >
+                <div className="project-film__image" aria-hidden="true">
+                  <img src={projectVisuals[project.id]} alt="" loading="lazy" />
+                </div>
+                <div className="project-film__wash" aria-hidden="true" />
+                <div className="project-film__index" aria-hidden="true">0{index + 1}</div>
 
-              <div className="project-film__content">
-                <div className="project-film__icon"><Icon size={24} aria-hidden="true" /></div>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-                <strong>{project.highlight}</strong>
-                <ul aria-label="使用技术">
-                  {project.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
-                </ul>
-              </div>
-            </article>
-          )
-        })}
+                <div className="project-film__content">
+                  <div className="project-film__icon"><Icon size={24} aria-hidden="true" /></div>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <strong>{project.highlight}</strong>
+                  <ul aria-label="使用技术">
+                    {project.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
+                  </ul>
+                </div>
+              </article>
+            )
+          })}
 
-        <article className="project-film project-film--future" aria-label="未来项目位置">
-          <div className="project-film__future-orbit" aria-hidden="true"><span /><span /><span /></div>
-          <div className="project-film__content">
-            <div className="project-film__icon"><Sparkles size={24} aria-hidden="true" /></div>
-            <h3>下一段航迹</h3>
-            <p>未来项目将从这里继续生长。</p>
-            <strong>NEXT SIGNAL · OPEN</strong>
-          </div>
-        </article>
+          <article
+            className="project-film project-film--future"
+            aria-label="未来项目位置"
+            aria-hidden={activeIndex !== projects.length}
+          >
+            <div className="project-film__future-orbit" aria-hidden="true"><span /><span /><span /></div>
+            <div className="project-film__content">
+              <div className="project-film__icon"><Sparkles size={24} aria-hidden="true" /></div>
+              <h3>下一段航迹</h3>
+              <p>未来项目将从这里继续生长。</p>
+              <strong>NEXT SIGNAL · OPEN</strong>
+            </div>
+          </article>
+        </div>
       </div>
+
+      <nav className="project-cinema__navigation" aria-label="切换项目章节">
+        <div className="project-cinema__arrows">
+          <button type="button" onClick={() => moveTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label="上一章">
+            <ArrowLeft size={18} aria-hidden="true" />
+            <span>上一章</span>
+          </button>
+          <button type="button" onClick={() => moveTo(activeIndex + 1)} disabled={activeIndex === slideCount - 1} aria-label="下一章">
+            <span>下一章</span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="project-cinema__steps" aria-label="项目索引">
+          {Array.from({ length: slideCount }, (_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={activeIndex === index ? 'is-active' : ''}
+              aria-pressed={activeIndex === index}
+              aria-label={index < projects.length ? `查看项目 ${index + 1}` : '查看未来项目位置'}
+              onClick={() => moveTo(index)}
+            >
+              {String(index + 1).padStart(2, '0')}
+            </button>
+          ))}
+        </div>
+
+        <output className="project-cinema__position" aria-live="polite">
+          {String(activeIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
+        </output>
+      </nav>
     </section>
   )
 }

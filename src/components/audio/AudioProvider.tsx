@@ -16,6 +16,10 @@ export function AudioProvider({ children }: PropsWithChildren) {
   const [trackIndex, setTrackIndex] = useState(0)
   const track = siteConfig.backgroundMusic[trackIndex]
 
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = 0.34
+  }, [])
+
   const ensureGraph = async () => {
     const audio = audioRef.current
     if (!audio) return

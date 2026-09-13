@@ -26,7 +26,7 @@ export function SiteFrame({ children }: PropsWithChildren) {
               <img src="/brand/znz-cosmic-mark.svg" alt="" />
             </span>
             <span className="site-brand__word" aria-hidden="true">
-              <CommitGridWord text="ZNZ" />
+              <CommitGridWord text="ZNZSKYLARK" />
             </span>
           </Link>
 
