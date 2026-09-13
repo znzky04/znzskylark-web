@@ -31,7 +31,7 @@ export function NavDock({ items }: NavDockProps) {
       onMouseMove={(event) => mouseX.set(event.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       role="toolbar"
-      aria-label="Primary navigation"
+      aria-label="主导航"
     >
       {items.map((item) => {
         const active = item.to ? location.pathname === item.to || (item.to === '/notes' && location.pathname.startsWith('/notes')) : false

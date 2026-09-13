@@ -21,7 +21,7 @@ export function NotesHome() {
       <section className="mx-auto max-w-6xl min-w-0">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="notes-library__masthead">
           <div>
-            <p>ENZE'S NOTEBOOK</p>
+            <p>RECORD / SPACE</p>
             <h1>记录空间</h1>
           </div>
           <Link to="/notes/new" className="notes-new-entry"><Plus size={17} />新记录</Link>
@@ -42,7 +42,7 @@ export function NotesHome() {
           <aside className="space-y-5">
             <div className="notes-ink-panel rounded-[26px] p-6">
               <p className="mb-4 flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[var(--gold)]"><PenLine size={15} />写作入口</p>
-              <p className="leading-8 text-[var(--muted)]">选好分类后就直接写。标题、正文和图片会自动保存在当前浏览器。</p>
+              <p className="leading-8 text-[var(--muted)]">选好分类后直接写。内容会先保留本地副本，作者登录后同步到云端。</p>
             </div>
             <div className="notes-paper rounded-[26px] p-6">
               <p className="mb-4 flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[#9a6514]"><BookOpen size={15} />分类</p>

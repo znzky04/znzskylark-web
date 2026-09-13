@@ -1,24 +1,28 @@
-import { Code2, Mail } from 'lucide-react'
+import { Code2, Mail, RadioTower } from 'lucide-react'
 import { siteConfig } from '../../../content/site'
 
 export function ContactSection() {
   return (
-    <section className="px-5 py-14">
-      <div className="mx-auto grid max-w-7xl gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <p className="text-sm uppercase tracking-[0.24em] text-[var(--gold)]">Contact</p>
-          <h2 className="balanced mt-4 max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.045em] sm:text-6xl">
-            后续内容会继续长在这个系统里。
-          </h2>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <a className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 font-semibold text-[#071316]" href={siteConfig.links.github}>
-            <Code2 size={18} /> GitHub
-          </a>
-          <a className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-5 py-3 font-semibold text-[var(--ink)] transition hover:border-[var(--gold)]" href={siteConfig.links.email}>
-            <Mail size={18} /> 19962171153@163.com
-          </a>
-        </div>
+    <section className="signal-terminus" aria-labelledby="contact-title">
+      <div className="signal-terminus__radar" aria-hidden="true">
+        <span /><span /><span /><i />
+      </div>
+      <div className="signal-terminus__copy">
+        <RadioTower size={24} aria-hidden="true" />
+        <span>SIGNAL CHANNEL · OPEN</span>
+        <h2 id="contact-title">保持联络</h2>
+      </div>
+      <div className="signal-terminus__links">
+        <a href={siteConfig.links.github} target="_blank" rel="noreferrer" data-magnetic>
+          <Code2 size={19} aria-hidden="true" />
+          <span>GitHub</span>
+          <strong>查看代码与项目</strong>
+        </a>
+        <a href={siteConfig.links.email} data-magnetic>
+          <Mail size={19} aria-hidden="true" />
+          <span>Email</span>
+          <strong>19962171153@163.com</strong>
+        </a>
       </div>
     </section>
   )

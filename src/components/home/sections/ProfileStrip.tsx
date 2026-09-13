@@ -1,71 +1,92 @@
-import { GraduationCap, Languages, MapPin, Radar } from 'lucide-react'
 import { motion } from 'motion/react'
+import type { CSSProperties } from 'react'
+import { GraduationCap, Languages, MapPin, Orbit, Sparkles } from 'lucide-react'
 import { profile } from '../../../content/profile'
-import { FaultText } from '../../ui/FaultText'
-import { HolographicPanel } from '../../ui/HolographicPanel'
+import { projects } from '../../../content/projects'
 
 const identityRows = [
   { icon: MapPin, label: '学校', value: profile.school },
   { icon: GraduationCap, label: '专业', value: profile.major },
+  { icon: Orbit, label: '毕业', value: profile.graduation },
   { icon: Languages, label: '语言', value: profile.ielts },
-  { icon: Radar, label: '方向', value: profile.focus.join(' / ') },
-]
+] as const
+
+const skills = [...new Set(projects.flatMap((project) => [...project.keywords]))]
 
 export function ProfileStrip() {
   return (
-    <section id="profile" className="relative px-5 py-16">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.62fr_1fr] lg:items-start">
-        <motion.div
-          initial={{ opacity: 0, x: -28 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-120px' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="sticky top-28 hidden lg:block"
-        >
-          <p className="profile-signal-kicker">identity track</p>
-          <h2 className="profile-signal-title">
-            <FaultText>Profile Signal</FaultText>
-          </h2>
-        </motion.div>
+    <section id="profile" className="profile-atlas" aria-labelledby="profile-title">
+      <div className="profile-atlas__backdrop" aria-hidden="true">
+        <img src="/images/larkhesia/profile-anime-v2.webp" alt="" loading="lazy" />
+      </div>
+      <div className="profile-atlas__veil" aria-hidden="true" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 32, scale: 0.985 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: '-120px' }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      <div className="profile-atlas__inner">
+        <motion.header
+          className="profile-atlas__heading"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-15%' }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <HolographicPanel className="stage-frame profile-panel overflow-hidden rounded-[34px]">
-            <div className="system-scanline opacity-20" />
-            <div className="grid border-b border-[var(--line)] text-sm text-[var(--muted)] sm:grid-cols-3">
-              <p className="border-b border-[var(--line)] px-6 py-5 sm:border-b-0 sm:border-r">Identity file</p>
-              <p className="border-b border-[var(--line)] px-6 py-5 sm:border-b-0 sm:border-r">Readable, not resume-heavy</p>
-              <p className="px-6 py-5">Signal active</p>
-            </div>
+          <span>IDENTITY CONSTELLATION</span>
+          <h2 id="profile-title">{profile.name}</h2>
+          <p>{profile.intro}</p>
+        </motion.header>
 
-            <div>
-              {identityRows.map(({ icon: Icon, label, value }, index) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, x: 24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  whileHover={{ x: 8, backgroundColor: 'rgba(255,255,255,0.075)' }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="project-row profile-row grid gap-4 px-6 py-6 sm:grid-cols-[80px_56px_1fr] sm:items-center"
-                >
-                  <span className="text-sm text-[rgba(255,247,232,0.48)]">0{index + 1}</span>
-                  <span className="profile-icon grid h-12 w-12 place-items-center rounded-full bg-white/7 text-[var(--gold)]">
-                    <Icon size={20} />
-                  </span>
-                  <div>
-                    <p className="text-sm text-[var(--muted)]">{label}</p>
-                    <p className="mt-1 text-xl font-black leading-tight">{value}</p>
-                  </div>
-                </motion.div>
+        <div className="profile-atlas__map">
+          <div className="profile-atlas__orbit">
+            <span /><span /><span />
+            <i />
+
+            <motion.div
+              className="profile-atlas__focus"
+              initial={{ opacity: 0, scale: 0.88 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: '-12%' }}
+              transition={{ duration: 0.74, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Sparkles size={22} aria-hidden="true" />
+              {profile.focus.map((item, index) => (
+                <span key={item} style={{ '--focus-index': index } as CSSProperties}>{item}</span>
               ))}
-            </div>
-          </HolographicPanel>
-        </motion.div>
+            </motion.div>
+          </div>
+
+          <div className="profile-atlas__identity">
+            {identityRows.map(({ icon: Icon, label, value }, index) => (
+              <motion.div
+                key={label}
+                className="profile-atlas__row"
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-10%' }}
+                transition={{ duration: 0.58, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <span className="profile-atlas__row-index">0{index + 1}</span>
+                <Icon size={20} aria-hidden="true" />
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="profile-atlas__skills" aria-label="项目技能">
+            {skills.map((skill, index) => (
+              <motion.span
+                key={skill}
+                className="profile-atlas__skill"
+                style={{ '--skill-index': index } as CSSProperties}
+                initial={{ opacity: 0, scale: 0.4 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.42, delay: 0.12 + index * 0.035 }}
+              >
+                {skill}
+              </motion.span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

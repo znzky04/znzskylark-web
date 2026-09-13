@@ -203,7 +203,7 @@ export function NoteEditorPage() {
             placeholder="写下一个标题"
             aria-label="文章标题"
           />
-          <p className="mt-3 text-sm text-[#737987]">创建时间会自动记录，内容只保存在当前浏览器。</p>
+          <p className="mt-3 text-sm text-[#737987]">创建时间会自动记录；保存时保留本地副本，作者登录后同步到云端。</p>
 
           <div className="notes-editor-tools mt-8" aria-label="编辑工具">
             <button type="button" onClick={() => editor?.chain().focus().toggleBold().run()} className={editor?.isActive('bold') ? 'is-active' : ''} aria-label="加粗"><Bold size={17} /></button>

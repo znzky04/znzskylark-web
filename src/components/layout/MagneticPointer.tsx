@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const targetSelector = 'a, button'
+const targetSelector = '[data-magnetic], .nav-dock__link, .audio-control button'
 
 export function MagneticPointer() {
   const pointerRef = useRef<HTMLDivElement | null>(null)
