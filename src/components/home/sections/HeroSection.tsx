@@ -94,7 +94,11 @@ export function HeroSection({ entered }: { entered: boolean }) {
       style={{ '--pointer-x': '0', '--pointer-y': '0' } as CSSProperties}
     >
       <div className="hero-scene__backdrop" aria-hidden="true">
-        <img src="/images/larkhesia/hero-city.webp" alt="" fetchPriority="high" />
+        <div className="alche-light-field">
+          <div className="alche-rotating-letter">Z</div>
+        </div>
+        <div className="alche-spectrum-field" />
+        <div className="alche-noise-veil" />
       </div>
       <div className="hero-scene__atmosphere" aria-hidden="true" />
       <div ref={lightTideRef} className="hero-scene__light-tide" aria-hidden="true" />

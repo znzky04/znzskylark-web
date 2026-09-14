@@ -31,6 +31,10 @@ export function VisualArchive() {
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
+    if (event.target instanceof Element && event.target.closest('button')) {
+      dragStart.current = null
+      return
+    }
     dragStart.current = event.clientX
     event.currentTarget.setPointerCapture(event.pointerId)
   }
