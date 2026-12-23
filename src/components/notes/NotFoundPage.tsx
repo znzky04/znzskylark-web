@@ -1,16 +1,6 @@
 import { Link } from 'react-router-dom'
-
+import { ArrowLeft } from 'lucide-react'
+import { PageMetadata } from '../layout/RouteMetadata'
 export function NotFoundPage() {
-  return (
-    <main className="relative z-10 grid min-h-screen place-items-center px-5 pt-24">
-      <div className="vn-panel max-w-lg rounded-[32px] p-8 text-center">
-        <p className="fine-label">404</p>
-        <h1 className="mt-4 text-4xl font-black">这个入口暂时不存在</h1>
-        <p className="mt-4 text-[var(--muted)]">可能是文章路径、分类或页面地址写错了。</p>
-        <Link className="mt-8 inline-flex rounded-full bg-[var(--ink)] px-5 py-3 font-semibold text-[#071316]" to="/">
-          回到首页
-        </Link>
-      </div>
-    </main>
-  )
+  return <main className="not-found page-width"><PageMetadata title="页面未找到" robots="noindex, follow" /><p>404</p><h1>这里还没有故事。</h1><p>这个页面可能已经移动，或者地址输入有误。</p><Link className="action-button" reloadDocument to="/"><ArrowLeft size={18} />回到首页</Link></main>
 }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>惠 · ZNZSKYLARK</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="casting.css">
+</head>
+<body data-series="portrait">
+<header>
+  <button id="leave">←　回到首页</button>
+  <nav aria-label="切换惠的形象">
+    <button data-series="portrait" aria-pressed="true">半身立绘</button>
+    <button data-series="cover" aria-pressed="false">唱片封面</button>
+  </nav>
+  <span class="label">Skylark <i>presents</i></span>
+</header>
+<main>
+  <div class="spot" aria-hidden="true"><i></i></div>
+  <div class="word" aria-hidden="true">Megumi</div>
+  <section class="story">
+    <div class="mark"><span>Megumi</span> <i>/</i> Skylark</div>
+    <h1>惠</h1>
+    <p>我是周恩泽的站宠。</p>
+  </section>
+  <button id="art" aria-label="看近景">
+    <span class="paper">
+      <img alt="金发蓝挑染，戴着红耳麦的惠" id="still" draggable="false" src="assets/hui-cf.webp">
+      <canvas hidden width="1088" height="1344" aria-hidden="true"></canvas>
+    </span>
+  </button>
+  <div class="takes" role="group" aria-label="切换惠的立绘">
+    <button data-take="0" aria-label="A · 我在听" aria-pressed="false"><span><img src="assets/hui-af.webp" alt=""></span>A</button>
+    <button data-take="1" aria-label="B · 靠近一点" aria-pressed="false"><span><img src="assets/hui-bf.webp" alt=""></span>B</button>
+    <button data-take="2" aria-label="C · 回头见" aria-pressed="true"><span><img src="assets/hui-cf.webp" alt=""></span>C</button>
+  </div>
+  <button id="flip" aria-label="切换到唱片封面">
+    <span><img src="assets/hui-a.webp" alt="" draggable="false" id="other"></span>
+    <b>⇄</b>
+  </button>
+  <section id="notes">
+    <div class="take"><i></i><span id="status" role="status">准备试镜</span></div>
+    <h2 id="title">回头见</h2>
+    <p class="hello">我是周恩泽的站宠。</p>
+    <p id="note"></p>
+    <div class="actions">
+      <button id="zoom">看近景</button>
+      <button id="motion" hidden>暂停动作</button>
+      <button id="smile" hidden>眨眨眼</button>
+    </div>
+  </section>
+</main>
+<footer><span>Side B</span><span class="groove" aria-hidden="true"></span><span>Megumi &amp; Skylark</span></footer>
+<script src="edition.js"></script>
+<script src="hui-render.js"></script>
+<script src="casting.js"></script>
+</body>
+</html>

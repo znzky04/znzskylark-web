@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>周恩泽 · 三种首页</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100vh;height:100dvh;background:#101114;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr);font:13px system-ui,"Microsoft YaHei",sans-serif}
+    header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:48px;padding:env(safe-area-inset-top) max(18px,2.2vw) 0}
+    b{font:600 11px/1.2 system-ui;letter-spacing:.18em;white-space:nowrap}
+    b span{font-weight:400;letter-spacing:.05em;margin-left:14px;color:#b9bec8}
+    nav{display:flex;align-self:stretch}
+    a{color:#c3c6cf;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+    a:focus-visible{outline:2px solid white;outline-offset:-3px}
+    nav a{position:relative;padding:0 clamp(14px,2vw,34px);letter-spacing:.05em}
+    nav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--key)}
+    nav a::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--key);transform:scaleX(0);transition:transform .22s ease}
+    a:hover,nav a[aria-current]{color:#fff;background:#ffffff0a}
+    a[aria-current]::after{transform:scaleX(1)}
+    #pop{justify-self:end;padding:8px;letter-spacing:.04em;font-size:12px}
+    iframe{display:block;width:100%;height:100%;border:0}
+    @media(max-width:840px){header{grid-template-columns:1fr auto;padding:env(safe-area-inset-top) 6px 0;min-height:41px}b{display:none}nav{justify-content:space-around}nav a{padding-inline:9px;font-size:12px;gap:6px}#pop span{display:none}}
+    @media(max-height:450px){header{min-height:32px} #pop{padding:4px}}
+    @media(max-width:340px){nav a{padding-inline:6px}}
+    @media(prefers-reduced-motion:reduce){*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <b>ZNZSKYLARK<span>首页选稿</span></b>
+    <nav aria-label="选择首页">
+      <a href="#sky" style="--key:#74bcff">云雀来信</a>
+      <a href="#tape" style="--key:#ff7d54">午后磁带</a>
+      <a href="#prism" style="--key:linear-gradient(115deg,#f445da,#806bff,#49fbdb)">折光</a>
+    </nav>
+    <a id="pop" href="sky.html" target="_blank" rel="noopener" aria-label="在新标签页单独打开当前首页"><span>单独打开</span>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 18 18" aria-hidden="true"><path d="M8 4H3v11h11v-5M9 9l7-7m-6 0h6v6"/></svg>
+    </a>
+  </header>
+  <iframe title="首页预览" allow="autoplay"></iframe>
+  <script>
+    const links=[...document.querySelectorAll('nav a')];
+    const view=document.querySelector('iframe');
+    function select() {
+      const current=links.find(a=>a.hash===location.hash)||links[0];
+      links.forEach(a=>{
+        if(a===current) a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
+      view.title=current.textContent+' · 周恩泽';
+      document.title=view.title+' · 选稿';
+      const src=current.hash.slice(1)+'.html';
+      document.getElementById('pop').href=src;
+      view.src=src;
+    }
+    addEventListener('hashchange',select);
+    select();
+  </script>
+</body>
+</html>

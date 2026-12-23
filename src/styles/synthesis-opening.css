@@ -1,0 +1,153 @@
+.syo {
+  --syo-night: #101228;
+  --syo-paper: #f3f1e8;
+  --syo-lime: #e7fa76;
+  --syo-gutter: clamp(24px, 5vw, 92px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--syo-paper);
+  background: var(--syo-night);
+}
+
+.syo-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 72px);
+  min-height: clamp(570px, calc(94svh - 68px), 850px);
+  max-width: 1920px;
+  margin-inline: auto;
+  padding: clamp(36px, 4.7vw, 80px) var(--syo-gutter) clamp(28px, 3.2vw, 52px);
+}
+
+.syo-iris {
+  position: absolute;
+  z-index: 1;
+  inset: 0 1% auto auto;
+  width: 63%;
+  height: 88%;
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+}
+
+.syo-intro, .syo-bottom { position: relative; z-index: 2; pointer-events: none; }
+.syo-byline {
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  font-size: 15px;
+  font-weight: 680;
+  letter-spacing: .08em;
+}
+.syo-byline i { width: 25px; height: 2px; background: #ff806b; }
+.syo-byline span {
+  margin-left: .15em;
+  color: #b4b8d0;
+  font: 500 11px/1.2 Manrope, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.syo h1 {
+  width: fit-content;
+  margin-top: clamp(19px, 2.4vw, 39px);
+  font: 700 clamp(137px, min(16.8vw, 26svh), 255px)/.77 'Barlow Condensed', Impact, sans-serif;
+  letter-spacing: -.04em;
+}
+.syo h1 span {
+  display: block;
+  width: fit-content;
+  transform: scaleX(1.12);
+  transform-origin: left center;
+}
+.syo h1 span + span {
+  margin-top: .075em;
+  margin-left: .34em;
+  color: var(--syo-lime);
+  transform: skewX(-10deg) scaleX(1.13);
+}
+.syo-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 26px;
+}
+.syo-copy p { color: #d9dae4; font-size: clamp(14px, 1.13vw, 18px); line-height: 1.7; }
+.syo-links { display: flex; align-items: center; gap: 24px; margin-top: 18px; }
+.syo-links a, .syo-instrument button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  pointer-events: auto;
+}
+.syo-links a { gap: 10px; font-size: 13px; font-weight: 700; }
+.syo-links a:first-child {
+  padding: 0 17px;
+  color: #101228;
+  background: var(--syo-lime);
+  border: 1px solid var(--syo-lime);
+}
+.syo-links a:last-child { text-decoration: underline; text-underline-offset: 5px; }
+.syo-instrument { flex: none; margin-right: 13%; text-align: right; }
+.syo-instrument p { margin-bottom: 7px; color: #c4c7dd; font-size: 11px; letter-spacing: .04em; }
+.syo-touch-hint { display: none; }
+.syo-instrument > div { display: flex; gap: 4px; justify-content: flex-end; }
+.syo-instrument button {
+  min-width: 53px;
+  padding-inline: 10px;
+  border: 1px solid #67697d;
+  background: #101228;
+  color: #d5d7e5;
+  font-size: 12px;
+}
+.syo-instrument button[aria-pressed="true"] {
+  background: #e8e8ed;
+  border-color: #e8e8ed;
+  color: #14162b;
+  font-weight: 750;
+}
+.syo-instrument button.syo-pause { min-width: 44px; margin-left: 4px; }
+.syo :is(a, button):focus-visible { outline: 3px solid #ff9d90; outline-offset: 3px; }
+.syo :is(a, button):active { filter: brightness(.84); }
+@media (hover: hover) {
+  .syo-links a:first-child:hover { background: #f8ffbe; }
+  .syo-links a:last-child:hover { color: var(--syo-lime); }
+  .syo-instrument button:hover { border-color: var(--syo-lime); }
+}
+@media (pointer: coarse) {
+  .syo-mouse-hint { display: none; }
+  .syo-touch-hint { display: inline; }
+  .syo-iris { cursor: default; }
+}
+@media (max-width: 740px) {
+  .syo { --syo-gutter: clamp(20px, 5.5vw, 34px); }
+  .syo-poster {
+    min-height: auto;
+    gap: 0;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  .syo-iris {
+    top: clamp(172px, 35vw, 240px);
+    right: -3%;
+    width: 77%;
+    height: clamp(210px, 54vw, 330px);
+  }
+  .syo-intro { min-height: clamp(340px, 79vw, 535px); }
+  .syo-byline { font-size: 13px; }
+  .syo-byline span { font-size: 10px; }
+  .syo h1 { font-size: clamp(91px, 21.7vw, 150px); margin-top: 19px; }
+  .syo h1 span + span { margin-left: .18em; }
+  .syo-bottom { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .syo-copy p { font-size: 14px; }
+  .syo-links { margin-top: 13px; }
+  .syo-instrument { display: flex; align-items: center; justify-content: space-between; gap: 15px; width: 100%; margin-right: 0; }
+  .syo-instrument p { margin: 0; text-align: left; }
+}
+@media (max-width: 350px) {
+  .syo { --syo-gutter: 16px; }
+  .syo-instrument { gap: 6px; }
+  .syo-instrument button { min-width: 46px; }
+}

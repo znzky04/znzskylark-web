@@ -1,0 +1,232 @@
+.fusion-page { --fusion-bg: #0b1023; --fusion-blue: #446bff; --fusion-mint: #bce9da; --fusion-white: #edf2f2; --fusion-muted: #afb9ce; --fusion-line: #35405b; background: var(--fusion-bg); color: var(--fusion-white); font-family: 'Manrope', 'Noto Sans SC Variable', sans-serif; overflow: clip; color-scheme: dark; }
+.fusion-page ::selection { background: var(--fusion-mint); color: var(--fusion-bg); }
+.fusion-page :focus-visible { outline: 2px solid #ff9c8f; outline-offset: 5px; }
+.fusion-page button, .fusion-page a { touch-action: manipulation; }
+.fusion-page p { line-height: 1.85; }
+.fusion-page h2, .fusion-page h3, .fusion-page h4, .fusion-page h5 { font-weight: 650; letter-spacing: -.035em; }
+.fusion-page a { transition: color 180ms ease, background 180ms ease; }
+.fusion-page #world-work, .fusion-page #world-about { scroll-margin-top: 128px; }
+.fusion-hero { max-width: 1600px; min-height: 750px; height: calc(100svh - 112px); max-height: 940px; padding: 62px 6.2% 44px; margin-inline: auto; position: relative; display: grid; grid-template-columns: 40% 60%; grid-template-rows: 1fr auto; column-gap: 0; }
+.fusion-hero-name { position: relative; align-self: start; z-index: 1; pointer-events: none; }
+.fusion-hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(116px, 13.8vw, 210px); line-height: .82; letter-spacing: -.025em; font-weight: 700; }
+.fusion-hero h1 > span { color: var(--fusion-mint); }
+.fusion-hero-name > p { display: flex; gap: 20px; align-items: center; margin-top: 30px; font-size: 16px; }
+.fusion-hero-name > p > span { color: var(--fusion-muted); font-size: 12px; }
+.fusion-hero-art { min-width: 0; position: relative; align-self: stretch; margin: -28px -35px 0 -55px; }
+.fusion-silk { width: 100%; height: 100%; min-height: 450px; display: block; touch-action: pan-y; }
+.fusion-field-controls { display: flex; align-items: center; justify-content: flex-end; gap: 22px; position: absolute; bottom: 24px; right: 30px; font-size: 11px; color: var(--fusion-muted); }
+.fusion-field-controls button { color: var(--fusion-white); background: transparent; border: 1px solid var(--fusion-line); border-radius: 30px; padding: 10px 13px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.fusion-field-controls button:hover:not(:disabled) { color: var(--fusion-bg); background: var(--fusion-mint); }
+.fusion-field-controls button:disabled { opacity: .75; }
+.fusion-hero-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; gap: 36px; align-items: end; margin-top: 32px; }
+.fusion-hero-bottom > p { font-size: clamp(21px, 2vw, 30px); line-height: 1.7; letter-spacing: -.025em; }
+.fusion-hero-bottom strong { font-weight: 500; }
+.fusion-hero-bottom > a { display: inline-flex; align-items: center; justify-content: space-between; min-width: 180px; gap: 34px; padding: 18px 0; border-bottom: 1px solid var(--fusion-mint); font-size: 14px; color: var(--fusion-mint); }
+.fusion-hero-bottom > a:hover { color: white; }
+.fusion-hero-bottom > span { justify-self: end; color: var(--fusion-muted); font-size: 12px; line-height: 1.9; }
+.fusion-work { max-width: 1392px; padding: 96px 6.2% 0; margin-inline: auto; }
+.fusion-work-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 50px; margin-bottom: 70px; }
+.fusion-work-intro h2 { font-size: clamp(31px, 3.4vw, 49px); line-height: 1.55; }
+.fusion-work-intro h2 span { color: var(--fusion-mint); }
+.fusion-work-intro > p { font-size: 13px; color: var(--fusion-muted); padding-bottom: 10px; }
+.fusion-comfy-heading { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: end; margin-bottom: 45px; }
+.fusion-comfy-heading h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(65px, 7.8vw, 112px); font-weight: 700; line-height: .98; letter-spacing: -.025em; }
+.fusion-comfy-heading h3 > span { color: var(--fusion-mint); }
+.fusion-comfy-heading > div > p:first-child { font-size: 19px; line-height: 1.8; max-width: 28em; margin-bottom: 16px; }
+.fusion-comfy-heading > div > p:nth-child(2) { color: var(--fusion-muted); font-size: 13px; }
+.fusion-link { display: inline-flex; align-items: center; gap: 13px; width: fit-content; min-height: 44px; padding-block: 8px; color: var(--fusion-mint); font-size: 13px; border-bottom: 1px solid currentColor; margin-top: 22px; }
+.fusion-link:hover { color: white; }
+.fusion-explorer { background: #151f40; padding: 38px 44px 32px; border-radius: 3px; }
+.fusion-explorer-heading { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+.fusion-explorer h4 { font-size: 27px; }
+.fusion-explorer-heading p { color: #c2cbe0; font-size: 12px; }
+.fusion-explorer-heading p > span { color: #a8b8d8; }
+.fusion-steps { display: flex; border-bottom: 1px solid #536084; gap: 12px; }
+.fusion-steps button { position: relative; flex: 1; min-width: 0; background: transparent; border: 0; padding: 15px 0 19px; color: #c0cae1; text-align: left; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.fusion-steps button > span { font-family: 'Manrope', sans-serif; font-size: 11px; font-variant-numeric: tabular-nums; opacity: .8; }
+.fusion-steps button > svg { margin-left: auto; margin-right: 10px; }
+.fusion-steps button:last-child > svg { visibility: hidden; }
+.fusion-steps button[aria-selected='true'] { color: var(--fusion-mint); }
+.fusion-steps button[aria-selected='true']::after { position: absolute; content: ''; height: 3px; background: var(--fusion-mint); bottom: -1px; left: 0; right: 16px; }
+.fusion-steps button:hover { color: white; }
+.fusion-step-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px 64px; padding-top: 34px; min-height: 280px; }
+.fusion-step-copy h5 { font-size: 23px; line-height: 1.55; margin-bottom: 17px; }
+.fusion-step-copy > p { color: #c2cbe0; font-size: 13px; }
+.fusion-step-fields { margin: 0; padding: 0; align-self: start; }
+.fusion-step-fields > div { display: grid; grid-template-columns: 85px 1fr; gap: 20px; padding: 13px 0; border-bottom: 1px solid #374767; font-size: 12px; }
+.fusion-step-fields > div:first-child { padding-top: 4px; }
+.fusion-step-fields dt { color: #a9bad7; }
+.fusion-step-fields dd { margin: 0; line-height: 1.7; color: #e1efe9; }
+.fusion-step-note { grid-column: 1 / -1; font-size: 11px; color: #afbfda; border-top: 1px solid #374767; padding-top: 18px; align-self: end; }
+.fusion-comfy-foot { display: flex; gap: 30px; align-items: flex-start; justify-content: space-between; padding-top: 24px; }
+.fusion-comfy-foot > p { font-size: 13px; color: #d7dfed; }
+.fusion-comfy-foot small { display: block; color: var(--fusion-muted); font-size: 11px; margin-top: 5px; }
+.fusion-response { margin-top: 86px; padding: 60px 6.2% 0; background: #234bd2; }
+.fusion-response-inner { max-width: 1218px; margin-inline: auto; }
+.fusion-response h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.4; margin-bottom: 45px; }
+.fusion-response h2 > span { color: var(--fusion-mint); margin-left: .25em; }
+.fusion-trace { display: block; }
+.fusion-trace-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.fusion-trace-title h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(55px, 6.5vw, 88px); line-height: 1; font-weight: 700; letter-spacing: -.025em; }
+.fusion-trace-title h3 > span { color: var(--fusion-mint); }
+.fusion-trace-title > p { color: #e7ecff; font-size: 16px; max-width: 25em; }
+.fusion-trace-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; margin-top: 25px; }
+.fusion-trace-copy > p { color: #e0e8ff; font-size: 13px; }
+.fusion-trace-copy .fusion-evidence { margin: 0; }
+.fusion-trace-copy .fusion-evidence small { color: #d3e1ff; }
+.fusion-trace-diagram { margin-top: 24px; }
+.fusion-trace-diagram > svg { display: block; width: 100%; height: 112px; stroke: #bce9da; stroke-width: 1.1; }
+.fusion-trace-diagram circle { fill: var(--fusion-mint); stroke: none; }
+.fusion-trace-diagram > div { display: flex; justify-content: space-between; gap: 5px; color: #e0e8ff; font-size: 10px; }
+.fusion-evidence { margin-top: 25px; }
+.fusion-evidence > p { font-size: 13px; color: var(--fusion-mint); }
+.fusion-evidence small { display: block; margin-top: 12px; font-size: 11px; line-height: 1.9; color: var(--fusion-muted); }
+.fusion-avatar { display: grid; grid-template-columns: .85fr 1.3fr; gap: 38px; margin-top: 40px; margin-left: 17%; padding: 35px 38px; background: #f2a38f; color: #29243b; }
+.fusion-avatar-type { font-family: 'Barlow Condensed', sans-serif; font-size: 31px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; color: #323064; line-height: 1; }
+.fusion-avatar-type > span:last-child { font-size: .7em; }
+.fusion-avatar-type > svg { width: 25px; height: 25px; flex-shrink: 0; }
+.fusion-avatar-heading h3 { font-size: 25px; line-height: 1.55; margin-top: 25px; }
+.fusion-avatar-copy > p { font-size: 12px; color: #3f3043; }
+.fusion-avatar-copy .fusion-project-title { font-size: 12px; color: #29243b; font-weight: 650; margin-bottom: 12px; }
+.fusion-avatar .fusion-evidence { margin-top: 17px; }
+.fusion-avatar .fusion-evidence > p { font-size: 11px; color: #41334a; }
+.fusion-avatar ::selection { color: white; background: #234bd2; }
+.fusion-audio { background: var(--fusion-mint); color: #152940; margin-top: 85px; padding: 78px 6.2% 78px; color-scheme: light; }
+.fusion-audio-inner { max-width: 1218px; margin-inline: auto; }
+.fusion-audio-title { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 50px; }
+.fusion-audio-title h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(80px, 9vw, 132px); line-height: .85; letter-spacing: -.02em; }
+.fusion-audio-title h2 span { font-size: .43em; letter-spacing: 0; display: block; margin-top: 19px; white-space: nowrap; }
+.fusion-sound-lines { width: 100%; height: auto; stroke: #264b84; stroke-width: .7; }
+.fusion-audio-intro { margin-top: 42px; font-size: 20px; }
+.fusion-audio-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; margin-top: 64px; }
+.fusion-audio-projects article { border-top: 1px solid #7ba99c; padding-top: 27px; }
+.fusion-audio-projects h3 { font-size: 24px; line-height: 1.5; margin-bottom: 20px; }
+.fusion-audio-projects article > p { color: #38564f; font-size: 14px; }
+.fusion-audio .fusion-evidence > p { color: #153e47; }
+.fusion-audio .fusion-evidence small { color: #395b51; }
+.fusion-audio .fusion-link { color: #1d3c53; }
+.fusion-audio .fusion-link:hover { color: #1646c8; }
+.fusion-audio ::selection { background: #1f3972; color: white; }
+.fusion-game { max-width: 1392px; padding: 100px 6.2%; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.fusion-game-title h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(75px, 8.3vw, 120px); line-height: .9; letter-spacing: -.02em; font-weight: 700; }
+.fusion-game-title h3 > span { color: #97b4cf; }
+.fusion-game-title > p { margin-top: 23px; color: #ff9c8f; font-size: 13px; }
+.fusion-game-copy h4 { font-size: 26px; margin-bottom: 25px; line-height: 1.6; }
+.fusion-game-copy > p { color: var(--fusion-muted); font-size: 14px; }
+.fusion-about { max-width: 1392px; padding: 70px 6.2% 110px; margin-inline: auto; border-top: 1px solid var(--fusion-line); display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.fusion-about h2 { font-size: clamp(31px, 3.3vw, 48px); line-height: 1.5; }
+.fusion-about h2 > span { color: var(--fusion-mint); }
+.fusion-about-copy > p:first-child { color: #d6ddeb; font-size: 15px; }
+.fusion-about-copy dl { margin: 38px 0 30px; }
+.fusion-about-copy dl > div { display: grid; grid-template-columns: 106px 1fr; gap: 20px; padding-block: 20px; border-top: 1px solid var(--fusion-line); }
+.fusion-about-copy dt { font-size: 11px; padding-top: 5px; color: var(--fusion-muted); font-variant-numeric: tabular-nums; }
+.fusion-about-copy dd { margin: 0; font-size: 16px; }
+.fusion-about-copy dd span { display: block; font-size: 12px; line-height: 1.9; color: var(--fusion-muted); margin-top: 8px; }
+.fusion-internship { color: var(--fusion-muted); font-size: 12px; }
+@media (min-width: 1600px) { .fusion-hero { padding-inline: 100px; } }
+@media (max-width: 1000px) {
+  .fusion-hero { min-height: 670px; padding-top: 60px; }
+  .fusion-hero-name > p { display: block; }
+  .fusion-hero-name > p > span { display: block; margin-top: 6px; }
+  .fusion-hero-art { margin-left: -20px; }
+  .fusion-hero-bottom { grid-template-columns: 1fr auto; }
+  .fusion-hero-bottom > span { display: none; }
+  .fusion-field-controls { right: 15px; gap: 12px; }
+  .fusion-comfy-heading, .fusion-game, .fusion-about { gap: 35px; }
+  .fusion-comfy-heading { grid-template-columns: 1fr 1fr; }
+  .fusion-explorer { padding-inline: 28px; }
+  .fusion-step-panel { gap: 28px; min-height: 310px; }
+  .fusion-step-fields > div { grid-template-columns: 65px 1fr; gap: 15px; }
+  .fusion-avatar { margin-left: 7%; gap: 28px; padding-inline: 28px; }
+  .fusion-avatar-type { font-size: 28px; gap: 6px; }
+  .fusion-avatar-type > svg { width: 20px; }
+  .fusion-avatar-heading h3 { font-size: 23px; }
+  .fusion-audio-title { gap: 15px; }
+}
+@media (max-width: 700px) {
+  .fusion-hero { display: block; height: auto; min-height: 0; max-height: none; padding: 45px 7% 50px; }
+  .fusion-hero-name { width: 100%; }
+  .fusion-hero h1 { font-size: clamp(115px, 29vw, 180px); line-height: .82; }
+  .fusion-hero-name > p { margin-top: 23px; display: flex; gap: 16px; font-size: 14px; }
+  .fusion-hero-name > p > span { margin: 0; font-size: 10px; }
+  .fusion-hero-art { height: 300px; margin: 3px -5% 0; }
+  .fusion-silk { height: calc(100% - 48px); min-height: 0; }
+  .fusion-field-controls { right: 4%; left: 4%; bottom: 0; justify-content: space-between; gap: 12px; font-size: 10px; }
+  .fusion-field-controls button { padding: 8px 12px; }
+  .fusion-hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 38px; gap: 18px; }
+  .fusion-hero-bottom > p { font-size: 18px; }
+  .fusion-hero-bottom > a { min-width: 102px; gap: 12px; font-size: 12px; padding-block: 12px; }
+  .fusion-hero-bottom > a svg { width: 17px; }
+  .fusion-work { padding: 55px 7% 0; }
+  .fusion-work-intro { display: block; margin-bottom: 48px; }
+  .fusion-work-intro h2 { font-size: 28px; }
+  .fusion-work-intro > p { margin-top: 27px; font-size: 12px; }
+  .fusion-comfy-heading { display: block; margin-bottom: 33px; }
+  .fusion-comfy-heading h3 { font-size: clamp(62px, 13.5vw, 88px); }
+  .fusion-comfy-heading > div { margin-top: 29px; }
+  .fusion-comfy-heading > div > p:first-child { font-size: 16px; }
+  .fusion-comfy-heading > div > p:nth-child(2) { font-size: 12px; }
+  .fusion-explorer { margin-inline: -4%; padding: 27px 20px; }
+  .fusion-explorer-heading { display: block; margin-bottom: 25px; }
+  .fusion-explorer-heading h4 { font-size: 24px; }
+  .fusion-explorer-heading p { margin-top: 14px; font-size: 11px; }
+  .fusion-steps { gap: 8px; }
+  .fusion-steps button { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 13px; padding: 10px 0 14px; min-height: 68px; }
+  .fusion-steps button > span { font-size: 10px; }
+  .fusion-steps button > svg { display: none; }
+  .fusion-steps button[aria-selected='true']::after { right: 4px; }
+  .fusion-step-panel { display: block; min-height: 350px; padding-top: 25px; }
+  .fusion-step-copy h5 { font-size: 20px; margin-bottom: 16px; }
+  .fusion-step-copy > p { font-size: 12px; }
+  .fusion-step-fields { margin-top: 25px; }
+  .fusion-step-fields > div { grid-template-columns: 65px 1fr; gap: 12px; font-size: 11px; }
+  .fusion-step-note { margin-top: 26px; font-size: 10px; border-top: 0; padding: 0; }
+  .fusion-comfy-foot { display: block; }
+  .fusion-comfy-foot > p { font-size: 11px; }
+  .fusion-comfy-foot small { font-size: 10px; }
+  .fusion-response { margin-top: 58px; padding: 38px 7% 0; }
+  .fusion-response h2 { font-size: 29px; margin-bottom: 35px; }
+  .fusion-response h2 > span { display: block; margin: 0; }
+  .fusion-trace-title { display: block; }
+  .fusion-trace-title h3 { font-size: clamp(57px, 13vw, 83px); }
+  .fusion-trace-title > p { font-size: 15px; margin-top: 19px; }
+  .fusion-trace-diagram { width: 100%; }
+  .fusion-trace-diagram > svg { height: 86px; }
+  .fusion-trace-copy { display: block; margin-top: 24px; }
+  .fusion-trace-copy > p { font-size: 12px; }
+  .fusion-trace-copy .fusion-evidence { margin-top: 21px; }
+  .fusion-evidence { margin-top: 21px; }
+  .fusion-evidence > p { font-size: 12px; }
+  .fusion-evidence small { font-size: 10px; }
+  .fusion-avatar { grid-template-columns: 1fr; margin: 30px -3.5% 0 3.5%; padding: 27px 23px; gap: 23px; }
+  .fusion-avatar-type { font-size: 31px; gap: 11px; }
+  .fusion-avatar-type > svg { height: 24px; width: 24px; }
+  .fusion-avatar-heading h3 { font-size: 26px; margin-top: 21px; }
+  .fusion-avatar-copy > p { font-size: 11px; }
+  .fusion-avatar-copy .fusion-project-title { font-size: 11px; }
+  .fusion-audio { margin-top: 55px; padding: 50px 7%; }
+  .fusion-audio-title { display: block; }
+  .fusion-audio-title h2 { font-size: 91px; }
+  .fusion-audio-title h2 span { font-size: .38em; }
+  .fusion-sound-lines { margin-top: 30px; }
+  .fusion-audio-intro { margin-top: 23px; font-size: 18px; }
+  .fusion-audio-projects { display: block; margin-top: 38px; }
+  .fusion-audio-projects article { margin-top: 35px; padding-top: 24px; }
+  .fusion-audio-projects h3 { font-size: 22px; }
+  .fusion-audio-projects article > p { font-size: 13px; }
+  .fusion-game { display: block; padding: 60px 7%; }
+  .fusion-game-title h3 { font-size: clamp(86px, 22vw, 125px); }
+  .fusion-game-copy { margin-top: 38px; }
+  .fusion-game-copy h4 { font-size: 23px; margin-bottom: 18px; }
+  .fusion-game-copy > p { font-size: 13px; }
+  .fusion-about { display: block; padding: 48px 7% 60px; }
+  .fusion-about h2 { font-size: 29px; }
+  .fusion-about-copy { margin-top: 35px; }
+  .fusion-about-copy > p:first-child { font-size: 13px; }
+  .fusion-about-copy dl > div { grid-template-columns: 83px 1fr; gap: 13px; }
+  .fusion-about-copy dd { font-size: 14px; }
+  .fusion-about-copy dd span { font-size: 11px; }
+  .fusion-about-copy dt { font-size: 10px; }
+}
+@media (max-width: 360px) { .fusion-step-panel { min-height: 390px; } }
+@media (prefers-reduced-motion: reduce) { .fusion-page a { transition: none; } }

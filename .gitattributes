@@ -1,0 +1,12 @@
+* text=auto eol=lf
+studio/v1/** -text
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff* binary
+*.zip binary
+*.moc3 binary
+*.mp4 binary
+*.webm binary
+*.ttf binary
+*.otf binary

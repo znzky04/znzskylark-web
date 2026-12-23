@@ -1,0 +1,157 @@
+{
+  "round": 13,
+  "environment": "Offline Chrome with Playwright, touch emulation for narrow viewports",
+  "sleeve": 14,
+  "pet": [
+    "568x320-en",
+    "568x320-zh",
+    "768x1024-zh",
+    "768x1024-en",
+    "1440x900-en",
+    "1440x900-zh",
+    "320x568-zh",
+    "320x568-en",
+    "390x844-zh",
+    "390x844-en",
+    "1024x768-zh",
+    "1024x768-en"
+  ],
+  "motion": [
+    {
+      "width": 1440,
+      "height": 900,
+      "airSamples": 28,
+      "apex": 5.05,
+      "drag": [
+        "hang",
+        "driftR",
+        "trailingR",
+        "driftR",
+        "hang",
+        "driftL",
+        "trailingL",
+        "driftL",
+        "hang"
+      ],
+      "release": [
+        "driftR",
+        "hang",
+        "ready",
+        "dip",
+        "ready",
+        "b0"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "airSamples": 28,
+      "apex": 5.05,
+      "drag": [
+        "hang",
+        "driftR",
+        "trailingR",
+        "driftR",
+        "hang",
+        "driftL",
+        "trailingL",
+        "driftL",
+        "hang"
+      ],
+      "release": [
+        "driftR",
+        "hang",
+        "ready",
+        "dip",
+        "ready",
+        "b0"
+      ]
+    },
+    {
+      "width": 365,
+      "height": 740,
+      "airSamples": 28,
+      "apex": 5.05,
+      "drag": [
+        "hang",
+        "driftR",
+        "trailingR",
+        "driftR",
+        "hang",
+        "driftL",
+        "trailingL",
+        "driftL",
+        "hang"
+      ],
+      "release": [
+        "driftR",
+        "hang",
+        "ready",
+        "dip",
+        "ready",
+        "b0"
+      ]
+    }
+  ],
+  "frames": {
+    "drawings": 54,
+    "drawn": [
+      [
+        "hop",
+        7
+      ],
+      [
+        "wave",
+        12
+      ],
+      [
+        "drag",
+        5
+      ],
+      [
+        "land",
+        3
+      ],
+      [
+        "idle",
+        4
+      ],
+      [
+        "groove",
+        7
+      ],
+      [
+        "walk",
+        5
+      ],
+      [
+        "peek",
+        5
+      ],
+      [
+        "nap",
+        7
+      ]
+    ],
+    "sequences": {
+      "hop": 14,
+      "wave": 23,
+      "drag": 9,
+      "land": 5,
+      "idle": 8,
+      "groove": 13,
+      "walk": 12,
+      "peek": 8,
+      "nap": 12
+    },
+    "camera": [
+      1440,
+      320
+    ],
+    "music": [
+      19,
+      35,
+      36
+    ]
+  }
+}

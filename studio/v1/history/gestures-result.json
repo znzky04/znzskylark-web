@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "sky",
+    "mode": "normal",
+    "errors": [],
+    "changedPixels": 162275,
+    "opened": true
+  },
+  {
+    "scene": "sky",
+    "mode": "reduce",
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "scene": "prism",
+    "mode": "normal",
+    "errors": [],
+    "changedPixels": 141766,
+    "shortFoldReturned": true,
+    "opened": true
+  },
+  {
+    "scene": "prism",
+    "mode": "reduce",
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "scene": "tape",
+    "mode": "normal",
+    "errors": [],
+    "changedPixels": 2216,
+    "play": true,
+    "pause": true,
+    "cleanDrag": true
+  },
+  {
+    "scene": "tape",
+    "mode": "reduce",
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "scene": "sky",
+    "mode": "swipe",
+    "errors": [],
+    "opened": true
+  }
+]

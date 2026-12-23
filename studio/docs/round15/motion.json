@@ -1,0 +1,74 @@
+{
+  "groove": {
+    "v14": {
+      "frames": 63,
+      "still": 10,
+      "longest": 3
+    },
+    "v15": {
+      "frames": 76,
+      "still": 2,
+      "longest": 1
+    }
+  },
+  "nap": {
+    "v14": {
+      "frames": 126,
+      "still": 53,
+      "longest": 9
+    },
+    "v15": {
+      "frames": 130,
+      "still": 16,
+      "longest": 2
+    }
+  },
+  "hop": {
+    "v14": {
+      "frames": 39,
+      "still": 7,
+      "longest": 4
+    },
+    "v15": {
+      "frames": 45,
+      "still": 2,
+      "longest": 1
+    }
+  },
+  "peek": {
+    "v14": {
+      "frames": 47,
+      "still": 32,
+      "longest": 9
+    },
+    "v15": {
+      "frames": 55,
+      "still": 3,
+      "longest": 2
+    }
+  },
+  "walk": {
+    "v14": {
+      "frames": 50,
+      "still": 8,
+      "longest": 3
+    },
+    "v15": {
+      "frames": 66,
+      "still": 2,
+      "longest": 2
+    }
+  },
+  "wave": {
+    "v14": {
+      "frames": 46,
+      "still": 11,
+      "longest": 4
+    },
+    "v15": {
+      "frames": 47,
+      "still": 4,
+      "longest": 1
+    }
+  }
+}

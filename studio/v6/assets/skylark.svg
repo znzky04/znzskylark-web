@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 960" width="960" height="960" role="img" aria-label="Skylark Theme — three translucent reading panes">
+  <defs>
+    <radialGradient id="sky" cx=".32" cy=".54" r=".68">
+      <stop stop-color="#8661a6"/><stop offset=".38" stop-color="#4e3d83"/><stop offset=".77" stop-color="#201e49"/><stop offset="1" stop-color="#100f24"/>
+    </radialGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".86">
+      <stop stop-color="#ffbeaf"/><stop offset=".2" stop-color="#ffeecd"/><stop offset=".43" stop-color="#d898c4"/>
+      <stop offset=".62" stop-color="#b495e2"/><stop offset=".78" stop-color="#ffd0b4"/><stop offset="1" stop-color="#ffeece"/>
+    </linearGradient>
+    <linearGradient id="night" x1=".16" y1=".12" x2=".85" y2=".88">
+      <stop stop-color="#202b66"/><stop offset=".38" stop-color="#6250a7"/><stop offset=".76" stop-color="#df85c5"/><stop offset="1" stop-color="#ffa378"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1=".05" x2=".64" y2=".8">
+      <stop stop-color="#ffe0a9"/><stop offset=".44" stop-color="#f4a4c7"/><stop offset=".77" stop-color="#9676f8"/><stop offset="1" stop-color="#8065b0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1=".95" x2=".92" y2=".12">
+      <stop stop-color="#221735"/><stop offset=".4" stop-color="#2a2451"/><stop offset=".63" stop-color="#443889"/><stop offset=".8" stop-color="#57489b"/><stop offset="1" stop-color="#292046"/>
+    </linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+      <circle cx="1.6" cy="1.6" r="1.15" fill="#ffe2c6"/>
+    </pattern>
+    <g id="window" stroke="url(#foil)">
+      <rect width="548" height="352" rx="24" stroke-width="3"/>
+      <path d="M0 45H548" stroke-width="1.5"/>
+      <g fill="#ffeace" stroke="none"><circle cx="28" cy="23" r="5"/><circle cx="48" cy="23" r="5"/><circle cx="68" cy="23" r="5"/></g>
+    </g>
+    <path id="spark" d="M0 -38 Q2 -3 23 0 Q2 3 0 38 Q-2 3 -23 0 Q-2 -3 0 -38" fill="#ffebc3"/>
+    <clipPath id="art"><rect y="152" width="960" height="697"/></clipPath>
+    <g id="sun" fill="none" stroke="url(#foil)">
+      <circle r="205" stroke-dasharray="1 5.43" stroke-width="12"/>
+      <circle r="221" stroke-width="1.4"/>
+      <circle r="233" stroke-width="1.4" stroke-dasharray="90 13 5 12"/>
+    </g>
+    <path id="orbit" fill="none" d="M-130 890 C280 390 630 990 1100 180"/>
+    <g id="wires" stroke-width="1.6" stroke="#ffc7bf">
+      <use xlink:href="#orbit" y="0"/>
+      <use xlink:href="#orbit" y="6"/>
+      <use xlink:href="#orbit" y="12"/>
+      <use xlink:href="#orbit" y="18"/>
+      <use xlink:href="#orbit" y="24"/>
+      <use xlink:href="#orbit" y="30"/>
+      <use xlink:href="#orbit" y="36"/>
+      <use xlink:href="#orbit" y="42"/>
+      <use xlink:href="#orbit" y="48"/>
+      <use xlink:href="#orbit" y="54"/>
+      <use xlink:href="#orbit" y="60"/>
+      <use xlink:href="#orbit" y="66"/>
+      <use xlink:href="#orbit" y="72"/>
+      <use xlink:href="#orbit" y="78"/>
+    </g>
+  </defs>
+  <rect width="960" height="960" fill="url(#sky)"/>
+  <g clip-path="url(#art)">
+    <rect y="152" width="960" height="697" fill="url(#dots)" opacity=".11"/>
+    <use xlink:href="#sun" transform="translate(639 439)"/>
+    <use xlink:href="#sun" transform="translate(639 439) scale(1.38)" opacity=".37"/>
+    <use xlink:href="#wires" transform="translate(0 -315)" opacity=".35"/>
+    <g transform="translate(119 298) skewY(-12)">
+      <use xlink:href="#window" fill="url(#night)"/>
+      <circle cx="178" cy="190" r="92" fill="url(#foil)"/>
+      <circle cx="178" cy="190" r="116" fill="none" stroke="#fff3cf" stroke-width="2"/>
+      <use xlink:href="#spark" transform="translate(65 171) scale(.83)"/>
+      <use xlink:href="#spark" transform="translate(336 86) scale(.45)"/>
+      <use xlink:href="#window" y="7" fill="none" opacity=".35"/>
+    </g>
+    <g transform="translate(213 394) skewY(-12)">
+      <use xlink:href="#window" fill="url(#light)"/>
+      <path d="M0 283 Q150 236 214 108 H520 V309 H0" fill="url(#dots)" opacity=".72"/>
+      <path d="M24 217 Q150 177 158 57 M24 249 Q169 206 194 57 M24 281 Q198 222 228 57" fill="none" stroke="#fffac9" stroke-width="2.3"/>
+      <use xlink:href="#window" y="7" fill="none" opacity=".5"/>
+    </g>
+    <g transform="translate(307 493) skewY(-12)">
+      <use xlink:href="#window" fill="url(#glass)"/>
+      <use xlink:href="#window" y="7" fill="none" opacity=".6"/>
+      <g stroke="url(#foil)" stroke-width="5" fill="none">
+        <path d="M37 286H508M37 314H417M240 225H465M240 197H507M240 169H507M240 141H493M240 113H508"/>
+      </g>
+      <text x="39" y="233" font-family="Georgia,serif" font-style="italic" font-size="218" fill="url(#foil)">A</text>
+      <use xlink:href="#spark" transform="translate(173 150) scale(.88)"/>
+    </g>
+    <use xlink:href="#wires" transform="translate(0 96)" opacity=".55"/>
+    <use xlink:href="#spark" transform="translate(824 280)"/>
+    <use xlink:href="#spark" transform="translate(104 759) scale(.65)"/>
+    <use xlink:href="#spark" transform="translate(865 221) scale(.44)"/>
+  </g>
+  <g fill="#ffebce" font-family="Georgia,serif">
+    <text x="41" y="111" font-style="italic" font-size="122" letter-spacing="-6">Skylark</text>
+    <text x="912" y="109" text-anchor="end" font-size="48" letter-spacing="4">DSH</text>
+  </g>
+  <path d="M45 150H915M45 850H915" stroke="#ffd5b4" stroke-width="1.4"/>
+  <g fill="#ffdfba" font-family="Georgia,serif" font-size="23" letter-spacing="5">
+    <text x="45" y="918">READING THEMES</text><text x="915" y="918" text-anchor="end">NIGHT / DAY / FOCUS</text>
+  </g>
+</svg>

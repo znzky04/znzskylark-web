@@ -1,74 +1,74 @@
-# ZNZSKYLARK
+# ZNZSKYLARK · 周恩泽的个人网站
 
-一个以幻想感视觉、个人项目与公开记录空间为核心的个人网站。
+**当前正式版　[v27.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v27.0.0)　·　第 27 轮　·　2026 年 12 月 23 日上线**
 
-网站包含个人首页、项目展示、可公开阅读的记录空间，以及仅供作者使用的云端写作与图片上传能力。
+[**进入网站 ↗**](https://znzskylark.150-109-198-209.sslip.io/)　[English](https://znzskylark.150-109-198-209.sslip.io/?lang=en)　[作品选集](https://znzskylark.150-109-198-209.sslip.io/#work)　[简历](https://znzskylark.150-109-198-209.sslip.io/#resume)　[记录空间](https://znzskylark.150-109-198-209.sslip.io/#notes)　[重播开屏](https://znzskylark.150-109-198-209.sslip.io/?splash=1)
 
-## 功能
+[![周恩泽的个人网站，黑胶唱片、惠的立绘封套和自述目录](studio/docs/round27/home.jpg)](https://znzskylark.150-109-198-209.sslip.io/)
 
-- 首页：个人简介、关注方向、项目索引和精选记录。
-- 记录空间：日记随笔、学习笔记、游戏笔记、追番感受四个分类。
-- 富文本写作：支持标题、正文和插入图片。
-- 云端同步：使用 Supabase 保存文章和图片，可在不同设备继续查看与编辑。
-- 作者登录：仅作者可写作、修改或删除；保存后的文章默认公开。
-- 本地备份：支持记录导出和导入。
-- 体验设计：开机动画、背景音乐、光标交互与幻想风视觉效果。
+我喜欢游戏、动画，以及各种好听的声音。做这个网站，最开始是想试试自己喜欢的美术设计，后来发现，它也给了我一个慢慢表达自己的地方。
 
-## 技术栈
+点一下唱片封套，可以读到我的自述。点露在外面的黑胶，就能听一首我喜欢的歌。封套右下角的小按钮，能把惠切换成另一种模样。
 
-- React 19 + TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- GSAP / Motion
-- TipTap 富文本编辑器
-- Supabase Auth、Postgres、Storage
-- Dexie（本地记录与离线缓存）
+## 从一张唱片开始
 
-## 本地运行
+| [EZ · 2.8 秒黑胶落针](https://znzskylark.150-109-198-209.sslip.io/?splash=1) | [八件作品](https://znzskylark.150-109-198-209.sslip.io/#work) |
+| --- | --- |
+| [![唱针落下，金红色声波穿过 EZ](studio/docs/round27/ez.jpg)](https://znzskylark.150-109-198-209.sslip.io/?splash=1) | [![作品选集，左侧为语音驱动 3D 虚拟人封面](studio/docs/round27/works.jpg)](https://znzskylark.150-109-198-209.sslip.io/#work) |
 
-```bash
-npm install
+在 [GameTrace AI](https://znzskylark.150-109-198-209.sslip.io/#work/gametrace/1) 里，试试让同一个领奖请求抵达两次，再对照两份入账记录。在 [CelFrame](https://znzskylark.150-109-198-209.sslip.io/#work/workbench/1) 里，看看一张角色图从生成到筛选的过程。作品页和[中英文简历](https://znzskylark.150-109-198-209.sslip.io/?lang=en#resume)可以互相跳转。
+
+<details>
+<summary><b>手机上的三个画面</b>　Q 版封套、个人收藏与听歌页</summary>
+
+| [换张封面](https://znzskylark.150-109-198-209.sslip.io/) | [个人收藏](https://znzskylark.150-109-198-209.sslip.io/#collection) | [听歌](https://znzskylark.150-109-198-209.sslip.io/#sound) |
+| --- | --- | --- |
+| ![手机首页与 Q 版惠](studio/docs/round27/mobile.jpg) | ![游戏收藏](studio/docs/round27/collection.jpg) | ![六首选曲与我的短评](studio/docs/round27/sound.jpg) |
+
+</details>
+
+## 这版是怎么做出来的
+
+首页试过云雀、录音机和光谱。后来把唱片留在了中间，因为它能同时装下音乐、惠和我的自述。[第一轮的三张草图](studio/docs/01-origins.md)和[后续设计档案](studio/README.md)都保留了下来。
+
+我决定网站讲什么、挑选视觉方向、写个人内容，并逐轮试用和取舍。Gemini 参与视觉设计、交互原型和开屏动画，Codex 参与实现、集成与验证。惠的角色图和动作制作也用到了本地 ComfyUI。各轮分工和未采用的方案见开发记录。
+
+| 源码入口 | 可以从这里看到 |
+| --- | --- |
+| [当前首页](studio/v6/nocturne.html) · [开屏](studio/v6/splash.js) · [唱片](studio/v6/record.js) | 原生 HTML、CSS、JavaScript 与 Canvas 如何衔接开屏、黑胶视差和封套 |
+| [站宠惠](studio/v6/megumi-video.js) · [动作对照](studio/docs/round16/16-development.md) | 六组动作、透明视频与逐帧图集的切换 |
+| [作品](studio/v6/catalogue.js) · [互动图版](studio/v6/exhibits.js) · [简历](studio/v6/resume.js) | 同一组项目如何在中文、英文和打印版之间复用 |
+| [写作台](studio/writer/) · [记录服务](deploy/private-notes/) | React、TypeScript、Tiptap 编辑器，浏览器本地草稿与 Python、SQLite 同步 |
+| [兼容路由](src/App.tsx) · [联合构建](studio/tools/prepare26.cjs) | 根路径默认打开新版，旧书签仍能进入对应的记录和项目页 |
+
+## 在本地打开
+
+使用 Node.js 24、npm 和 Python 3.10 或以上版本。Windows 使用 `py -3`，macOS 和 Linux 使用 `python3`。在仓库根目录运行
+
+```sh
+npm ci
 npm run dev
 ```
 
-默认访问地址为 `http://127.0.0.1:5173`。
+打开 [127.0.0.1:4173](http://127.0.0.1:4173/)。修改源码后重新运行 `npm run dev`。只想重新启动上一次构建，可用 `npm run preview`。
 
-生产构建：
+**公开源码与正式站的区别**　上面的图片来自正式站。仓库预览使用示例联系方式和三首 Web Audio 合成配乐，旧版播放器停用。预览服务只监听本机，使用临时空数据库，退出后服务端的测试留言不保留。浏览器可能保留本地草稿，建议用测试文字。正式站的六首录音、在线记录、私稿、配对数据和部署凭据均未打入本版。
 
-```bash
+<details>
+<summary><b>运行检查</b>　需要安装 Google Chrome</summary>
+
+先运行 `npm ci`，再从根目录执行
+
+```sh
 npm run build
+npm run lint
+npm run test:ui
+npm test
+npm run test:legacy
 ```
 
-## Supabase 配置
+`test:ui` 检查桌面和手机布局、双语、打印、开屏与旧链接。后两项启动临时服务，在隔离的浏览器中验证留言、配对、草稿同步、发布、置顶和删除。服务端单测可在 [deploy/private-notes](deploy/private-notes/) 目录运行 `python3 -B -m unittest test_server`，Windows 使用 `py -3 -B -m unittest test_server`。
 
-在项目根目录创建 `.env.local`：
+</details>
 
-```dotenv
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-```
-
-随后在 Supabase SQL Editor 执行 [supabase/schema.sql](supabase/schema.sql)。该脚本会创建文章、图片资源、存储桶和 RLS 权限策略。
-
-`VITE_SUPABASE_PUBLISHABLE_KEY` 是浏览器端公开密钥；不要将数据库密码、`service_role` 或 `sb_secret` 密钥写入本仓库或前端环境变量。
-
-## 内容与资源
-
-- 首页与站点基础信息：`src/content/`
-- 背景图和图标：`public/images/`、`public/brand/`
-- 背景音乐：`public/audio/site-theme.mp3`
-- 数据库结构与部署说明：`supabase/`
-
-## 作者使用流程
-
-1. 打开“记录空间”，使用作者账号登录。
-2. 在对应分类中点击“写一篇”。
-3. 输入标题和正文，需要时插入图片。
-4. 点击保存，文章会同步到 Supabase 并默认公开。
-
-发布到生产环境后，请在 Supabase 的 `Authentication -> URL Configuration` 中将正式网站地址设置为 `Site URL`，并加入 `Redirect URLs`，以确保作者登录能正确回到网站。
-
-## 许可
-
-本项目为个人网站源码。站内文字、图片、音乐与个人内容的使用权归对应权利人所有。
+[本版更新](CHANGELOG.md) · [第 27 轮开发记录](studio/docs/round27/27-development.md) · [素材与许可](studio/README.md#素材与许可) · [模型工具说明](studio/tools/rig6/LICENSE-NOTICES.md)

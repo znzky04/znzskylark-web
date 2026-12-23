@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 960" width="960" height="960" role="img" aria-label="SURF 2024 · 音频源分离，两束声波在唱片中心交汇">
+  <defs>
+    <radialGradient id="paper" cx=".37" cy=".25" r=".8">
+      <stop stop-color="#d44922"/><stop offset=".58" stop-color="#8b241e"/><stop offset="1" stop-color="#330e17"/>
+    </radialGradient>
+    <linearGradient id="shellac" x1=".2" x2=".74" y1=".08" y2=".9">
+      <stop stop-color="#471b1b"/><stop offset=".26" stop-color="#150e14"/><stop offset=".58" stop-color="#38181a"/><stop offset=".84" stop-color="#1d0e13"/><stop offset="1" stop-color="#561d19"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#e57842"/><stop offset=".23" stop-color="#ffc366"/><stop offset=".4" stop-color="#ffefbf"/><stop offset=".68" stop-color="#ffd78c"/><stop offset="1" stop-color="#d57d43"/>
+    </linearGradient>
+    <linearGradient id="lacquer">
+      <stop stop-color="#bc2418"/><stop offset=".23" stop-color="#ed4725"/><stop offset=".52" stop-color="#ff8454"/><stop offset=".85" stop-color="#f6461b"/><stop offset="1" stop-color="#b4211b"/>
+    </linearGradient>
+    <pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle r=".85" cx="2" cy="2" fill="#ffe19b"/></pattern>
+    <g id="waves" fill="none" stroke-width="1.65">
+    <path d="M-120 0 C100 0 170 -30 235 0 S375 230 480 0 S638 -310 734 83 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -34 235 -3 S375 209 480 0 S638 -290 734 78 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -37 235 -7 S375 188 480 0 S638 -270 734 74 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -41 235 -10 S375 168 480 0 S638 -249 734 69 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -45 235 -13 S375 147 480 0 S638 -229 734 65 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -49 235 -17 S375 126 480 0 S638 -209 734 60 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -52 235 -20 S375 105 480 0 S638 -189 734 56 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -56 235 -23 S375 84 480 0 S638 -169 734 51 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -60 235 -27 S375 63 480 0 S638 -148 734 46 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -64 235 -30 S375 43 480 0 S638 -128 734 42 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -67 235 -33 S375 22 480 0 S638 -108 734 37 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -71 235 -37 S375 1 480 0 S638 -88 734 33 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -75 235 -40 S375 -20 480 0 S638 -67 734 28 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -79 235 -43 S375 -41 480 0 S638 -47 734 23 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -82 235 -47 S375 -62 480 0 S638 -27 734 19 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -86 235 -50 S375 -82 480 0 S638 -7 734 14 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -90 235 -53 S375 -103 480 0 S638 13 734 10 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -94 235 -57 S375 -124 480 0 S638 34 734 5 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -97 235 -60 S375 -145 480 0 S638 54 734 1 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -101 235 -63 S375 -166 480 0 S638 74 734 -4 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -105 235 -67 S375 -187 480 0 S638 94 734 -9 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -109 235 -70 S375 -207 480 0 S638 114 734 -13 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -112 235 -73 S375 -228 480 0 S638 135 734 -18 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -116 235 -77 S375 -249 480 0 S638 155 734 -22 S900 0 1080 0"/>
+    <path d="M-120 0 C100 0 170 -120 235 -80 S375 -270 480 0 S638 175 734 -27 S900 0 1080 0"/>
+    </g>
+  </defs>
+  <rect width="960" height="960" fill="url(#paper)"/>
+  <g transform="translate(480 492)" stroke="#d59457" fill="none">
+    <circle r="319" fill="url(#shellac)" stroke-width="2"/>
+    <circle r="338" stroke-dasharray="1 5.3" stroke-width="9"/>
+    <circle r="348" opacity=".5"/>
+    <g opacity=".33">
+    <circle r="203"/>
+    <circle r="207"/>
+    <circle r="211"/>
+    <circle r="215"/>
+    <circle r="219"/>
+    <circle r="223"/>
+    <circle r="227"/>
+    <circle r="231"/>
+    <circle r="235"/>
+    <circle r="239"/>
+    <circle r="243"/>
+    <circle r="247"/>
+    <circle r="251"/>
+    <circle r="255"/>
+    <circle r="259"/>
+    <circle r="263"/>
+    <circle r="267"/>
+    <circle r="271"/>
+    <circle r="275"/>
+    <circle r="279"/>
+    <circle r="283"/>
+    <circle r="287"/>
+    <circle r="291"/>
+    <circle r="295"/>
+    </g>
+    <circle r="190" stroke-dasharray="2 12"/>
+    <circle r="183" opacity=".6"/>
+    <circle r="157" stroke="url(#brass)" stroke-width="2" fill="url(#paper)"/>
+    <circle r="149" stroke="#ef8649"/>
+    <circle r="92" stroke="#ffc579" stroke-width="6" stroke-dasharray="1 5"/>
+    <path d="M-316 0H316 M0 -368V368" opacity=".44"/>
+  </g>
+  <g transform="translate(0 492) rotate(-14 480 0)">
+    <use xlink:href="#waves" transform="scale(1 -1.06)" stroke="url(#lacquer)"/>
+    <use xlink:href="#waves" transform="scale(1 1.15)" stroke="url(#brass)"/>
+    <circle cx="480" r="32" fill="#1c0e14" stroke="#fed184" stroke-width="2"/>
+    <circle cx="480" r="11" fill="#ffecae"/>
+  </g>
+  <rect width="960" height="960" fill="url(#dot)" opacity=".13"/>
+  <g fill="#ffe7b4">
+    <text x="39" y="123" font-size="128" font-family="Georgia,serif" font-style="italic" letter-spacing="-7">SURF</text>
+    <text x="916" y="117" font-size="56" font-family="Georgia,serif" text-anchor="end">2024</text>
+    <path d="M48 147H912 M48 862H912" stroke="#ffdf9a"/>
+    <g font-family="monospace" font-size="23" letter-spacing="3">
+      <text x="48" y="915">SOURCE SEPARATION</text>
+      <text x="915" y="915" text-anchor="end">A + B</text>
+    </g>
+  </g>
+</svg>

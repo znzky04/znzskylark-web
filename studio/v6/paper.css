@@ -1,0 +1,42 @@
+.story .chapter-art.paper-demo{width:min(100%,72vh);aspect-ratio:auto;container-type:inline-size}
+.story .chapter-art.paper-demo::before{display:none}
+.folio-figure{position:relative;margin-bottom:2%}
+.folio-ink{display:block;width:100%;overflow:visible}
+.folio-lines{position:absolute;inset:27% 21% auto;min-height:53%;display:flex;flex-direction:column;justify-content:center;text-align:center;
+  --accent:#92281e;color:#663424;background:linear-gradient(125deg,#ffe1a8,#fff5db 70%,#edc38b);box-shadow:0 1.4cqw 3cqw #29090487,0 0 0 .5cqw #97351e,0 0 0 .76cqw #f7bb65;
+  padding:2.25cqw 2cqw 2.8cqw;transform:rotate(-3deg)}
+.folio-lines small{font:550 clamp(10px,2.7cqw,15px)/1.35 var(--serif);letter-spacing:.14em;margin-bottom:.55em}
+.folio-lines button{display:flex;align-items:center;text-align:left;font-size:clamp(11px,3.04cqw,17px);line-height:1.2;min-height:7.9cqw;padding:.25em .35em;
+  border-top:1px solid #99502c40;transition:background .25s,color .25s}
+#pages .folio-lines button[aria-pressed=true]{background:#92281e;color:#fff0d9}
+.folio-lines i{font:italic 500 1em Fraunces;margin-right:.8em}
+.folio-script{width:90%;margin:auto;border-block:1px solid var(--edge);padding-block:1.5cqw}
+.folio-script>div{display:grid;grid-template-columns:2em 1fr;align-items:center;padding-block:.25em;font-size:clamp(14px,3.55cqw,20px);line-height:1.5}
+.folio-script b{color:#ffa264;font:italic 500 1.5em Fraunces}
+.folio-script div+div b{color:#96d9cc}
+@media(prefers-reduced-motion:no-preference){
+  .ink-wave path{transform-origin:0 0;animation:recite 1.8s ease-in-out infinite alternate}
+  .ink-wave path:nth-child(3n){animation-delay:-.77s}
+  .ink-wave path:nth-child(4n){animation-delay:-1.4s}
+  @keyframes recite{from{transform:scaleY(.44)}to{transform:scaleY(1.12)}}
+}
+@media(max-width:800px){.story .chapter-art.paper-demo{width:min(100%,405px)}}
+@media(max-height:520px) and (min-width:530px){
+  .story:has(.paper-demo:not([hidden])){display:grid;grid-template-columns:42% 1fr;max-width:100%}
+  .story .chapter-art.paper-demo{width:100%}
+}
+@container(max-width:342px){
+  .folio-lines{inset:23% 18% auto;padding:1.5cqw}
+  .folio-lines button{min-height:26px}
+  .folio-script{width:98%}
+  .folio-script>div{font-size:13px}
+}
+@container(max-width:248px){
+  .folio-figure{margin-bottom:18px}
+  .folio-lines{inset:9% 15% auto}
+  .ink-mic-a{transform:translateX(-32px)}
+  .ink-mic-b{transform:translateX(32px)}
+  .folio-lines small{font-size:9px;margin:.14em;letter-spacing:.07em}
+  .folio-lines i{margin-right:.38em;font-size:10px}
+  .folio-lines button{min-height:24px;padding:.13em .21em}
+}

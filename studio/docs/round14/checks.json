@@ -1,0 +1,219 @@
+{
+  "study": 14,
+  "designReview": {
+    "model": "Gemini Neon Medium",
+    "rounds": 2
+  },
+  "release": {
+    "archive": "Nocturne-14-Public.zip",
+    "files": 77,
+    "bytes": 26510242,
+    "zipBytes": 18931472,
+    "sha256": "3c24e1a953693daa0408f1d27080f0e4267d97e03b4e77310489cdfdad0b9cda",
+    "verifiedAt": "2026-12-22T03:50:57.611Z",
+    "integrity": "CRC32, ZIP and staging directory byte comparison",
+    "loopbackHTTP": [
+      "1440x900",
+      "375x812 touch"
+    ],
+    "videoRangeStatus": 206,
+    "journal": "mocked anonymous GET, pre-consent exclusion, failure and retry"
+  },
+  "motion": {
+    "format": "VP9 alpha, 336x384, 30 fps",
+    "frames": 371,
+    "bytes": 2038806,
+    "clips": {
+      "wave": {
+        "count": 46,
+        "bytes": 135499
+      },
+      "hop": {
+        "count": 39,
+        "bytes": 356111
+      },
+      "peek": {
+        "count": 47,
+        "bytes": 251014
+      },
+      "walk": {
+        "count": 50,
+        "bytes": 402369
+      },
+      "groove": {
+        "count": 63,
+        "bytes": 514127
+      },
+      "nap": {
+        "count": 126,
+        "bytes": 379686
+      }
+    },
+    "chrome": [
+      {
+        "viewport": "1440x900",
+        "reducedMotion": true,
+        "dragReversal": true,
+        "sampledTotalAndDroppedFrames": {
+          "wave": [
+            16,
+            3
+          ],
+          "hop": [
+            13,
+            0
+          ],
+          "peek": [
+            13,
+            0
+          ],
+          "walk": [
+            13,
+            0
+          ],
+          "groove": [
+            13,
+            0
+          ],
+          "nap": [
+            13,
+            0
+          ]
+        }
+      },
+      {
+        "viewport": "390x844",
+        "reducedMotion": true,
+        "dragReversal": true,
+        "sampledTotalAndDroppedFrames": {
+          "wave": [
+            13,
+            0
+          ],
+          "hop": [
+            13,
+            0
+          ],
+          "peek": [
+            13,
+            0
+          ],
+          "walk": [
+            13,
+            0
+          ],
+          "groove": [
+            13,
+            0
+          ],
+          "nap": [
+            13,
+            0
+          ]
+        }
+      },
+      {
+        "viewport": "360x740",
+        "videoBlocked": true,
+        "illustratedFallback": true
+      }
+    ],
+    "wavePlayback1366x768": [
+      {
+        "scenario": "immediate",
+        "canvasPoses": 2,
+        "video": [
+          {
+            "shown": 45,
+            "first": 33,
+            "last": 1500,
+            "dropped": 1,
+            "largestInterval": 34
+          },
+          {
+            "shown": 46,
+            "first": 0,
+            "last": 1500,
+            "dropped": 0,
+            "largestInterval": 34
+          },
+          {
+            "shown": 46,
+            "first": 0,
+            "last": 1500,
+            "dropped": 0,
+            "largestInterval": 34
+          }
+        ]
+      },
+      {
+        "scenario": "normal",
+        "canvasPoses": 1,
+        "video": [
+          {
+            "shown": 44,
+            "first": 33,
+            "last": 1500,
+            "dropped": 1,
+            "largestInterval": 67
+          }
+        ]
+      },
+      {
+        "scenario": "rejected",
+        "canvasPoses": 20,
+        "video": []
+      },
+      {
+        "scenario": "stalled",
+        "canvasPoses": 20,
+        "video": []
+      }
+    ],
+    "measurement": "first, last and largestInterval are media times in milliseconds. Sampled startup drops vary by run. Video frames include held drawings."
+  },
+  "checks": {
+    "mascot": 12,
+    "sleeve": 14,
+    "localJournal": 4,
+    "journalRenderer": 21,
+    "journeys": {
+      "local": [
+        "zh-360",
+        "zh-1366",
+        "en-360",
+        "en-1366"
+      ],
+      "public": [
+        "zh-360",
+        "zh-1366",
+        "en-360",
+        "en-1366"
+      ]
+    },
+    "deferredImages": 5,
+    "localTracks": 6,
+    "publicSynthesizedTracks": [
+      {
+        "seconds": 40.32,
+        "peak": 0.17397,
+        "rms": 0.03329
+      },
+      {
+        "seconds": 54.72,
+        "peak": 0.19546,
+        "rms": 0.03719
+      },
+      {
+        "seconds": 51.84,
+        "peak": 0.21557,
+        "rms": 0.03643
+      }
+    ]
+  },
+  "limits": [
+    "Chrome desktop and touch emulation only. No physical phone or Safari test.",
+    "No production connection, deployment or domain change.",
+    "Audio levels were checked programmatically."
+  ]
+}

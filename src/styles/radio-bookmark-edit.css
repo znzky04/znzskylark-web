@@ -1,0 +1,31 @@
+.ss-ruler .ss-bookmark-positioned { z-index: 2; }
+.ss-bookmark-note, .synthesis-sound .ss-bookmark-invite {
+  min-width: 0; margin: 5px 0 0; color: var(--ss-muted); font-size: 13px; line-height: 1.6;
+}
+.ss-bookmark-note summary { display: flex; align-items: baseline; gap: 6px; cursor: pointer; list-style: none; }
+.ss-bookmark-note summary::-webkit-details-marker { display: none; }
+.ss-bookmark-note summary::after { content: '⌄'; color: var(--ss-acid); }
+.ss-bookmark-note[open] summary::after { transform: rotate(180deg); }
+.ss-bookmark-note summary span { min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.ss-bookmark-note[open] summary span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ss-bookmark-note summary:focus-visible { outline: 2px solid var(--ss-acid); outline-offset: 2px; }
+.ss-edit-tools, .ss-edit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; }
+.ss-edit-tools button, .ss-edit-actions button {
+  display: inline-flex; min-height: 44px; align-items: center; gap: 7px; padding: 0;
+  font-size: 13px; font-weight: 580;
+}
+.ss-edit-tools button { color: var(--ss-ink); }
+.ss-edit-notice { color: var(--ss-muted); font-size: 12px; }
+.ss-edit-panel { border-top: 1px solid var(--ss-line); padding-top: 12px; }
+.ss-edit-panel label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ss-muted); }
+.ss-edit-panel label strong { color: var(--ss-acid); font-variant-numeric: tabular-nums; }
+.ss-edit-panel input { width: 100%; accent-color: var(--ss-acid); min-height: 32px; cursor: pointer; margin: 0; }
+.ss-edit-panel textarea {
+  display: block; box-sizing: border-box; width: 100%; margin-top: 5px; padding: 6px 8px;
+  border: 1px solid var(--ss-line); border-radius: 2px; background: transparent; color: var(--ss-ink);
+  font: inherit; font-size: 14px; line-height: 1.6; resize: vertical;
+}
+.ss-edit-panel textarea::placeholder { color: var(--ss-muted); }
+.ss-edit-panel :is(input, textarea):focus-visible { outline: 2px solid var(--ss-acid); outline-offset: 1px; }
+.ss-edit-actions .ss-edit-save { color: var(--ss-acid); }
+.ss-edit-actions .ss-edit-restore { margin-inline-start: auto; color: var(--ss-muted); }

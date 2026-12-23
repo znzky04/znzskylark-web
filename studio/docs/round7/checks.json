@@ -1,0 +1,134 @@
+{
+  "tag": "study-07",
+  "browser": "159.0.8154.59",
+  "offline": true,
+  "site": {
+    "passed": 10,
+    "sizes": [
+      "1440x900",
+      "390x844",
+      "1366x768",
+      "375x667",
+      "1024x768",
+      "667x375",
+      "768x1024",
+      "568x320",
+      "880x540",
+      "320x568"
+    ],
+    "stepsPerSize": [
+      "home",
+      "gestures",
+      "bio",
+      "music",
+      "keyboard",
+      "character",
+      "storm",
+      "workbench",
+      "dialogue",
+      "surf",
+      "gametrace"
+    ],
+    "projects": [
+      {
+        "slug": "character",
+        "title": "语音驱动 3D 虚拟人",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "storm",
+        "title": "Persona Storm",
+        "parts": 3,
+        "zoom": true,
+        "options": 4
+      },
+      {
+        "slug": "workbench",
+        "title": "Comfy Workbench",
+        "parts": 3,
+        "zoom": true,
+        "options": 4
+      },
+      {
+        "slug": "dialogue",
+        "title": "论文变成一场对谈",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "surf",
+        "title": "SURF 2024 音频源分离",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "gametrace",
+        "title": "GameTrace AI",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      }
+    ],
+    "tracks": [
+      "Cosmetic",
+      "若能触及群星",
+      "Lulala! Lululala!",
+      "当飞鸟划过天空",
+      "故风吟游之地",
+      "原色"
+    ],
+    "bookmarks": [
+      70,
+      42
+    ],
+    "missingTrack": "Stop and show error. User can retry or change tracks."
+  },
+  "portrait": {
+    "results": [
+      "1440x900",
+      "390x844",
+      "568x320",
+      "320x568",
+      "768x1024",
+      "1024x768",
+      "880x540",
+      "375x667",
+      "667x375",
+      "1366x768"
+    ],
+    "failures": [],
+    "webglFallback": true
+  },
+  "export": {
+    "ok": true,
+    "reader": "@doki-land/live2d-renderer",
+    "source": "7c70dec7e9bf07cd28c19a42db443332cdee198c070f637619c5605025bcda90",
+    "canvas": {
+      "width": 1152,
+      "height": 1280
+    },
+    "artMeshes": 16,
+    "parameters": 12,
+    "vertices": 1976,
+    "triangles": 3264,
+    "maskReferences": 4,
+    "atlasWidth": 2048,
+    "atlasHeight": 2048,
+    "texelsMatched": 1572805,
+    "singleAxisAndNeutral": 25,
+    "multiAxis": 50,
+    "maxEndpointErrorPx": 0.000030517578125,
+    "maxVertexErrorPx": 0.007120641738509903,
+    "maxOpacityError": 0.000015926780179142952,
+    "foldedTriangles": 0,
+    "mocBytes": 3136576,
+    "limitations": [
+      "Official Cubism Core not tested.",
+      "No facial tracking, physics, recorded motions or CMO3."
+    ]
+  }
+}

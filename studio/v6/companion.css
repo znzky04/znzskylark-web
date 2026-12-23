@@ -1,0 +1,93 @@
+/* The selected cover is independent of the companion. */
+.print img.lyric{opacity:0;inset:-1% -6% auto auto;width:84%;height:104%;object-fit:cover;object-position:center top}
+[data-sleeve="lyric"] .print [data-hui]:not(.lyric){opacity:0}
+[data-sleeve="lyric"] .print .lyric{opacity:1}
+[data-sleeve="lyric"] .print .type{z-index:1;left:5%;top:10%;font-size:7.2cqw}
+[data-sleeve="lyric"] .print .edition{bottom:21%;font-size:4.5cqw;text-shadow:.2cqw .3cqw #4d1011,0 0 1.8cqw #450510}
+[data-sleeve="lyric"] .print .bars{bottom:9%}
+#hui-pet{--gold:#f2cd8a;--ink:#fff0d6;--ground:1;position:fixed;z-index:68;left:0;top:0;user-select:none;color:var(--ink);font:500 13px/1.45 "Space Grotesk","Skylark Sans",sans-serif;pointer-events:none;-webkit-tap-highlight-color:transparent}
+#hui-pet:not([data-ready]),body:has(dialog[open]) #hui-pet{visibility:hidden}
+#hui-pet button{pointer-events:auto;touch-action:manipulation}
+#hui-pet button:focus-visible{outline:2px solid #ffcb7f;outline-offset:1px}
+#pet-face,#pet-face canvas,#pet-face video,#pet-face img{position:absolute;inset:0;width:100%;height:100%}
+#pet-face{touch-action:none!important;cursor:grab;border-radius:46%;-webkit-touch-callout:none}
+#pet-face:active{cursor:grabbing}
+#pet-face :is(canvas,video,img){transform-origin:50% 93%;transform:var(--posture,none);pointer-events:none;object-fit:contain;filter:drop-shadow(0 4px 3px #1a071064)}
+#hui-pet[data-clip] canvas{visibility:hidden}
+#pet-face video{display:block;opacity:0}
+#hui-pet[data-clip] video{opacity:1}
+#pet-face img{object-fit:contain;padding:7%}
+#hui-pet:not(.away)::before{content:"";position:absolute;bottom:2.5%;left:17%;width:65%;height:9%;border-radius:50%;background:radial-gradient(ellipse,#ffcf8188 1%,#bd462450 39%,transparent 68%);border-bottom:1px solid #f4c2788a;box-shadow:0 4px 20px #ec5a2a2b;opacity:var(--ground);transform:scaleX(var(--ground))}
+#pet-cues,#pet-recall{position:absolute;z-index:2;right:0;bottom:0;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;isolation:isolate}
+#pet-cues::before,#pet-recall::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:50%;border:1px solid #e5c079aa;box-shadow:0 2px 9px #13030980,inset 0 0 0 3px #0a0608,inset 0 0 0 4px #ccaa623d;background:linear-gradient(145deg,#77231e,#310e17 80%)}
+#pet-cues svg{width:18px;height:18px;color:#ffdf9d}
+#pet-cues:hover::before,#pet-cues[aria-expanded=true]::before,#pet-recall:hover::before{background:#ae2c20;border-color:#ffda8f}
+#pet-cues:hover svg{transform:scale(1.12)}
+html[lang=en] #pet-recall{font-size:11px;letter-spacing:-.045em}
+#pet-recall{font:italic 600 16px Fraunces,"Skylark Serif",serif;color:#ffe1a7;width:100%;height:100%}
+#pet-actions{pointer-events:auto;position:fixed;z-index:5;width:min(284px,100vw - 16px);max-height:calc(100dvh - 14px);overflow:auto;overscroll-behavior:contain;padding:15px 17px 10px;color:var(--ink);text-align:left;background:radial-gradient(ellipse at 95% -12%,#61231f88,transparent 56%),linear-gradient(135deg,#211217fa,#100e12fa);border:1px solid #e5bd7459;box-shadow:0 14px 48px #07020882,inset 0 0 0 4px #160e11,inset 0 0 0 5px #e0b9851a;backdrop-filter:blur(12px)}
+#pet-actions::before{content:"";position:absolute;inset:-134px -52px auto auto;width:225px;height:225px;border-radius:100%;pointer-events:none;clip-path:inset(134px 52px 0 0);background:repeating-radial-gradient(circle,#ecc4781a,#ecc4781a .75px,transparent 1.3px,transparent 5px);mask-image:radial-gradient(circle,black 22%,transparent 70%)}
+#pet-actions header{display:flex;align-items:center;gap:9px;position:relative}
+#pet-actions i{font:italic 500 30px/1 Fraunces,serif;color:var(--gold);letter-spacing:-1px}
+#pet-actions header span{font-size:11px;letter-spacing:.09em;color:#e4c5a1}
+#pet-close{margin-left:auto;font-size:21px;line-height:1;font-weight:300;width:32px;height:32px;color:#ffdca3}
+#pet-actions p{font-size:12px;line-height:1.55;color:#f3dec8cf;margin:5px 0 11px}
+.pet-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #dbaf7e54;padding-block:4px}
+.pet-steps button{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:58px;letter-spacing:.06em}
+.pet-steps svg{width:22px;height:22px;fill:none;stroke:#ecbf79;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#pet-actions button:hover,#pet-actions button:focus-visible{color:#ffd784;background:#ca633d24}
+#pet-actions footer{display:flex;align-items:center;margin-top:5px;gap:4px;color:#ebd5bd}
+#pet-actions footer button{padding:0 6px;min-height:34px;font-size:12px}
+#pet-random{margin-right:auto;display:flex;align-items:center;gap:7px}
+#pet-random::before{content:"";height:12px;width:23px;border-radius:10px;background:radial-gradient(circle at 6px 6px,#ecc784 3px,transparent 4px),#554645}
+#pet-random[aria-pressed=true]::before{background:radial-gradient(circle at 17px 6px,#ffe9b6 3px,transparent 4px),#b72d22}
+#pet-actions:focus{outline:none}
+#hui-pet:not(.away)::after{content:"";position:absolute;z-index:-1;inset:10% -4% 0;background:radial-gradient(closest-side,#f57d3d32,transparent)}
+#pet-cues svg{pointer-events:none}
+#hui-pet.small #pet-face{width:83%;height:85%;top:1%}
+@media (max-width:699px){
+ body[data-page=home] #hui-pet:not(.perched) #pet-face{width:88%;height:89%;left:-3%;top:2%}
+ body[data-page=home] #hui-pet:not(.perched):not(.away)::before{left:12%;bottom:11%;width:58%}
+ body[data-page=home] #pet-cues{right:0;bottom:0}
+ body[data-page=home] #pet-cues::before{inset:6px}
+}
+#hui-pet.small:not(.away)::before{left:11%;bottom:16%}
+#hui-pet.small #pet-cues{width:min(38px,50%);height:auto;aspect-ratio:1}
+#hui-pet.small #pet-cues::before{inset:4px}
+@media (max-width:600px){#pet-actions{width:calc(100vw - 16px);padding:11px 17px 8px}#pet-actions p{margin:2px 0 7px}.pet-steps button{min-height:49px}}
+@media (pointer:coarse){#pet-cues{width:44px;height:44px}#pet-actions footer button{min-height:40px}}
+@media (max-height:380px){#pet-actions{padding:9px 13px 6px}#pet-actions p{margin:1px 0 5px}.pet-steps button{min-height:48px}}
+@media (prefers-reduced-motion:no-preference){
+ #pet-actions:not([hidden]){animation:pet-open .2s ease-out}
+  @keyframes pet-open{from{opacity:0;translate:0 7px}}
+  dialog.hui-room[open].pet-entrance{animation:pet-iris .48s cubic-bezier(.2,.65,.22,1)}
+  dialog.hui-room[open].pet-entrance::backdrop{animation:pet-shade .48s ease-out}
+  @keyframes pet-iris{from{clip-path:circle(1px at var(--px) var(--py))}to{clip-path:circle(145vmax at var(--px) var(--py))}}
+  @keyframes pet-shade{from{background:transparent}45%{background:#9f271d77}}
+}
+@media print{#hui-pet{display:none!important}}
+/* The small portrait stays alongside navigation while the article scrolls. */
+@media (max-width:1099px),(max-height:579px){
+  body:has(#hui-pet) #pages .bar{margin-right:94px;gap:clamp(9px,2vw,24px)}
+  #hui-pet.perched #pet-face{width:64%;height:100%}
+  #hui-pet.perched #pet-face canvas{object-fit:contain}
+  #hui-pet.perched #pet-cues{width:35px;height:35px;right:0;bottom:calc(50% - 18px)}
+  #hui-pet.perched:not(.away)::before{left:7%;width:50%}
+}
+@media (max-width:430px){
+  body:has(#hui-pet) #pages .bar{margin-inline:10px 89px;gap:clamp(6px,2vw,9px);letter-spacing:0}
+  body:has(#hui-pet) .bar [data-home] span{display:none}
+}
+@media(max-width:365px){
+  body:has(#hui-pet) #pages .bar{margin-inline:8px 83px;gap:5px;font-size:11.5px}
+}
+.chapter-art[data-art="0"]>img,.listening-art>img{mask-image:linear-gradient(#000 80%,transparent 99%)}
+.pet-hint{display:none}
+@media (hover:hover) and (min-width:860px){
+  .pet-hint{display:block;position:absolute;left:var(--hint-x,50%);translate:-50% 0;bottom:99%;width:max-content;color:#ffe5b6;letter-spacing:.04em;font-size:12px;opacity:0;padding:5px 10px;background:#180f12ed;border-block:1px solid #d2aa6557;box-shadow:0 6px 14px #10060950}
+  .hint-below .pet-hint{bottom:auto;top:99%}
+  #hui-pet[data-motion=idle]:not(.perched):not(:has(#pet-actions:not([hidden]))) #pet-face:is(:hover,:focus-visible) + .pet-hint{opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pet-hint{transition:opacity .19s ease .18s}
+}

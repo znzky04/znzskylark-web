@@ -1,0 +1,25 @@
+.pet-call { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 45; }
+.pet-call button { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid #676b81; border-radius: 22px; background: #14172f; color: #f8f1df; box-shadow: 0 2px 10px #090b1c24; font-size: 13px; font-weight: 700; }
+.pet-call button:hover, .pet-call button:focus-visible { color: #ddf881; }
+
+.journal-pet-slot:empty { display: none; }
+.journal-pet-slot button {
+  position: relative; display: grid; place-items: center; min-height: 44px; min-width: 52px;
+  padding: 0 5px; background: transparent; border: 0; color: var(--syn-lime);
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  white-space: nowrap;
+}
+.journal-pet-slot button::before {
+  content: ''; position: absolute; inset: 9px 0;
+  border: 1px solid currentColor; border-radius: 2px; opacity: .42; pointer-events: none;
+}
+.journal-pet-slot button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@media (max-width: 460px) {
+  .syn-inner .syn-header:has(.journal-pet-slot button) { gap: 4px; padding-inline: 10px; }
+  .syn-inner .syn-header:has(.journal-pet-slot button) .syn-brand { gap: 3px; font-size: 10px; }
+  .syn-inner .syn-header:has(.journal-pet-slot button) nav a { min-width: 34px; }
+}
+@media (max-width: 370px) {
+  .syn-inner .syn-header:has(.journal-pet-slot button) .syn-brand { min-width: 44px; justify-content: center; }
+  .syn-inner .syn-header:has(.journal-pet-slot button) .syn-brand span { display: none; }
+}

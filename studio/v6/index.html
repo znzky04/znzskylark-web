@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>周恩泽 · ZNZSKYLARK</title>
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#0b090b;color:#f7e9d9;display:grid;grid-template-rows:auto minmax(0,1fr);--line:#efd7a530;--hot:#ffd18a}
+header,nav,.actors,header b,.end{display:flex;align-items:center}
+header{height:52px;gap:clamp(12px,2.8vw,52px);padding:0 3.4vw;border-bottom:1px solid var(--line);font-size:14px}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--hot)}
+a:focus-visible,button:focus-visible{outline-offset:3px;outline:2px solid var(--hot)}
+header b{font:italic 500 18px Fraunces;gap:12px}header b span{color:var(--hot);font-size:16px;border-left:1px solid var(--line);padding-left:12px}
+nav,.end{gap:clamp(12px,2vw,36px);height:100%}nav a{display:grid;align-items:center;height:100%;position:relative;letter-spacing:.08em}nav a[aria-current]{color:var(--hot)}nav a[aria-current]::after{content:"";position:absolute;width:100%;height:2px;background:currentColor;bottom:0}
+.actors{margin-left:auto;gap:10px}.actors a{margin-left:6px}.end{font-size:13px}header a,header button{white-space:nowrap}
+iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:900px){header{padding:0 2.5vw;gap:2vw}header b{display:none}.actors{gap:7px}}
+@media(max-width:630px){header{font-size:13px;height:44px;padding:0 15px;gap:16px}.end{gap:15px}.actors a{margin:0}.actors{gap:0}}
+@media(max-width:359px){header{padding:0 10px;gap:12px;font-size:12px}.end{gap:10px;font-size:12px}}
+@media(max-height:440px){header{height:36px}}
+</style>
+</head>
+<body>
+<header>
+  <b>Skylark <span>Studio</span></b>
+  <nav aria-label="预览导航"><a href="nocturne.html" aria-current="page">首页</a></nav>
+  <div class="actors"><a href="casting.html" id="choose" aria-haspopup="dialog">惠</a></div>
+  <div class="end"><a href="history.html">历程</a><a id="pop" target="_blank" rel="noopener" href="nocturne.html"><span class="long">单独</span>打开 ↗</a></div>
+</header>
+<iframe title="首页预览" allow="autoplay"></iframe>
+<dialog class="hui-room" aria-label="惠动态试镜"><iframe title="惠动态试镜"></iframe></dialog>
+<script>
+  const $=s=>document.querySelector(s), frame=$('body>iframe'), box=$('dialog'), cast=$('dialog iframe');
+  let english=new URLSearchParams(location.search).get('lang')==='en';
+  frame.src=english?'nocturne.html?lang=en':'nocturne.html';
+  window.addEventListener('message',e=>{
+    if(e.source!==frame.contentWindow||e.data?.type!=='skylark-edition')return;
+    english=e.data.en;
+    document.documentElement.lang=english?'en':'zh-CN';
+    const url=english?'nocturne.html?lang=en':'nocturne.html';
+    $('#pop').href=$('nav a').href=url;
+    $('nav').setAttribute('aria-label',english?'Preview navigation':'预览导航');
+    frame.title=english?'Homepage preview':'首页预览';
+    cast.title=english?'Megumi’s studio':'惠动态试镜';
+    box.setAttribute('aria-label',cast.title);
+    $('#choose').textContent=english?'Megumi':'惠';
+    $('#choose').href=english?'casting.html?lang=en':'casting.html';
+    $('nav a').textContent=english?'Home':'首页';
+    $('.end a').textContent=english?'Archive · 中文':'历程';
+    $('#pop').textContent=english?'Open ↗':'单独打开 ↗';
+    document.title=english?'Enze Zhou · ZNZSKYLARK':'周恩泽 · ZNZSKYLARK';
+  });
+  $('#choose').onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    cast.src=$('#choose').href;
+    box.showModal();
+  };
+  window.addEventListener('message',e=>{
+    if(e.source===cast.contentWindow && box.open && e.data?.type==='skylark-close')box.close();
+  });
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  box.addEventListener('close',()=>cast.removeAttribute('src'));
+</script>
+</body>
+</html>

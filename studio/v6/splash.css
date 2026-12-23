@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Nocturne EZ Opening Splash ("落针 · 天幕回响")
+   Zero-dependency drop-in stylesheet for znzskylark / Nocturne
+   ========================================================================== */
+
+/* 1. Zero-FOUC initial obsidian veil before JS mounts (auto-clears in 4.5s fail-safe) */
+html.noc-sp-pending body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #070609;
+  pointer-events: all;
+  animation: nocSpFailsafe 0.35s ease 4.5s forwards;
+}
+
+@keyframes nocSpFailsafe {
+  to {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+html.noc-sp-lock,
+html.noc-sp-lock body {
+  overflow: hidden !important;
+}
+
+/* 2. Gentle hero settle handoff (avoids touching .album 3D inline transforms) */
+html.noc-sp-lock main.hero .vinyl {
+  opacity: var(--sp-record-opacity, 0);
+}
+
+html.noc-sp-lock main.hero .vinyl .noc-sp-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+html.noc-sp-pre main.hero .noc-top,
+html.noc-sp-pre main.hero .noc-identity,
+html.noc-sp-pre main.hero .noc-player,
+html.noc-sp-pre main.hero .noc-right,
+html.noc-sp-pre main.hero .noc-foot {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html.noc-sp-settled main.hero .noc-top,
+html.noc-sp-settled main.hero .noc-identity,
+html.noc-sp-settled main.hero .noc-player,
+html.noc-sp-settled main.hero .noc-right,
+html.noc-sp-settled main.hero .noc-foot {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.65s ease,
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.noc-sp-settled main.hero .noc-identity { transition-delay: 0.06s; }
+html.noc-sp-settled main.hero .noc-player   { transition-delay: 0.12s; }
+html.noc-sp-settled main.hero .noc-right    { transition-delay: 0.16s; }
+html.noc-sp-settled main.hero .noc-foot     { transition-delay: 0.2s; }
+
+/* 3. Splash Root Overlay (above #hui-pet z-index: 68 and #pages z-index: 50) */
+#noc-splash {
+  --sp-bg: #070609;
+  --sp-ivory: #f6f0e6;
+  --sp-gold: #e8c074;
+  --sp-gold-bright: #fce3aa;
+  --sp-crimson: #db2c2c;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--sp-ivory);
+  font-family: "Space Grotesk", "Skylark Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Velvet obsidian aperture shutter curtains */
+.noc-sp-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--sp-bg);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.noc-sp-curtain-top {
+  top: 0;
+  border-bottom: 1px solid rgba(232, 192, 116, var(--seam-alpha, 0));
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+}
+
+.noc-sp-curtain-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(232, 192, 116, var(--seam-alpha, 0));
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* Precision HiDPI Canvas */
+.noc-sp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Corner Pressing Telemetry Chrome */
+.noc-sp-chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 2.8vw, 32px) clamp(20px, 3.6vw, 44px);
+  padding-top: max(clamp(18px, 2.8vw, 32px), env(safe-area-inset-top));
+  padding-bottom: max(clamp(18px, 2.8vw, 32px), env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.noc-sp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.noc-sp-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(246, 240, 230, 0.74);
+  text-transform: uppercase;
+}
+
+.noc-sp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sp-crimson);
+  box-shadow: 0 0 10px rgba(219, 44, 44, 0.85);
+  opacity: 0;
+}
+
+.noc-sp-rpm {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sp-gold);
+}
+
+.noc-sp-folio {
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: rgba(246, 240, 230, 0.42);
+}
+
+.noc-sp-skip {
+  pointer-events: auto;
+  white-space: nowrap;
+  appearance: none;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(246, 240, 230, 0.62);
+  background: rgba(7, 6, 9, 0.58);
+  border: 1px solid rgba(232, 192, 116, 0.26);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.noc-sp-skip:hover,
+.noc-sp-skip:focus-visible {
+  color: var(--sp-gold-bright);
+  border-color: rgba(232, 192, 116, 0.68);
+  background: rgba(18, 12, 15, 0.82);
+  outline: none;
+}
+
+/* Center Editorial EZ Monogram Lockup */
+.noc-sp-typo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.noc-sp-scrim {
+  position: absolute;
+  width: min(420px, 78vw);
+  height: min(240px, 42vh);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(7, 6, 9, 0.84) 0%, rgba(7, 6, 9, 0.46) 54%, transparent 78%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.noc-sp-lockup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.noc-sp-clip {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.noc-sp-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateY(120%);
+}
+
+.noc-sp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", "Skylark Sans", sans-serif;
+  font-size: clamp(10px, 1.1vw, 12px);
+  letter-spacing: 0.28em;
+  color: var(--sp-gold);
+  margin-bottom: 10px;
+}
+
+.noc-sp-dash {
+  width: 18px;
+  height: 1px;
+  background: var(--sp-crimson);
+  display: inline-block;
+}
+
+.noc-sp-ez-wrap {
+  padding: 4px 16px;
+}
+
+.noc-sp-ez {
+  font-family: "Fraunces", "Didot", "Bodoni MT", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(54px, 8.6vw, 96px);
+  line-height: 1;
+  color: var(--sp-ivory);
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  text-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.92),
+    0 0 28px rgba(232, 192, 116, 0.18);
+}
+
+.noc-sp-quote-wrap {
+  margin-top: 14px;
+}
+
+.noc-sp-quote {
+  font-family: "Skylark Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(12px, 1.35vw, 14px);
+  letter-spacing: 0.18em;
+  color: rgba(246, 240, 230, 0.8);
+}
+
+@media (max-width: 420px) {
+  .noc-sp-folio, .noc-sp-tally, .noc-sp-rpm { font-size: 10px; letter-spacing: 0.14em; }
+  .noc-sp-skip { min-height: 44px; letter-spacing: 0.12em; }
+  .noc-sp-typo { padding-inline: 12px; }
+  .noc-sp-quote { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.noc-sp-pending body::before,
+  #noc-splash {
+    display: none !important;
+  }
+  html.noc-sp-pre main.hero .noc-top,
+  html.noc-sp-pre main.hero .noc-identity,
+  html.noc-sp-pre main.hero .noc-player,
+  html.noc-sp-pre main.hero .noc-right,
+  html.noc-sp-pre main.hero .noc-foot {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

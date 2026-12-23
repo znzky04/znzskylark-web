@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ZNZSKYLARK · 首页选稿</title>
+<style>
+@font-face{font-family:Space;src:url("v1/assets/space.woff2")}
+@font-face{font-family:Sans;src:url("v2/assets/sans.woff")}
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#ecebe8;font:500 14px Space,Sans,sans-serif;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh;overflow:hidden}
+header,nav,aside,a,header b{display:flex;align-items:center}
+header{height:50px;justify-content:space-between;gap:16px;padding:0 2vw;border-bottom:1px solid #ffffff17}
+header b{letter-spacing:.18em;font-size:13px;gap:14px}
+b span{font-weight:400;color:#a7a8ae;font-size:12px;letter-spacing:.06em}
+a{color:#b1b2b8;text-decoration:none;min-height:36px;white-space:nowrap;gap:9px}
+a:focus-visible{outline:2px solid #f1dbac;outline-offset:2px}
+a:hover,a[aria-current]{color:white}
+nav{align-self:stretch;gap:clamp(24px,3.5vw,60px)}
+nav a{height:100%;position:relative}
+nav a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tint)}
+nav a[aria-current]::after{position:absolute;content:"";inset:auto 0 0;height:2px;background:var(--tint)}
+aside{gap:clamp(15px,1.9vw,30px);font-size:13px}
+iframe{display:block;border:none;width:100%;height:100%;min-width:0;min-height:0}
+@media(max-width:950px){header b span{display:none}header b{font-size:11px;letter-spacing:.1em}nav{gap:18px}}
+@media(max-width:745px){header b{display:none}header{height:42px;padding:0 3vw}header a{font-size:12px}aside{gap:15px}}
+@media(max-width:535px){nav{gap:3.3vw}aside{gap:3.2vw}header{gap:2vw}a{gap:4px}#pop span{display:none}nav a::before{width:5px;height:5px}}
+@media(max-width:365px){header{height:38px}nav a::before{display:none}nav,aside{gap:2.7vw}a{letter-spacing:-.025em}}
+@media(max-height:500px){header{height:36px}}
+</style>
+</head>
+<body>
+<header>
+  <b>ZNZSKYLARK<span>首页选稿 02</span></b>
+  <nav aria-label="选择第二轮首页">
+    <a href="#dawn" style="--tint:#9ed5ff">金羽来信</a>
+    <a href="#air" style="--tint:#efa94a">声场</a>
+    <a href="#mark" style="--tint:#f66752">个人志</a>
+  </nav>
+  <aside>
+    <a href="v1/index.html" aria-label="第一轮三份原稿">旧稿</a>
+    <a href="history.html" aria-label="阅读开发历程">历程</a>
+    <a id="pop" href="v2/dawn.html" target="_blank" rel="noopener" aria-label="在新标签页单独打开本版"><span>单独打开</span>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4H4v12h12v-5M11 3h6v6M17 3 9 11"/></svg>
+    </a>
+  </aside>
+</header>
+<iframe allow="autoplay" title="首页预览"></iframe>
+<script>
+  const links=Array.from(document.querySelectorAll('nav a'));
+  function select(){
+    const chosen=links.find(link=>link.hash===location.hash)||links[0];
+    for(const link of links){
+      if(link===chosen)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    const frame=document.createElement('iframe');
+    frame.title=chosen.textContent+' · 周恩泽';
+    frame.allow='autoplay';
+    frame.src='v2/'+chosen.hash.slice(1)+'.html';
+    document.title=frame.title+' · 首页选稿';
+    document.querySelector('#pop').href=frame.src;
+    document.querySelector('iframe').replaceWith(frame);
+  }
+  addEventListener('hashchange',select);
+  select();
+</script>
+</body>
+</html>

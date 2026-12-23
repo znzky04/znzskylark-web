@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>日光盘 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body[data-design="daylight"] {
+      background-color: #f4f7fa;
+    }
+
+    main.hero {
+      --paper: #f4f7fa;
+      --paper-glass: rgba(255, 255, 255, 0.62);
+      --paper-glass-strong: rgba(255, 255, 255, 0.82);
+      --ink: #1b2b34;
+      --ink-soft: rgba(27, 43, 52, 0.78);
+      --ink-muted: rgba(27, 43, 52, 0.48);
+      --line: rgba(27, 43, 52, 0.12);
+      --line-strong: rgba(27, 43, 52, 0.22);
+      --coral: #d44638;
+      --coral-deep: #ab3125;
+      --coral-soft: rgba(212, 70, 56, 0.12);
+      --sky-tint: rgba(173, 218, 238, 0.44);
+      --peach-tint: rgba(252, 214, 188, 0.36);
+      --lilac-tint: rgba(216, 208, 245, 0.3);
+      --mx: 0;
+      --my: 0;
+      --tilt: 18deg;
+      --glare: 34%;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ink);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(58% 66% at 18% 24%, var(--sky-tint) 0%, rgba(173, 218, 238, 0) 70%),
+        radial-gradient(52% 58% at 86% 18%, var(--peach-tint) 0%, rgba(252, 214, 188, 0) 68%),
+        radial-gradient(54% 60% at 72% 88%, var(--lilac-tint) 0%, rgba(216, 208, 245, 0) 70%),
+        radial-gradient(46% 48% at 32% 76%, rgba(255, 255, 255, 0.85) 0%, rgba(244, 247, 250, 0) 72%),
+        linear-gradient(135deg, #f8fafc 0%, #f1f6f9 52%, #f7f4f6 100%);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: clamp(14px, 2.2vh, 28px) clamp(20px, 4.2vw, 64px) clamp(12px, 1.9vh, 24px);
+      box-sizing: border-box;
+    }
+
+    main.hero *,
+    main.hero *::before,
+    main.hero *::after {
+      box-sizing: border-box;
+    }
+
+    /* Translucent optical caustic & whisper watermark */
+    main.hero .day-atmos {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    main.hero .day-atmos::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background:
+        conic-gradient(
+          from 210deg at 34% 46%,
+          rgba(255, 255, 255, 0) 0deg,
+          rgba(162, 224, 248, 0.14) 38deg,
+          rgba(232, 198, 255, 0.12) 72deg,
+          rgba(255, 224, 196, 0.12) 108deg,
+          rgba(255, 255, 255, 0) 156deg,
+          rgba(255, 255, 255, 0) 360deg
+        );
+      transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px), 0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .day-atmos::after {
+      content: "";
+      position: absolute;
+      left: 52%;
+      top: 10%;
+      bottom: 11%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(27, 43, 52, 0.08) 22%, rgba(27, 43, 52, 0.08) 78%, transparent 100%);
+    }
+
+    main.hero .day-watermark {
+      position: absolute;
+      right: clamp(18px, 3.8vw, 58px);
+      top: clamp(50px, 7.2vh, 84px);
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(32px, 5.4vw, 86px);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(27, 43, 52, 0.042);
+      transform: translate3d(calc(var(--mx) * -7px), calc(var(--my) * -4px), 0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top Bar */
+    main.hero .day-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: clamp(8px, 1.2vh, 14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main.hero .day-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    main.hero .day-prism-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: conic-gradient(from 40deg, #9ce0f7, #f4c6e8, #ffe0b5, #a9edd8, #9ce0f7);
+      box-shadow: 0 0 0 1px rgba(27, 43, 52, 0.14), 0 0 12px rgba(156, 224, 247, 0.7);
+    }
+
+    main.hero .day-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(12px, 0.92vw, 13.5px);
+      letter-spacing: 0.24em;
+      color: var(--ink);
+    }
+
+    main.hero .day-tag {
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      padding-left: 11px;
+      border-left: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    main.hero .day-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+    }
+
+    main.hero .day-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 6px 3px;
+      color: var(--ink-soft);
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.22s ease;
+    }
+
+    main.hero .day-nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      height: 1.5px;
+      background: var(--coral);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .day-nav-btn:hover,
+    main.hero .day-nav-btn:focus-visible {
+      color: var(--ink);
+      outline: none;
+    }
+
+    main.hero .day-nav-btn:hover::after,
+    main.hero .day-nav-btn:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    main.hero .day-nav-btn:focus-visible {
+      box-shadow: 0 0 0 1.5px var(--coral);
+      border-radius: 3px;
+    }
+
+    main.hero .day-sound-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 43, 52, 0.16);
+      background: var(--paper-glass-strong);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      box-shadow: 0 2px 10px rgba(27, 43, 52, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    main.hero .day-sound-btn::after {
+      display: none;
+    }
+
+    main.hero .day-sound-btn:hover,
+    main.hero .day-sound-btn:focus-visible {
+      border-color: var(--coral);
+      color: var(--coral-deep);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    main.hero .day-sound-btn[aria-pressed="true"] {
+      border-color: rgba(212, 70, 56, 0.55);
+      background: rgba(255, 244, 241, 0.92);
+      color: var(--coral-deep);
+      box-shadow: 0 4px 16px rgba(212, 70, 56, 0.14);
+    }
+
+    main.hero .day-vu {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    main.hero .day-vu i {
+      display: block;
+      width: 2px;
+      border-radius: 1px;
+      background: var(--coral);
+    }
+
+    main.hero .day-vu i:nth-child(1) { height: 4px; opacity: 0.65; }
+    main.hero .day-vu i:nth-child(2) { height: 9px; }
+    main.hero .day-vu i:nth-child(3) { height: 6px; opacity: 0.8; }
+
+    main.hero .day-sound-btn[aria-pressed="true"] .day-vu i:nth-child(1) {
+      animation: dayVu 0.68s ease-in-out infinite alternate;
+    }
+    main.hero .day-sound-btn[aria-pressed="true"] .day-vu i:nth-child(2) {
+      animation: dayVu 0.52s ease-in-out 0.14s infinite alternate;
+    }
+    main.hero .day-sound-btn[aria-pressed="true"] .day-vu i:nth-child(3) {
+      animation: dayVu 0.62s ease-in-out 0.26s infinite alternate;
+    }
+
+    @keyframes dayVu {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    /* Main Asymmetric Editorial Split */
+    main.hero .day-main {
+      position: relative;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      align-items: center;
+      gap: clamp(22px, 4.4vw, 68px);
+      min-height: 0;
+      padding: clamp(8px, 1.8vh, 24px) 0;
+    }
+
+    /* LEFT: Acrylic Jewel Case + Optical Iridescent CD */
+    main.hero .day-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2vh, 22px);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    main.hero .day-deck {
+      position: relative;
+      width: min(44vw, 64dvh, 540px);
+      aspect-ratio: 1.32 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      perspective: 1200px;
+      container-type: inline-size;
+    }
+
+    /* Soft sunlit desk shadow under jewel case & disc */
+    main.hero .day-deck::before {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 6%;
+      bottom: -4%;
+      height: 14%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(28, 52, 72, 0.14) 0%, rgba(160, 204, 232, 0.08) 48%, transparent 74%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    /* Optical Iridescent CD (clickable [data-disc]) */
+    main.hero .day-disc {
+      appearance: none;
+      position: absolute;
+      right: 1.5%;
+      top: 50%;
+      width: 66%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      z-index: 1;
+      transform: translate3d(calc(var(--mx) * 5px), calc(-50% + var(--my) * 4px), 0);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+
+    main.hero .day-disc:hover {
+      transform: translate3d(calc(4.5% + var(--mx) * 5px), calc(-50% + var(--my) * 4px), 0);
+    }
+
+    main.hero .day-disc:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 6px;
+    }
+
+    main.hero.is-playing .day-disc {
+      transform: translate3d(calc(6% + var(--mx) * 5px), calc(-50% + var(--my) * 4px), 0);
+    }
+
+    main.hero .day-disc-rotor {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        /* Center transparent hub cutout + metallic clamping ring */
+        radial-gradient(circle at 50% 50%,
+          rgba(244, 247, 250, 0.96) 0 11.5%,
+          rgba(27, 43, 52, 0.16) 11.6% 12.2%,
+          rgba(255, 255, 255, 0.68) 12.3% 21.5%,
+          rgba(168, 192, 210, 0.42) 21.6% 24.5%,
+          rgba(255, 255, 255, 0.85) 24.6% 26%,
+          rgba(255, 255, 255, 0) 26.5%
+        ),
+        /* Primary polycarbonate rainbow diffraction */
+        conic-gradient(
+          from var(--tilt),
+          #edf3f8 0deg,
+          #cdeeff 28deg,
+          #e3d4ff 56deg,
+          #ffdce8 84deg,
+          #fff1d6 112deg,
+          #d2f5ea 142deg,
+          #f5f9fc 178deg,
+          #c9ebff 212deg,
+          #dfd2ff 244deg,
+          #ffd9e4 274deg,
+          #ffefd2 304deg,
+          #cef3e6 332deg,
+          #edf3f8 360deg
+        );
+      box-shadow:
+        0 18px 40px rgba(27, 43, 52, 0.14),
+        0 4px 12px rgba(27, 43, 52, 0.08),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.92),
+        inset 0 0 0 3px rgba(178, 204, 224, 0.28);
+      animation: daySpin 14s linear infinite paused;
+      will-change: transform;
+    }
+
+    main.hero.is-playing .day-disc-rotor {
+      animation-play-state: running;
+    }
+
+    /* Fine optical data tracks & specular light wedge */
+    main.hero .day-disc-rotor::before {
+      content: "";
+      position: absolute;
+      inset: 2%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0) 0 2.5px,
+          rgba(27, 43, 52, 0.032) 2.6px 3.2px
+        );
+      -webkit-mask-image: radial-gradient(circle, transparent 27%, #000 28%, #000 96%, transparent 98%);
+      mask-image: radial-gradient(circle, transparent 27%, #000 28%, #000 96%, transparent 98%);
+      pointer-events: none;
+    }
+
+    main.hero .day-disc-rotor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from calc(var(--tilt) + 32deg),
+          transparent 0deg,
+          rgba(255, 255, 255, 0.72) 14deg,
+          rgba(164, 232, 255, 0.36) 24deg,
+          transparent 44deg,
+          transparent 176deg,
+          rgba(255, 255, 255, 0.62) 194deg,
+          rgba(255, 204, 224, 0.32) 208deg,
+          transparent 228deg,
+          transparent 360deg
+        );
+      -webkit-mask-image: radial-gradient(circle, transparent 23%, #000 25%);
+      mask-image: radial-gradient(circle, transparent 23%, #000 25%);
+      pointer-events: none;
+    }
+
+    /* Micro engraved disc ring text */
+    main.hero .day-disc-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44%;
+      height: 44%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(27, 43, 52, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+    }
+
+    main.hero .day-disc-hint {
+      position: absolute;
+      right: 7%;
+      bottom: 8%;
+      z-index: 4;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: "Space Grotesk", "Skylark Sans", sans-serif;
+      font-size: clamp(9.5px, 2.1cqw, 11px);
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(27, 43, 52, 0.12);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(27, 43, 52, 0.08);
+      pointer-events: none;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    main.hero .day-disc:hover .day-disc-hint,
+    main.hero.is-playing .day-disc-hint {
+      color: var(--coral-deep);
+      border-color: rgba(212, 70, 56, 0.35);
+    }
+
+    @keyframes daySpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Transparent Acrylic CD Jewel Case */
+    main.hero .day-case {
+      position: relative;
+      z-index: 2;
+      width: 68%;
+      aspect-ratio: 1.04 / 1;
+      border-radius: 2.2cqw;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(242, 248, 252, 0.56) 52%, rgba(255, 250, 246, 0.64) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 24px 52px rgba(27, 43, 52, 0.11),
+        0 6px 18px rgba(27, 43, 52, 0.06),
+        inset 0 0 0 1px rgba(27, 43, 52, 0.1),
+        inset 0 2px 6px rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px) saturate(1.18);
+      display: grid;
+      grid-template-columns: 11.5% 1fr;
+      overflow: hidden;
+      transform:
+        rotateX(calc(var(--my) * -5deg))
+        rotateY(calc(var(--mx) * 6deg));
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .day-open { position:absolute; inset:0; z-index:10; }
+    main.hero .day-open:focus-visible { outline-offset:-6px; }
+    /* Acrylic Spine (left ribbed polycarbonate tray) */
+    main.hero .day-spine {
+      position: relative;
+      border-right: 1px solid rgba(27, 43, 52, 0.12);
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.55) 0 3px,
+          rgba(27, 43, 52, 0.045) 3px 5px
+        ),
+        linear-gradient(180deg, rgba(182, 224, 244, 0.28), rgba(255, 224, 206, 0.24));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.85);
+    }
+
+    main.hero .day-spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(8.5px, 1.9cqw, 10.5px);
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Inner Booklet Artwork Window */
+    main.hero .day-art {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 62% 38%, rgba(164, 222, 246, 0.34) 0%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(circle at 26% 78%, rgba(255, 206, 186, 0.32) 0%, rgba(255, 255, 255, 0) 56%),
+        radial-gradient(circle at 76% 80%, rgba(216, 202, 248, 0.28) 0%, rgba(255, 255, 255, 0) 52%),
+        rgba(255, 255, 255, 0.52);
+    }
+
+    /* Subtle translucent ring behind Hui */
+    main.hero .day-art::before {
+      content: "";
+      position: absolute;
+      left: 52%;
+      top: 52%;
+      width: 72%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(27, 43, 52, 0.09);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.08) 68%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* Diagonal acrylic glass specular reflection */
+    main.hero .day-case-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          118deg,
+          transparent calc(var(--glare) - 18%),
+          rgba(255, 255, 255, 0.52) var(--glare),
+          rgba(255, 255, 255, 0.14) calc(var(--glare) + 7%),
+          transparent calc(var(--glare) + 15%)
+        );
+    }
+
+    /* Acrylic clasp notches top & bottom */
+    main.hero .day-clasp {
+      position: absolute;
+      right: 14%;
+      width: 14%;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(27, 43, 52, 0.12);
+      z-index: 6;
+      pointer-events: none;
+    }
+    main.hero .day-clasp.top { top: 6px; }
+    main.hero .day-clasp.bot { bottom: 6px; }
+
+    main.hero .day-art-top {
+      position: absolute;
+      top: 5.5%;
+      left: 6.5%;
+      right: 6.5%;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(8.5px, 1.85cqw, 10.5px);
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    main.hero .day-art-top b {
+      color: var(--coral);
+      font-weight: 600;
+    }
+
+    main.hero .day-art-script {
+      position: absolute;
+      left: 6.5%;
+      bottom: 5.5%;
+      z-index: 2;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(13px, 4.2cqw, 22px);
+      line-height: 1;
+      color: rgba(27, 43, 52, 0.68);
+      pointer-events: none;
+    }
+
+    main.hero .day-art-spec {
+      position: absolute;
+      right: 6.5%;
+      bottom: 6%;
+      z-index: 2;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(8px, 1.7cqw, 9.5px);
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    /* Transparent Full-Body Chibi Hui (~0.78 aspect ratio) */
+    main.hero .day-hui {
+      position: absolute;
+      left: 52%;
+      top: 49%;
+      height: 76%;
+      width: auto;
+      max-width: 82%;
+      object-fit: contain;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 12px 18px rgba(27, 43, 52, 0.16));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Compact Frosted Track Stepper */
+    main.hero .day-player {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(340px, 100%);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--paper-glass-strong);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(27, 43, 52, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    main.hero .day-step-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-soft);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+    }
+
+    main.hero .day-step-btn:hover,
+    main.hero .day-step-btn:focus-visible {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+      outline: none;
+    }
+
+    main.hero .day-track-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 92px;
+      max-width: 210px;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    main.hero .day-track-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: var(--coral);
+      opacity: 0.78;
+    }
+
+    main.hero.is-playing .day-track-dot {
+      box-shadow: 0 0 8px rgba(212, 70, 56, 0.55);
+      animation: dayPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dayPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(0.76); opacity: 0.45; }
+    }
+
+    main.hero [data-track] {
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* RIGHT: CD Liner-Notes / Booklet Typography */
+    main.hero .day-liner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(12px, 2vh, 22px);
+      min-width: 0;
+      max-width: 540px;
+    }
+
+    main.hero .day-head {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.9vh, 10px);
+    }
+
+    main.hero .day-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(11px, 0.84vw, 12px);
+      letter-spacing: 0.2em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    main.hero .day-kicker::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    main.hero .day-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    main.hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(44px, 5.4vw, 82px);
+      line-height: 1.02;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    main.hero .day-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(17px, 1.55vw, 24px);
+      letter-spacing: 0.02em;
+      color: var(--coral);
+    }
+
+    /* Liner-Notes Credit Table */
+    main.hero .day-credits {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 6px 14px;
+      padding: clamp(10px, 1.4vh, 15px) 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main.hero .day-credits dt {
+      font-family: "Space Grotesk", "Skylark Sans", sans-serif;
+      font-size: clamp(11px, 0.82vw, 12px);
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    main.hero .day-credits dd {
+      margin: 0;
+      font-size: clamp(12.5px, 0.96vw, 14.5px);
+      line-height: 1.55;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    main.hero .day-credits dd em {
+      font-style: normal;
+      color: var(--ink-soft);
+    }
+
+    main.hero .day-note {
+      margin: 0;
+      font-size: clamp(13px, 0.98vw, 15px);
+      line-height: 1.72;
+      color: var(--ink-soft);
+      text-wrap: pretty;
+    }
+
+    /* Tracklist-style Chapters */
+    main.hero .day-chapters {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    main.hero .day-chap-btn {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: clamp(7px, 1.1vh, 11px) 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 0.22s ease, padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+    }
+
+    main.hero .day-chap-btn .idx {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--coral);
+      flex: 0 0 auto;
+    }
+
+    main.hero .day-chap-btn .name {
+      flex: 1;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 500;
+      font-size: clamp(13px, 0.96vw, 14.5px);
+      letter-spacing: 0.08em;
+    }
+
+    main.hero .day-chap-btn .sub {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    main.hero .day-chap-btn .arr {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: transform 0.24s ease, color 0.24s ease;
+    }
+
+    main.hero .day-chap-btn:hover,
+    main.hero .day-chap-btn:focus-visible {
+      border-bottom-color: var(--coral);
+      padding-left: 10px;
+      color: var(--coral-deep);
+      outline: none;
+    }
+
+    main.hero .day-chap-btn:hover .arr,
+    main.hero .day-chap-btn:focus-visible .arr {
+      color: var(--coral);
+      transform: translate(2px, -2px);
+    }
+
+    /* Primary Actions */
+    main.hero .day-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    main.hero .day-cta {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: clamp(10px, 1.35vh, 13px) clamp(22px, 2.2vw, 30px);
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #f8fafc;
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(13.5px, 1vw, 15px);
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(27, 43, 52, 0.14);
+      transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+
+    main.hero .day-cta:hover,
+    main.hero .day-cta:focus-visible {
+      background: var(--coral);
+      border-color: var(--coral);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 70, 56, 0.26);
+      outline: none;
+    }
+
+    main.hero .day-cta-mark {
+      font-family: "Space Grotesk", sans-serif;
+      transition: transform 0.24s ease;
+    }
+
+    main.hero .day-cta:hover .day-cta-mark,
+    main.hero .day-cta:focus-visible .day-cta-mark {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    main.hero .day-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    main.hero .day-meta {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+    }
+
+    main.hero .day-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+    }
+
+    main.hero .day-cue-chev {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-top: 1.4px solid var(--coral);
+      border-left: 1.4px solid var(--coral);
+      transform: rotate(45deg) translateY(2px);
+      animation: dayLift 2.3s ease-in-out infinite;
+    }
+
+    @keyframes dayLift {
+      0%, 100% { transform: rotate(45deg) translate(2px, 2px); opacity: 0.45; }
+      50% { transform: rotate(45deg) translate(-2px, -2px); opacity: 1; }
+    }
+
+    /* Compact Desktop / Laptop (1366x722) */
+    @media (max-height: 760px) and (min-width: 901px) {
+      main.hero {
+        padding: 12px clamp(20px, 3.6vw, 48px) 10px;
+      }
+      main.hero .day-deck {
+        width: min(41vw, 58dvh, 470px);
+      }
+      main.hero .day-liner {
+        gap: 10px;
+      }
+      main.hero h1 {
+        font-size: clamp(38px, 4.6vw, 66px);
+      }
+      main.hero .day-credits {
+        padding: 8px 0;
+        gap: 4px 12px;
+      }
+      main.hero .day-chap-btn {
+        padding: 6px 4px;
+      }
+    }
+
+    /* Tablet Portrait (768x1024) */
+    @media (max-width: 900px) and (orientation: portrait) {
+      main.hero {
+        padding: 16px 26px 14px;
+      }
+      main.hero .day-atmos::after {
+        display: none;
+      }
+      main.hero .day-watermark {
+        top: 60px;
+        right: 22px;
+        font-size: clamp(28px, 7.6vw, 56px);
+      }
+      main.hero .day-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        padding: 10px 0 6px;
+      }
+      main.hero .day-visual {
+        gap: 12px;
+      }
+      main.hero .day-deck {
+        width: min(74vw, 42dvh, 420px);
+      }
+      main.hero .day-liner {
+        max-width: none;
+        width: 100%;
+        gap: 12px;
+      }
+      main.hero h1 {
+        font-size: clamp(38px, 6.2vw, 54px);
+      }
+    }
+
+    /* Mobile Portrait (<= 600px, including 390x798) */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 10px 16px 10px;
+      }
+      main.hero .day-top {
+        padding-bottom: 8px;
+        gap: 8px;
+      }
+      main.hero .day-tag {
+        display: none;
+      }
+      main.hero .day-handle {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+      main.hero .day-nav {
+        gap: 10px;
+      }
+      main.hero .day-nav-btn {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+      main.hero .day-sound-btn {
+        padding: 4px 10px;
+      }
+      main.hero .day-watermark {
+        display: none;
+      }
+      main.hero .day-main {
+        gap: 10px;
+        padding: 6px 0 4px;
+      }
+      main.hero .day-visual {
+        gap: 8px;
+      }
+      main.hero .day-deck {
+        width: min(84vw, 39dvh, 385px);
+      }
+      main.hero .day-player {
+        padding: 4px 10px;
+        gap: 8px;
+      }
+      main.hero .day-step-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+      }
+      main.hero [data-track] {
+        font-size: 12px;
+      }
+      main.hero .day-liner {
+        gap: 8px;
+      }
+      main.hero .day-kicker {
+        font-size: 10px;
+      }
+      main.hero h1 {
+        font-size: 34px;
+      }
+      main.hero .day-latin {
+        font-size: 15px;
+      }
+      main.hero .day-credits {
+        padding: 7px 0;
+        gap: 3px 10px;
+      }
+      main.hero .day-credits dt {
+        font-size: 10.5px;
+      }
+      main.hero .day-credits dd {
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      main.hero .day-note {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      main.hero .day-chapters {
+        flex-direction: row;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      main.hero .day-chap-btn {
+        flex: 1;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 4px;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+      }
+      main.hero .day-chap-btn:last-child {
+        border-right: 0;
+      }
+      main.hero .day-chap-btn:hover,
+      main.hero .day-chap-btn:focus-visible {
+        padding-left: 4px;
+      }
+      main.hero .day-chap-btn .idx {
+        font-size: 10px;
+      }
+      main.hero .day-chap-btn .name {
+        flex: 0 1 auto;
+        font-size: 11.5px;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      main.hero .day-chap-btn .sub,
+      main.hero .day-chap-btn .arr {
+        display: none;
+      }
+      main.hero .day-cta {
+        padding: 8px 20px;
+        font-size: 13px;
+      }
+      main.hero .day-foot {
+        padding-top: 6px;
+      }
+      main.hero .day-meta {
+        display: none;
+      }
+      main.hero .day-cue {
+        width: 100%;
+        justify-content: center;
+        font-size: 11px;
+      }
+    }
+
+    /* Very Small Mobile Portrait (320x530) */
+    @media (max-width: 360px) and (orientation: portrait), (max-height: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 8px 12px 8px;
+      }
+      main.hero .day-top {
+        padding-bottom: 6px;
+      }
+      main.hero .day-handle {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+      main.hero .day-nav {
+        gap: 7px;
+      }
+      main.hero .day-nav-btn {
+        font-size: 11px;
+      }
+      main.hero .day-sound-btn {
+        padding: 3px 8px;
+      }
+      main.hero .day-vu {
+        display: none;
+      }
+      main.hero .day-deck {
+        width: min(75vw, 32dvh, 240px);
+      }
+      main.hero .day-disc-hint {
+        display: none;
+      }
+      main.hero .day-kicker {
+        display: none;
+      }
+      main.hero h1 {
+        font-size: 28px;
+      }
+      main.hero .day-latin {
+        font-size: 13.5px;
+      }
+      main.hero .day-credits {
+        padding: 5px 0;
+        gap: 2px 8px;
+      }
+      main.hero .day-credits dt {
+        font-size: 10px;
+      }
+      main.hero .day-credits dd {
+        font-size: 11px;
+        line-height: 1.38;
+      }
+      main.hero .day-note {
+        display: none;
+      }
+      main.hero .day-chap-btn {
+        padding: 6px 2px;
+        gap: 3px;
+      }
+      main.hero .day-chap-btn .idx {
+        font-size: 9.5px;
+      }
+      main.hero .day-chap-btn .name {
+        font-size: 10.5px;
+      }
+      main.hero .day-cta {
+        padding: 7px 16px;
+        font-size: 12px;
+      }
+      main.hero .day-foot {
+        display: none;
+      }
+    }
+
+    /* Short Mobile Landscape (568x320 & 568x286) */
+    @media (orientation: landscape) and (max-height: 440px) {
+      main.hero {
+        padding: 7px 16px 7px;
+      }
+      main.hero .day-top {
+        padding-bottom: 5px;
+      }
+      main.hero .day-tag,
+      main.hero .day-watermark,
+      main.hero .day-kicker,
+      main.hero .day-note,
+      main.hero .day-foot,
+      main.hero .day-disc-hint,
+      main.hero .day-atmos::after {
+        display: none;
+      }
+      main.hero .day-nav {
+        gap: 10px;
+      }
+      main.hero .day-nav-btn {
+        font-size: 11.5px;
+        padding: 3px 2px;
+      }
+      main.hero .day-sound-btn {
+        padding: 3px 9px;
+      }
+      main.hero .day-main {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 16px;
+        padding: 4px 0 2px;
+      }
+      main.hero .day-visual {
+        gap: 6px;
+      }
+      main.hero .day-deck {
+        width: min(39vw, 62dvh, 236px);
+      }
+      main.hero .day-player {
+        padding: 3px 8px;
+        gap: 6px;
+      }
+      main.hero .day-step-btn {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+      }
+      main.hero [data-track] {
+        font-size: 11px;
+      }
+      main.hero .day-liner {
+        gap: 6px;
+      }
+      main.hero h1 {
+        font-size: 27px;
+      }
+      main.hero .day-latin {
+        font-size: 13.5px;
+      }
+      main.hero .day-credits {
+        padding: 4px 0;
+        gap: 2px 8px;
+      }
+      main.hero .day-credits dt {
+        font-size: 9.5px;
+      }
+      main.hero .day-credits dd {
+        font-size: 10.5px;
+        line-height: 1.34;
+      }
+      main.hero .day-chapters {
+        flex-direction: row;
+        border-bottom: 1px solid var(--line);
+      }
+      main.hero .day-chap-btn {
+        flex: 1;
+        padding: 4px 3px;
+        gap: 4px;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+        justify-content: center;
+      }
+      main.hero .day-chap-btn:last-child {
+        border-right: 0;
+      }
+      main.hero .day-chap-btn .sub,
+      main.hero .day-chap-btn .arr {
+        display: none;
+      }
+      main.hero .day-chap-btn .idx {
+        font-size: 9.5px;
+      }
+      main.hero .day-chap-btn .name {
+        flex: 0 1 auto;
+        font-size: 10.5px;
+        letter-spacing: 0.02em;
+      }
+      main.hero .day-cta {
+        padding: 5px 14px;
+        font-size: 11.5px;
+        gap: 8px;
+      }
+    }
+
+    @container (max-width: 272px) {
+      main.hero .day-art-spec, main.hero .day-art-top span:last-child { display:none; }
+      main.hero .day-art-script { font-size:4.3cqw; }
+      main.hero .day-art-top { font-size:3.1cqw; }
+    }
+    @media (orientation: landscape) and (max-height: 620px) {
+      main.hero .day-watermark { display:none; }
+    }
+    @media (orientation: landscape) and (min-height:441px) and (max-height:555px) {
+      main.hero .day-note, main.hero .day-kicker { display:none; }
+      main.hero .day-liner { gap:8px; }
+      main.hero .day-credits { padding-block:6px; }
+      main.hero .day-chap-btn { padding:5px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main.hero .day-disc-rotor,
+      main.hero .day-cue-chev,
+      main.hero .day-track-dot,
+      main.hero .day-sound-btn[aria-pressed="true"] .day-vu i {
+        animation: none !important;
+      }
+      main.hero .day-atmos::before,
+      main.hero .day-watermark,
+      main.hero .day-case,
+      main.hero .day-disc {
+        transition: none !important;
+      }
+      main.hero .day-case {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-design="daylight" data-tone="day">
+  <main class="hero">
+    <div class="day-atmos" aria-hidden="true"></div>
+    <div class="day-watermark" aria-hidden="true">ZNZSKYLARK</div>
+
+    <header class="day-top">
+      <div class="day-brand">
+        <span class="day-prism-dot" aria-hidden="true"></span>
+        <span class="day-handle">ZNZSKYLARK</span>
+        <span class="day-tag">日光盘 · 个人主页</span>
+      </div>
+      <nav class="day-nav" aria-label="主导航">
+        <button type="button" class="day-nav-btn" data-go="work">作品</button>
+        <button type="button" class="day-nav-btn" data-go="sound">听歌</button>
+        <button type="button" class="day-nav-btn day-sound-btn" data-sound aria-pressed="false">
+          <span class="day-vu" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="day-main">
+      <section class="day-visual" aria-label="日光透明光盘封面">
+        <div class="day-deck">
+          <button type="button" class="day-disc" data-disc aria-pressed="false" aria-label="播放日光盘">
+            <span class="day-disc-rotor" aria-hidden="true">
+              <span class="day-disc-label"></span>
+            </span>
+            <span class="day-disc-hint" aria-hidden="true">点盘播放</span>
+          </button>
+
+          <div class="day-case">
+            <button class="day-open" type="button" data-go="bio" aria-label="打开唱片内页，阅读自述"></button>
+            <div class="day-spine" aria-hidden="true">
+              <span class="day-spine-text">ZNZ-05 · DAYLIGHT</span>
+            </div>
+            <div class="day-art">
+              <div class="day-art-top" aria-hidden="true">
+                <span><b>SIDE A</b> · DAYLIGHT</span>
+                <span>2026</span>
+              </div>
+              <img class="day-hui" data-hui src="assets/hui-a.webp" alt="站宠小雀惠" draggable="false">
+              <span class="day-art-script" aria-hidden="true">Hui &amp; Skylark</span>
+              <span class="day-art-spec" aria-hidden="true">ZNZ 05</span>
+            </div>
+            <span class="day-clasp top" aria-hidden="true"></span>
+            <span class="day-clasp bot" aria-hidden="true"></span>
+            <div class="day-case-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="day-player" aria-label="曲目切换">
+          <button type="button" class="day-step-btn" data-step="-1" aria-label="上一首">←</button>
+          <span class="day-track-wrap">
+            <span class="day-track-dot" aria-hidden="true"></span>
+            <span data-track>折光</span>
+          </span>
+          <button type="button" class="day-step-btn" data-step="1" aria-label="下一首">→</button>
+        </div>
+      </section>
+
+      <section class="day-liner" aria-label="个人资料与章节">
+        <div class="day-head">
+          <span class="day-kicker">Liner Notes · No.05</span>
+          <div class="day-title-row">
+            <h1>周恩泽</h1>
+            <span class="day-latin">Enze Zhou</span>
+          </div>
+        </div>
+
+        <dl class="day-credits">
+          <dt>本科</dt>
+          <dd>西交利物浦大学</dd>
+          <dt>在读</dt>
+          <dd>杜克大学 · 电子与计算机工程硕士 <em>/ 机器学习与人工智能</em></dd>
+          <dt>关注</dt>
+          <dd>配音与表演、游戏和动画</dd>
+        </dl>
+
+        <p class="day-note">做虚拟人毕设时，我一直在想，听到一句熟悉的台词，角色是先笑起来，还是先开口？</p>
+
+        <div class="day-chapters" aria-label="自述章节">
+          <button type="button" class="day-chap-btn" data-chapter="0">
+            <span class="idx">01</span>
+            <span class="name">日常里的我</span>
+            <span class="sub">Off stage</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="day-chap-btn" data-chapter="1">
+            <span class="idx">02</span>
+            <span class="name">学习与实习</span>
+            <span class="sub">In progress</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="day-chap-btn" data-chapter="2">
+            <span class="idx">03</span>
+            <span class="name">配音和表演</span>
+            <span class="sub">Between the lines</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="day-actions">
+          <button type="button" class="day-cta" data-go="bio">
+            <span>翻开内页自述</span>
+            <span class="day-cta-mark" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="day-foot">
+      <span class="day-meta">ZNZSKYLARK / DAYLIGHT DISC</span>
+      <span class="day-cue">
+        <span class="day-cue-chev" aria-hidden="true"></span>
+        <span>上滑或滚动，翻开内页自述</span>
+      </span>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+  <script src="audio.js"></script>
+  <script src="exhibits.js"></script>
+  <script src="site.js"></script>
+  <script src="hui.js"></script>
+  <script>
+    (function () {
+      var hero = document.querySelector('main.hero');
+      if (!hero) return;
+      var discBtn = hero.querySelector('[data-disc]');
+      var hint = hero.querySelector('.day-disc-hint');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function syncDisc() {
+        var audio = window.skylarkAudio;
+        var playing = audio ? !!audio.playing : document.body.classList.contains('playing');
+        hero.classList.toggle('is-playing', playing);
+        if (discBtn) {
+          discBtn.setAttribute('aria-pressed', String(playing));
+          var title = audio && audio.tracks && audio.tracks[audio.index] ? audio.tracks[audio.index].name : '';
+          discBtn.setAttribute('aria-label', (playing ? '暂停' : '播放') + '日光盘' + (title ? ' · ' + title : ''));
+        }
+        if (hint) {
+          hint.textContent = playing ? '正在旋转' : '点盘播放';
+        }
+      }
+
+      document.addEventListener('musicchange', syncDisc);
+      syncDisc();
+
+      if (reduced.matches) return;
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hero.style.setProperty('--mx', mx.toFixed(3));
+        hero.style.setProperty('--my', my.toFixed(3));
+        hero.style.setProperty('--tilt', (18 + mx * 26 + my * 12).toFixed(1) + 'deg');
+        hero.style.setProperty('--glare', (34 + mx * 28).toFixed(1) + '%');
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', function () {
+        hero.style.setProperty('--mx', '0');
+        hero.style.setProperty('--my', '0');
+        hero.style.setProperty('--tilt', '18deg');
+        hero.style.setProperty('--glare', '34%');
+      });
+    })();
+  </script>
+</body>
+</html>

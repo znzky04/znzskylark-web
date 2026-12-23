@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发手记 · 第十三轮</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body{height:auto;overflow:visible;background:#100b0e;color:#f7ebd7}
+body{font:400 16px/1.95 "Space Grotesk","Skylark Sans",sans-serif;--accent:#ffca83;background:radial-gradient(ellipse 57% 620px at 73% 280px,#64211e,transparent)}
+main,header,footer{width:min(88%,1220px);margin:auto}
+header,footer,.links{display:flex;align-items:center;gap:1.4em;flex-wrap:wrap}
+header,footer{padding:21px 0;font-size:14px;letter-spacing:.05em}
+header{border-bottom:1px solid #fbd3a337}header a,footer span{margin-left:auto}
+a{color:var(--accent);text-underline-offset:.38em}a:hover{color:#fff}a:focus-visible{outline:2px solid #ffca83}
+h1,h2,h3,em{font-family:Fraunces,"Skylark Serif",serif;font-weight:520;line-height:1.32;text-wrap:balance}
+h1{font-size:clamp(39px,5.7vw,79px);margin:0 0 .36em}
+h2{font-size:clamp(28px,3.3vw,51px);margin:.28em 0}
+h3{font-size:clamp(23px,2.3vw,35px);margin:1.2em 0 .5em}
+em{font-size:1.25em;color:var(--accent)}
+section{padding:clamp(42px,5.7vw,88px) 0;border-bottom:1px solid #fbd3a337}
+p{max-width:47em;color:#e0cfbf;text-wrap:pretty}p+p{margin-top:1em}
+.lead,.spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,88px);align-items:center}
+.lead p{font-size:clamp(16px,1.3vw,21px)}
+.lead img{width:100%;max-height:65vh;object-fit:contain;filter:drop-shadow(0 25px 40px #0008);mask-image:linear-gradient(#000 83%,transparent)}
+.links{margin-top:22px;gap:12px 24px}
+img{display:block;width:100%;height:auto}figure{margin-top:32px}
+figcaption{font-size:14px;color:#d4baa7;margin-top:1em;text-align:center}
+details{margin-top:24px}summary{cursor:pointer;color:var(--accent);width:fit-content}
+details img{margin:20px 0}
+.stack{display:grid;gap:24px}
+@media(max-width:750px){h1{font-size:min(39px,10.5vw)}.wide{overflow:auto}.wide img{min-width:820px}.lead,.spread{grid-template-columns:1fr}.lead img{max-height:43vh}body{font-size:15px}header,footer{font-size:12px;gap:10px}}
+</style>
+</head>
+<body>
+<header><span>Skylark / 13</span><span>开发手记</span><a href="nocturne.html">回到首页 ↗</a></header>
+<main>
+<section class="lead">
+  <div><em>Take thirteen</em><h1>松手的那一刻。</h1>
+    <p>拖着惠往左走，鞋尖会落在右边。停下来，她就垂下腿。突然松手，她会收腿、屈膝，再站稳。</p>
+    <p>挥手时，第二次把手举到脸旁才眨眼。唱片旁边也只留了一枚圆钮，按一下就能翻到另一张封面。</p>
+    <div class="links"><a href="playback.html#wave">对照两次招手 ↗</a><a href="playback.html#hop">回看蹦跳 ↗</a><a href="nocturne.html">拖动惠 ↗</a></div>
+  </div>
+  <img src="assets/hui-wave-proof.webp" alt="惠从抬起手到眨眼的四张画面">
+</section>
+<section class="lead">
+  <div><em>存档 / Take twelve</em><h2>从站着到睡着。</h2>
+    <p>惠先揉了揉眼睛，双手捧住脸，坐下来，最后才睡着。把动作停在半途，也能看出她想做什么。这是这次挑画的标准。</p>
+    <div class="links"><a href="playback.html">逐帧看动作 ↗</a><a href="nocturne.html#notes">进入记录空间 ↗</a></div>
+  </div>
+  <img src="../docs/round12/poses.jpg" alt="从抬手到坐下的六张惠的原画">
+</section>
+<section>
+  <em>12 / Two covers</em><h2>把选择权留在封套旁边</h2>
+  <p>上一版想避开同时出现两只 Q 版惠，收起站宠时会自动换掉封面。现在可以自己选 Q 或 Lyric，记住喜欢的一面。唱片仍然负责播放，封套仍然打开自述。</p>
+  <figure><a href="../docs/round12/home.jpg"><img src="../docs/round12/home.jpg" alt="首页与独立的封面选择按钮"></a></figure>
+  <div class="links"><a href="../docs/round12/mobile.jpg">手机布局 ↗</a><a href="../docs/round12/q.jpg">Q 版封面 ↗</a></div>
+</section>
+<section>
+  <em>12 / Drawings</em><h2>让姿势讲完一个动作</h2>
+  <p>上一版从同一张画里拆出十六个部件，动作会让人先注意到关节。现在把每个姿势画完整，用不同的停留时间表现起跳前的蓄力、跳到最高点的停顿和落地时的缓冲。</p>
+  <p>第一批试画的头身比不稳定。第二批沿用 Q 版 A 的角色参考，又补了拎起时的收腿、打盹前的揉眼睛和扶耳机的动作。试映页能暂停、半速播放和逐格查看。</p>
+  <details><summary>看入选的 37 张画面</summary><img loading="lazy" src="../docs/round12/frames.jpg" alt="站宠使用的 37 张完整原画"></details>
+</section>
+<section>
+  <em>12 / Side B</em><h2>把过去写的东西带回来</h2>
+  <p>目录按年份排，可以搜索标题和正文，也能给一段话夹上书签。「我眼中的我」保留原来的阅读提示，单篇链接同样要先读提示。写作、编辑和私稿仍通过原站的设备身份打开。</p>
+  <div class="links"><a href="../docs/round12/12-development.md">制作说明 ↗</a><a href="../docs/round12/checks.json">检查记录 ↗</a></div>
+</section>
+<section class="lead">
+  <div><em>存档 / Take eleven</em><h2>惠，下来听歌吧。</h2>
+    <p>把惠从唱片里请出来以后，封面就空了。第七张试稿 Lyric 恰好能接上这一幕。封面上的惠托着脸，旁边的小个子已经跟着鼓点跳起来了。</p>
+    <div class="links"><a href="nocturne.html">去首页找惠 ↗</a><a href="casting.html#b">进 B 的试镜间 ↗</a></div>
+  </div>
+  <img src="assets/hui-lyric.webp" alt="第七张候选 Lyric，惠戴着红耳机，双手托腮">
+</section>
+<section>
+  <em>11 / One character</em><h2>认出她，先看那一缕蓝</h2>
+  <p>从 Q 版到封面，再到半身立绘 B，头身比和笔触都变了。金色刘海下露出的蓝色挑染、银色发夹、侧边的黑金蝴蝶结和红耳机，串起了三个画面。下一次画她，也从这张对照图出发。</p>
+  <figure class="wide"><a href="../docs/round11/hui.jpg"><img src="../docs/round11/hui.jpg" alt="Q 版迎风、Lyric 和半身 B 的角色对照"></a></figure>
+</section>
+<section>
+  <em>11 / Motion</em><h2>让发梢晚一点落下来</h2>
+  <p>旧版挥手时，手肘和肩膀各转各的。这次让手臂留在原画里。她跳起来之前会先屈膝，落下时眼睛眯起，马尾、裙摆再慢慢停住。松开拖动的手，惠会在新位置轻轻弹一下。</p>
+  <figure class="wide"><a href="../docs/round11/actions.jpg"><img src="../docs/round11/actions.jpg" alt="从网页录制里截取的蹦跳、追星、踩节拍、滑翔、探头和打盹动作"></a></figure>
+  <p>点脚边的三个点选动作，点惠本人进入半身试镜。小屏幕上，她会在内页导航旁给正文让出位置。</p>
+  <div class="links"><a href="../docs/round11/mobile.jpg">触屏上的惠 ↗</a><a href="../docs/round11/studio.jpg">看半身试镜 ↗</a></div>
+</section>
+<section>
+  <em>11 / PANELROAM</em><h2>接下来读漫画，还是重听片尾曲？</h2>
+  <p>一本杂志给同一个故事留了两张书签。动画那边记下想再听一遍的片尾曲，漫画这边标好下一话。再翻一页，试试给课程演示里的六部漫画换个排序。</p>
+  <div class="links"><a href="nocturne.html#work/panelroam/2">两张书签 ↗</a><a href="nocturne.html#work/panelroam/3">第 13 名 ↗</a><a href="../docs/round11/11-development.md">本轮制作说明 ↗</a><a href="../docs/round11/checks.json">本轮检查记录 ↗</a></div>
+</section>
+<section class="lead">
+  <div><em>Take ten</em><h1>托着腮，听你说。</h1>
+    <p>这一次，把惠的镜头拉近了一点。她从桌子另一边探过身来，袖口抵着脸颊，等你把话说完。</p>
+    <div class="links"><a href="casting.html#a">看新 A ↗</a><a href="casting.html#b">B · 靠近一点 ↗</a><a href="casting.html#c">C · 回头见 ↗</a></div>
+  </div>
+  <img src="assets/hui-af.webp" alt="惠戴着红色耳机，前倾托腮，笑着望向镜头">
+</section>
+<section>
+  <em>01 / Auditions</em><h2>留住三个不同的瞬间</h2>
+  <p>旧 A 和 C 都侧着身子。重画 A 时，先试过抬手招呼、凑近耳麦和托腮等姿态。八张里，Sonnet 的前臂在画面下方落稳了，眼睛却抬起来看你。选中它以后，拆开眼睑、刘海和耳机，让她能注视、眨眼。B 和 C 沿用上一轮，默认仍是 C。</p>
+  <figure class="wide"><a href="../docs/round10/portraits.jpg"><img src="../docs/round10/portraits.jpg" alt="惠的三版半身动作用稿"></a></figure>
+  <details><summary>展开看新旧 A 与八幅候选图</summary><div class="wide">
+    <a href="../docs/round10/before-after.jpg"><img src="../docs/round10/before-after.jpg" alt="左为旧 A，右为新 A"></a>
+    <a href="../docs/round10/auditions.jpg"><img src="../docs/round10/auditions.jpg" alt="本地绘制的八张原始候选，Sonnet 位于左上角"></a>
+  </div></details>
+</section>
+<section>
+  <em>02 / Favorites</em><h2>从手柄翻到放学路上的电车</h2>
+  <p>内页的纸色和折痕留了下来。第一页放四款游戏，翻页就到了动画里的黄昏。顺着页脚，可以看看恩泽和队友做的游戏，也能走进两个人一起编排的动漫目录。</p>
+  <figure class="wide"><a href="../docs/round10/collection.jpg"><img src="../docs/round10/collection.jpg" alt="个人收藏的游戏和动画两页"></a></figure>
+  <div class="links"><a href="nocturne.html#collection">翻开个人收藏 ↗</a><a href="nocturne.html#sound">去听六首歌 ↗</a></div>
+</section>
+<section>
+  <em>03 / Biography</em><h2>两所学校，两支话筒</h2>
+  <p>日落下，西浦的中心楼和杜克的教堂各有一个时间点。下一页的书摊开了，三行字来自虚拟人的制作经历。选一句，台本就会换成一问一答。</p>
+  <figure class="wide"><a href="../docs/round10/chapters.jpg"><img src="../docs/round10/chapters.jpg" alt="双校图和对谈台本"></a></figure>
+  <div class="links"><a href="nocturne.html#bio/2">从西浦到杜克大学 ↗</a><a href="../docs/round10/chapters.jpg">回看当时的 AI 小作品 ↗</a><a href="nocturne.html#bio/3">现在的第三章 · 写在页边 ↗</a></div>
+</section>
+<section>
+  <em>04 / Two editions</em><h2>从一页简历走进作品</h2>
+  <p>简历里有七项可以展开的经历。点标题看项目图版，换成英文后，仍会停在刚才读到的那一章。另有一个用虚构日志讲解的模拟案例，只在作品目录展示。</p>
+  <div class="links"><a href="nocturne.html#resume">中文简历 ↗</a><a href="nocturne.html?lang=en#resume">English CV ↗</a><a href="nocturne.html#work/skylark/1">Skylark 主题插件 ↗</a><a href="nocturne.html#work/panelroam/1">PANELROAM ↗</a></div>
+  <p>这轮的游戏与动画偏好由本人提供。性格描写和六首歌的短评仍是试写稿。</p>
+  <div class="links"><a href="../docs/round10/10-development.md">制作说明 ↗</a><a href="../docs/round10/checks.json">检查记录 ↗</a></div>
+</section>
+</main>
+<footer><a href="index.html">工作台</a><a href="nocturne.html">单独打开首页</a><span>Skylark Studio · 2026</span></footer>
+</body></html>

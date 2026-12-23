@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>个人志 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body {
+      background-color: #f4efe5;
+    }
+
+    .hero {
+      --ivory: #f4efe5;
+      --ivory-warm: #ece4d5;
+      --ink: #0f1726;
+      --ink-soft: rgba(15, 23, 38, 0.76);
+      --ink-muted: rgba(15, 23, 38, 0.48);
+      --ink-rule: rgba(15, 23, 38, 0.16);
+      --crimson: #b91c24;
+      --crimson-deep: #96141b;
+      --gold-hint: #b88b3b;
+      --mx: 0;
+      --my: 0;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ink);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(62% 58% at 34% 40%, rgba(255, 252, 245, 0.75) 0%, rgba(244, 239, 229, 0) 70%),
+        radial-gradient(50% 52% at 88% 88%, rgba(185, 28, 36, 0.045) 0%, rgba(185, 28, 36, 0) 68%),
+        linear-gradient(180deg, #f6f1e8 0%, #f1eadc 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(16px, 2.4vh, 30px) clamp(20px, 3.4vw, 52px) clamp(14px, 2vh, 26px);
+      box-sizing: border-box;
+    }
+
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+      box-sizing: border-box;
+    }
+
+    /* Subtle archival paper fiber texture (offline inline SVG) */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Top Magazine Masthead */
+    .hero .mark-head {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0 12px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .hero .mark-masthead {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero .mark-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--crimson);
+      color: var(--ivory);
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    .hero .mark-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(13px, 1vw, 15px);
+      letter-spacing: 0.2em;
+      color: var(--ink);
+    }
+
+    /* Hidden on desktop to avoid duplicating .mark-issue-note in the right spine */
+    .hero .mark-edu-top {
+      display: none;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(11px, 0.85vw, 13px);
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero .mark-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 26px);
+    }
+
+    .hero .mark-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 6px 2px;
+      color: var(--ink);
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.24s ease;
+    }
+
+    .hero .mark-nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero .mark-nav-btn:hover,
+    .hero .mark-nav-btn:focus-visible {
+      color: var(--crimson);
+      outline: none;
+    }
+
+    .hero .mark-nav-btn:hover::after,
+    .hero .mark-nav-btn:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .hero .mark-nav-btn:focus-visible {
+      box-shadow: 0 0 0 1px var(--crimson);
+    }
+
+    .hero .mark-sound-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    }
+
+    .hero .mark-sound-btn::after {
+      display: none;
+    }
+
+    .hero .mark-sound-btn:hover,
+    .hero .mark-sound-btn:focus-visible {
+      background: var(--ink);
+      color: var(--ivory);
+    }
+
+    .hero .mark-sound-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      opacity: 0.55;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .hero .mark-sound-btn[aria-pressed="true"] {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--ivory);
+    }
+
+    .hero .mark-sound-btn[aria-pressed="true"] .mark-sound-dot {
+      background: var(--ivory);
+      opacity: 1;
+      animation: markBeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes markBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.45); }
+    }
+
+    /* Main Asymmetric Magazine Poster Stage */
+    .hero .mark-stage {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: minmax(0, 71%) minmax(0, 29%);
+      min-height: 0;
+      padding: clamp(12px, 2vh, 24px) 0;
+    }
+
+    /* Left Primary Field: 3D ZNZ Sculpture + Colossal Name */
+    .hero .mark-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: clamp(18px, 3vw, 44px);
+      min-height: 0;
+    }
+
+    /* 3D Red-Lacquer ZNZ Canvas — 2.1:1 aspect, ~65-68% viewport width */
+    .hero .mark-art-wrap {
+      position: relative;
+      width: min(100%, calc(50dvh * 2.1), 1000px);
+      aspect-ratio: 2.1 / 1;
+      align-self: flex-start;
+      pointer-events: none;
+      transform: translate3d(
+        calc(var(--mx) * 6px),
+        calc(var(--my) * 4px),
+        0
+      );
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero #art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    /* Name & Personal Statement Anchored Beneath ZNZ */
+    .hero .mark-identity {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: clamp(18px, 2.8vw, 42px);
+      padding-top: clamp(8px, 1.4vh, 18px);
+      border-top: 1px solid var(--ink-rule);
+    }
+
+    .hero .mark-name-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 800;
+      font-size: clamp(50px, 6.4vw, 98px);
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .hero .mark-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(18px, 1.8vw, 27px);
+      letter-spacing: 0.02em;
+      color: var(--crimson);
+    }
+
+    .hero .mark-statement {
+      margin: 0 0 4px;
+      max-width: 26em;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(13.5px, 1vw, 15.5px);
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+
+    .hero .mark-statement strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Right Vertical Editorial Spine */
+    .hero .mark-spine {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-left: clamp(20px, 2.8vw, 40px);
+      border-left: 1px solid var(--ink-rule);
+      min-height: 0;
+    }
+
+    .hero .mark-spine-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero .mark-issue-note {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 500;
+      font-size: clamp(13px, 1vw, 15px);
+      line-height: 1.75;
+      color: var(--ink);
+      max-width: 17em;
+      text-wrap: pretty;
+    }
+
+    .hero .mark-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(12px, 0.92vw, 13.5px);
+      letter-spacing: 0.34em;
+      color: var(--crimson);
+      line-height: 1;
+      padding-top: 2px;
+      user-select: none;
+    }
+
+    /* Magazine Table-of-Contents Works Index */
+    .hero .mark-toc {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--ink);
+    }
+
+    .hero .mark-toc li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: baseline;
+      gap: 6px;
+      padding: clamp(9px, 1.25vh, 14px) 0;
+      border-bottom: 1px solid var(--ink-rule);
+      cursor: pointer;
+      transition: padding-left 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero .mark-toc li::after {
+      content: "↗";
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      color: var(--crimson);
+      opacity: 0.35;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero .mark-toc li:hover,
+    .hero .mark-toc li:focus-visible {
+      padding-left: 6px;
+      border-bottom-color: var(--crimson);
+      outline: none;
+    }
+
+    .hero .mark-toc li:hover::after,
+    .hero .mark-toc li:focus-visible::after {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    .hero .mark-toc .num {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+    }
+
+    .hero .mark-toc .work-title {
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(13.5px, 1.02vw, 15.5px);
+      color: var(--ink);
+      display: block;
+      transition: color 0.25s ease;
+    }
+
+    .hero .mark-toc li:hover .work-title,
+    .hero .mark-toc li:focus-visible .work-title {
+      color: var(--crimson);
+    }
+
+    .hero .mark-toc .work-kind {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Bold Editorial Ink-Block CTA */
+    .hero .mark-cta {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(13px, 1.7vh, 18px) clamp(18px, 1.8vw, 24px);
+      border: 0;
+      border-left: 4px solid var(--crimson);
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(14.5px, 1.08vw, 16px);
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero .mark-cta-arrow {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero .mark-cta:hover,
+    .hero .mark-cta:focus-visible {
+      background: var(--crimson);
+      border-left-color: var(--ink);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .hero .mark-cta:hover .mark-cta-arrow,
+    .hero .mark-cta:focus-visible .mark-cta-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* Bottom Colophon Strip */
+    .hero .mark-foot {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ink);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    .hero .mark-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .hero .mark-cue-arrow {
+      color: var(--crimson);
+      display: inline-block;
+      animation: markNudge 2.2s ease-in-out infinite;
+    }
+
+    @keyframes markNudge {
+      0%, 100% { transform: translateY(1px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* 1280x720 Compact Laptop */
+    @media (max-height: 760px) and (min-width: 1024px) {
+      .hero {
+        padding: 14px clamp(20px, 3vw, 40px) 12px;
+      }
+      .hero .mark-stage {
+        padding: 10px 0;
+      }
+      .hero .mark-art-wrap {
+        width: min(100%, calc(45dvh * 2.1), 860px);
+      }
+      .hero h1 {
+        font-size: clamp(46px, 5.4vw, 76px);
+      }
+      .hero .mark-statement {
+        font-size: 13.5px;
+        line-height: 1.65;
+      }
+      .hero .mark-toc li {
+        padding: 7px 0;
+      }
+    }
+
+    /* 768x1024 Tablet Portrait */
+    @media (max-width: 960px) and (orientation: portrait) {
+      .hero {
+        padding: 18px 26px 18px;
+      }
+
+      .hero .mark-head {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px 16px;
+      }
+
+      .hero .mark-edu-top {
+        display: block;
+        grid-column: 1 / -1;
+        order: 3;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--ink-rule);
+      }
+
+      .hero .mark-nav {
+        justify-self: end;
+      }
+
+      .hero .mark-stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 20px;
+      }
+
+      .hero .mark-left {
+        padding-right: 0;
+        gap: 18px;
+      }
+
+      .hero .mark-art-wrap {
+        width: min(100%, calc(36dvh * 2.1));
+        align-self: center;
+      }
+
+      .hero .mark-spine {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 18px;
+        border-top: 1px solid var(--ink-rule);
+        display: grid;
+        grid-template-columns: 1fr 240px;
+        align-items: end;
+        gap: 24px;
+      }
+
+      .hero .mark-spine-top {
+        display: none;
+      }
+    }
+
+    /* 390x844 Mobile Portrait */
+    @media (max-width: 600px) and (orientation: portrait) {
+      .hero {
+        padding: 12px 18px 14px;
+      }
+
+      .hero .mark-head {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 8px 0 9px;
+      }
+
+      .hero .mark-edu-top {
+        display: block;
+        order: 3;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+        padding-top: 7px;
+        border-top: 1px solid var(--ink-rule);
+      }
+
+      .hero .mark-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .hero .mark-nav-btn {
+        font-size: 12px;
+        padding: 4px 2px;
+      }
+
+      .hero .mark-sound-btn {
+        padding: 4px 10px;
+      }
+
+      .hero .mark-stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 14px;
+        padding: 12px 0 10px;
+      }
+
+      .hero .mark-left {
+        padding-right: 0;
+        gap: 14px;
+      }
+
+      .hero .mark-art-wrap {
+        width: 100%;
+        max-height: 29dvh;
+        align-self: center;
+      }
+
+      .hero .mark-identity {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-top: 12px;
+      }
+
+      .hero h1 {
+        font-size: clamp(44px, 12.6vw, 56px);
+      }
+
+      .hero .mark-latin {
+        font-size: 18px;
+      }
+
+      .hero .mark-statement {
+        font-size: 13.5px;
+        line-height: 1.66;
+        text-wrap: pretty;
+      }
+
+      .hero .mark-spine {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 0;
+        border-top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .hero .mark-spine-top {
+        display: none;
+      }
+
+      .hero .mark-toc {
+        display: block;
+        border-top: 1.5px solid var(--ink);
+      }
+
+      .hero .mark-toc li {
+        display: grid;
+        grid-template-columns: 26px 1fr auto;
+        align-items: baseline;
+        gap: 8px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--ink-rule);
+      }
+
+      .hero .mark-toc li > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .hero .mark-toc .work-title {
+        font-size: 14.5px;
+      }
+
+      .hero .mark-toc .work-kind {
+        display: inline;
+        font-size: 11.5px;
+        margin-top: 0;
+        flex: 0 0 auto;
+      }
+
+      .hero .mark-cta {
+        padding: 13px 18px;
+        font-size: 14.5px;
+      }
+
+      .hero .mark-foot {
+        padding-top: 8px;
+        justify-content: center;
+      }
+
+      .hero .mark-foot-owner {
+        display: none;
+      }
+    }
+
+    /* Short phones, including embedded previews */
+    @media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) {
+      .hero {
+        padding: 9px 14px 9px;
+      }
+
+      .hero .mark-head {
+        gap: 6px;
+        padding: 6px 0 7px;
+      }
+
+      .hero .mark-edu-top {
+        display: none;
+      }
+
+      .hero .mark-seal {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+      }
+
+      .hero .mark-handle {
+        font-size: 12px;
+      }
+
+      .hero .mark-stage {
+        gap: 8px;
+        padding: 6px 0;
+      }
+
+      .hero .mark-left {
+        gap: 8px;
+      }
+
+      .hero .mark-art-wrap {
+        width: min(92%, calc(20dvh * 2.1));
+      }
+
+      .hero .mark-identity {
+        gap: 4px;
+        padding-top: 7px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero .mark-latin {
+        font-size: 15px;
+      }
+
+      .hero .mark-statement {
+        font-size: 11.5px;
+        line-height: 1.48;
+      }
+
+      .hero .mark-spine {
+        gap: 8px;
+      }
+
+      .hero .mark-toc li {
+        padding: 6px 0;
+      }
+
+      .hero .mark-toc .work-title {
+        font-size: 12.5px;
+      }
+
+      .hero .mark-toc .work-kind {
+        display: none;
+      }
+
+      .hero .mark-cta {
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+
+      .hero .mark-foot {
+        font-size: 11px;
+        padding-top: 5px;
+      }
+    }
+
+    /* 844x390 Mobile Landscape */
+    @media (max-height: 460px) and (orientation: landscape) {
+      .hero {
+        padding: 8px 20px 8px;
+      }
+
+      .hero .mark-head {
+        padding: 6px 0;
+      }
+
+      .hero .mark-edu-top,
+      .hero .mark-spine-top,
+      .hero .mark-toc,
+      .hero .mark-foot-owner {
+        display: none;
+      }
+
+      .hero .mark-nav {
+        gap: 14px;
+      }
+
+      .hero .mark-nav-btn {
+        font-size: 12px;
+        padding: 3px 2px;
+      }
+
+      .hero .mark-sound-btn {
+        padding: 3px 9px;
+      }
+
+      .hero .mark-stage {
+        grid-template-columns: minmax(0, 60%) minmax(0, 40%);
+        padding: 8px 0;
+      }
+
+      .hero .mark-left {
+        padding-right: 16px;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .hero .mark-art-wrap {
+        width: min(100%, calc(42dvh * 2.1));
+      }
+
+      .hero .mark-identity {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding-top: 6px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero .mark-latin {
+        font-size: 14px;
+      }
+
+      .hero .mark-statement {
+        display: none;
+      }
+
+      .hero .mark-spine {
+        padding-left: 16px;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .hero .mark-spine-top {
+        display: block;
+      }
+
+      .hero .mark-vertical {
+        display: none;
+      }
+
+      .hero .mark-issue-note {
+        font-size: 12px;
+        line-height: 1.5;
+        max-width: none;
+      }
+
+      .hero .mark-cta {
+        padding: 9px 14px;
+        font-size: 12.5px;
+      }
+
+      .hero .mark-foot {
+        padding-top: 6px;
+        justify-content: center;
+        font-size: 11px;
+      }
+    }
+
+
+    @media (max-width:600px) and (orientation:portrait) {
+      .hero .mark-spine{align-items:stretch;justify-content:space-evenly}
+      .hero .mark-toc{width:100%}
+    }
+    @media (max-width:600px) and (max-height:760px) and (orientation:portrait) {
+      .hero .mark-edu-top{display:none}
+      .hero .mark-toc li{padding-block:7px}
+      .hero .mark-art-wrap{max-height:23dvh;width:min(100%,48.3dvh)}
+    }
+    @media (max-width:600px) and (max-height:565px) and (orientation:portrait){
+      .hero .mark-toc li{padding-block:4px}
+      .hero .mark-foot{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero .mark-art-wrap,
+      .hero .mark-nav-btn,
+      .hero .mark-nav-btn::after,
+      .hero .mark-sound-btn,
+      .hero .mark-sound-dot,
+      .hero .mark-cta,
+      .hero .mark-cta-arrow,
+      .hero .mark-cue-arrow {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-scene="tape" data-design="mark">
+  <main class="hero">
+    <header class="mark-head">
+      <div class="mark-masthead">
+        <span class="mark-seal" aria-hidden="true">周</span>
+        <span class="mark-handle">ZNZSKYLARK</span>
+      </div>
+
+      <span class="mark-edu-top">杜克大学电子与计算机工程硕士在读 · 机器学习与人工智能</span>
+
+      <nav class="mark-nav" aria-label="主导航">
+        <button type="button" class="mark-nav-btn" data-go="work">作品</button>
+        <button type="button" class="mark-nav-btn" data-go="sound">录音室</button>
+        <button
+          type="button"
+          class="mark-nav-btn mark-sound-btn"
+          data-sound
+          data-on="暂停配乐"
+          data-off="播放配乐"
+          aria-pressed="false"
+        >
+          <span class="mark-sound-dot" aria-hidden="true"></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="mark-stage">
+      <div class="mark-left">
+        <div class="mark-art-wrap" aria-hidden="true">
+          <canvas id="art" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="mark-identity">
+          <div class="mark-name-block">
+            <h1>周恩泽</h1>
+            <span class="mark-latin">Enze Zhou</span>
+          </div>
+
+          <p class="mark-statement">
+            我做过游戏，给角色做过口型，也做过绘图工具。<strong>这本<span style="white-space:nowrap">个人志</span>，收着我把兴趣做成作品的过程。</strong>
+          </p>
+        </div>
+      </div>
+
+      <aside class="mark-spine">
+        <div class="mark-spine-top">
+          <p class="mark-issue-note">
+            杜克大学电子与计算机工程硕士在读。关注机器学习与人工智能。
+          </p>
+          <span class="mark-vertical" aria-hidden="true">个人志</span>
+        </div>
+
+        <ol class="mark-toc" aria-label="作品目录">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <span class="work-title">语音驱动 3D 虚拟人</span>
+              <span class="work-kind">毕业设计</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <span class="work-title">Persona Storm</span>
+              <span class="work-kind">游戏作品</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <span class="work-title">Comfy Workbench</span>
+              <span class="work-kind">视觉创作工具</span>
+            </div>
+          </li>
+        </ol>
+
+        <button type="button" class="mark-cta" data-go="bio">
+          <span>翻开自述</span>
+          <span class="mark-cta-arrow" aria-hidden="true">&#8599;</span>
+        </button>
+      </aside>
+    </section>
+
+    <footer class="mark-foot">
+      <span class="mark-foot-owner">个人志　/　游戏、声音与绘图</span>
+      <span class="mark-cue">
+        <span class="mark-cue-arrow" aria-hidden="true">&uarr;</span>
+        <span>上滑或滚动，翻开内页</span>
+      </span>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var hero = document.querySelector(".hero");
+      if (!hero) return;
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = hero.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hero.style.setProperty("--mx", x.toFixed(3));
+        hero.style.setProperty("--my", y.toFixed(3));
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--mx", "0");
+        hero.style.setProperty("--my", "0");
+      });
+    })();
+  </script>
+
+  <script src="three.min.js"></script>
+  <script src="site.js"></script>
+  <script src="../v1/audio.js"></script>
+  <script src="../v1/tape.js"></script>
+  <script src="type.js"></script>
+</body>
+</html>

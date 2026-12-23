@@ -1,0 +1,192 @@
+.syn-inner .journal-composer.notes-writing-shell {
+  --press-ink: #121431;
+  --press-blue: #303dca;
+  --press-lime: #e4f681;
+  --press-paper: #fff9e9;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 50px) var(--syn-side) clamp(40px, 7vw, 90px);
+  background-color: var(--press-ink);
+  background-image: radial-gradient(#3a3c5a .8px, transparent 1px);
+  background-size: 8px 8px;
+}
+.journal-composer .notes-writing-sheet {
+  display: grid;
+  grid-template-columns: clamp(12rem, 19vw, 18rem) minmax(0, 1fr);
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  background: var(--press-paper);
+  box-shadow: 0 6px 0 -2px #d7cba9, 0 12px 0 -5px #78778a;
+}
+.journal-composer .notes-writing-toolbar {
+  grid-column: 1 / -1;
+  padding: 4px clamp(8px, 2vw, 24px);
+  border-bottom: 1px solid #66647e;
+  background: var(--press-ink);
+  color: var(--press-paper);
+}
+.journal-composer .notes-writing-toolbar .notes-tool-button {
+  display: inline-flex;
+  flex: none;
+  gap: .3rem;
+  width: auto;
+  padding-inline: 4px 10px;
+  color: var(--press-paper);
+  font-size: .85rem;
+  font-weight: 680;
+}
+.journal-composer .notes-writing-toolbar .notes-tool-button:hover { color: var(--press-lime); background: transparent; }
+.composer-category { display: flex; align-items: center; gap: .5rem; border-inline-start: 1px solid #67677b; padding-inline-start: 1rem; }
+.composer-category > span { color: #cbc9db; font-size: .75rem; }
+.composer-category .notes-category-select { padding-inline: 2px 4px; border: 0; background: var(--press-ink); color: var(--press-paper); font-size: .85rem; }
+.journal-composer .notes-writing-toolbar .notes-save-button {
+  gap: .45rem;
+  padding-inline: 1.1rem;
+  background: var(--press-lime);
+  color: var(--press-ink);
+}
+.journal-composer .notes-writing-toolbar .notes-save-button:hover { background: #f6ffb5; }
+.journal-composer .notes-save-status { display: inline-flex; align-items: center; gap: .5em; }
+.journal-composer .notes-save-status::before { content: ''; width: 6px; height: 6px; background: var(--press-lime); border-radius: 50%; }
+.journal-composer .notes-save-status.notes-error::before { background: #ff8f79; }
+
+.composer-spine {
+  position: relative;
+  overflow: hidden;
+  color: var(--press-paper);
+  background: var(--press-blue);
+  border-right: 2px solid var(--press-ink);
+}
+.composer-spine::after {
+  position: absolute;
+  content: '';
+  inset: auto 0 0;
+  height: 10px;
+  border-top: 1px solid #9699f6;
+  background: repeating-linear-gradient(90deg, #9295f6 0 1px, transparent 1px 10px);
+}
+.composer-spine-cover { position: relative; isolation: isolate; min-height: 32rem; overflow: hidden; }
+.journal-composer .writing-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 2em;
+  margin: clamp(24px, 3vw, 44px) auto 0;
+  color: var(--press-paper);
+  font: 850 clamp(3.9rem, 6.4vw, 6rem)/1.08 var(--font-sans, sans-serif);
+  letter-spacing: -.065em;
+}
+.composer-paper-fold, .composer-paper-fold::before, .composer-paper-fold::after { position: absolute; pointer-events: none; }
+.composer-paper-fold {
+  left: -23%;
+  right: -18%;
+  top: clamp(15rem, 23vw, 19rem);
+  height: 10rem;
+  transform: rotate(-19deg);
+  background: var(--press-lime);
+  clip-path: polygon(0 57%, 61% 5%, 100% 14%, 64% 45%, 85% 59%, 33% 100%, 0 92%, 47% 51%);
+}
+.composer-paper-fold::before {
+  content: '';
+  inset: 0;
+  background: var(--press-paper);
+  clip-path: polygon(0 55%, 60% 5%, 100% 13%, 47% 52%, 0 92%);
+}
+.composer-paper-fold::after {
+  content: '';
+  inset: 0;
+  background: repeating-linear-gradient(104deg, #151637 0 1px, #d8e578 1px 4px);
+  clip-path: polygon(56% 40%, 84% 59%, 68% 61%, 46% 51%);
+}
+
+.journal-composer .notes-writing-body {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: clamp(22px, 3.5vw, 54px) clamp(18px, 4.4vw, 66px) clamp(24px, 3vw, 44px);
+}
+.composer-title-label { display: inline-flex; align-items: center; gap: .6em; color: #3747a4; font-size: .8rem; font-weight: 750; }
+.composer-title-label::before { content: ''; width: 20px; height: 6px; background: #cf4a30; }
+.journal-composer .notes-title-input {
+  margin: .55rem 0 clamp(19px, 2.5vw, 36px);
+  padding: 0 0 .1em;
+  color: var(--press-ink);
+  font: 670 clamp(2rem, 3.6vw, 3.6rem)/1.35 var(--book-serif);
+  letter-spacing: -.04em;
+}
+.journal-composer .notes-title-input::placeholder { color: #716d7b; }
+.journal-composer .notes-title-input:focus { border-bottom-color: var(--press-blue); }
+.journal-composer .notes-editor-tools {
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 6px;
+  border: 0;
+  color: var(--press-paper);
+  background: var(--press-ink);
+}
+.composer-tools-label { margin-right: .5rem; padding-inline: .6rem .9rem; border-inline-end: 1px solid #797993; color: var(--press-lime); font-size: .75rem; font-weight: 700; }
+.journal-composer .notes-editor-tools button { color: inherit; }
+.journal-composer .notes-editor-tools button:hover { background: #333552; }
+.journal-composer .notes-editor-tools button.is-active { background: var(--press-lime); color: var(--press-ink); }
+.journal-composer .notes-editor-tools button:focus-visible { outline: 2px solid var(--press-lime); outline-offset: -3px; }
+.journal-composer .notes-editor {
+  margin: 0;
+  min-height: 0;
+  border-inline: 1px solid #dbd2bb;
+  border-bottom: 1px solid #dbd2bb;
+}
+.journal-composer .notes-editor__content {
+  min-height: clamp(20rem, 41vh, 32rem);
+  padding: clamp(18px, 2.8vw, 36px);
+  color: var(--press-ink);
+  font-size: clamp(1rem, 1.16vw, 1.15rem);
+  line-height: 1.9;
+  caret-color: var(--press-blue);
+}
+.journal-composer .notes-editor__content :first-child { margin-top: 0; }
+.journal-composer .notes-editor__content:focus-visible { outline: 2px solid var(--press-blue); outline-offset: -2px; }
+.journal-composer .composer-publication {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .8rem 1.5rem;
+  margin-top: clamp(20px, 2vw, 28px);
+}
+.composer-publication .notes-writing-hint { flex: 1 1 16rem; margin: 0; color: #575263; }
+.journal-composer .composer-publication .notes-detail-action { margin-inline-start: auto; gap: .8rem; padding-inline: 1rem; border: 1px solid var(--press-blue); background: var(--press-blue); color: #fff; font-weight: 720; }
+.journal-composer .composer-publication .notes-detail-action:hover { background: #1d2897; }
+.composer-publication .composer-publish-feedback { flex-basis: 100%; color: var(--press-blue); font-weight: 650; }
+.composer-publish-feedback a { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 760px) {
+  .syn-inner .journal-composer.notes-writing-shell { padding: 12px max(12px, var(--syn-side)) 42px; }
+  .journal-composer .notes-writing-sheet { display: block; }
+  .journal-composer .notes-writing-toolbar { gap: 0 .5rem; padding: 5px 8px; }
+  .journal-composer .notes-writing-toolbar .notes-save-status { width: 100%; margin: .25rem .3rem; }
+  .composer-category { padding-inline-start: .55rem; gap: .25rem; }
+  .composer-category > span { display: none; }
+  .journal-composer .notes-writing-toolbar .notes-save-button { padding-inline: .65rem; }
+  .composer-spine { border-right: 0; }
+  .composer-spine::after { display: none; }
+  .composer-spine-cover { min-height: 0; padding: 15px 18px; }
+  .journal-composer .writing-heading { max-width: none; margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); }
+  .composer-paper-fold { inset: 0 -10% auto auto; width: 45%; height: 100%; }
+  .journal-composer .notes-writing-body { padding: 19px clamp(12px, 3.5vw, 24px) 22px; }
+  .journal-composer .notes-editor-tools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); padding: 3px; }
+  .journal-composer .notes-editor-tools button { width: 100%; }
+  .composer-tools-label, .journal-composer .notes-tools-spacer { display: none; }
+  .journal-composer .notes-editor__content { padding: 14px; }
+}
+@media (max-width: 370px) {
+  .journal-composer .notes-writing-toolbar { display: grid; grid-template-columns: 1fr auto; }
+  .journal-composer .notes-writing-toolbar .notes-save-status { order: 0; width: auto; }
+  .journal-composer .notes-writing-toolbar .notes-save-button { justify-self: end; }
+}
+@media (forced-colors: active) {
+  .journal-composer .notes-editor-tools button.is-active { outline: 2px solid Highlight; }
+  .composer-spine, .composer-publication .notes-detail-action { border: 1px solid ButtonText; }
+}

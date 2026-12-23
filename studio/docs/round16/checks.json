@@ -1,0 +1,237 @@
+{
+  "package": {
+    "files": 85,
+    "bytes": 34279702,
+    "zipBytes": 26698923,
+    "sha256": "66e03fc306820ef78f183849c394838f3dce8415ad155f05b44da0bd41adf76e",
+    "checkedAt": "2026-12-22T06:29:09.867Z"
+  },
+  "rehearsal": {
+    "sha256": "66e03fc306820ef78f183849c394838f3dce8415ad155f05b44da0bd41adf76e",
+    "files": 85,
+    "zipBytes": 26698923,
+    "preview": "/assets/nocturne-66e03fc30682/",
+    "checks": [
+      "/assets/nocturne-66e03fc30682/?lang=en",
+      "/",
+      "/",
+      "/?lang=en#work",
+      "/#notes",
+      "/?legacy=1",
+      "/#projects",
+      "/#project-storm",
+      "/notes",
+      "/notes/author",
+      "/notes/new",
+      "/notes/reflections",
+      "/projects/comfyui-agent-studio",
+      "/worlds/original",
+      "/explore/flux",
+      "/"
+    ],
+    "legacyFiles": 200,
+    "range": 206,
+    "excludedData": 404,
+    "rollback": "byte-identical",
+    "productionChanged": false,
+    "checkedAt": "2026-12-22T06:29:20.091Z"
+  },
+  "tests": {
+    "qa/finalpet": [
+      "568x320-zh",
+      "568x320-en",
+      "768x1024-zh",
+      "768x1024-en",
+      "1440x900-en",
+      "320x568-zh",
+      "1440x900-zh",
+      "320x568-en",
+      "390x844-zh",
+      "390x844-en",
+      "1024x768-zh",
+      "1024x768-en"
+    ],
+    "journey/local": [
+      "zh-360",
+      "zh-1366",
+      "en-360",
+      "en-1366"
+    ],
+    "journey/public": [
+      "zh-360",
+      "zh-1366",
+      "en-360",
+      "en-1366"
+    ]
+  },
+  "animations": {
+    "wave": {
+      "count": 47,
+      "bytes": 522621
+    },
+    "hop": {
+      "count": 45,
+      "bytes": 709240
+    },
+    "peek": {
+      "count": 62,
+      "bytes": 848695
+    },
+    "walk": {
+      "count": 60,
+      "bytes": 738881
+    },
+    "groove": {
+      "count": 70,
+      "bytes": 1131841
+    },
+    "nap": {
+      "count": 111,
+      "bytes": 1250656
+    }
+  },
+  "playback": [
+    {
+      "scenario": "four",
+      "canvasPoses": 4,
+      "video": [
+        {
+          "clip": "groove.webm",
+          "shown": 68,
+          "first": 33,
+          "last": 2300,
+          "dropped": 6,
+          "droppedAfterSwitch": 1,
+          "visibleMaxMs": 67,
+          "largestInterval": 67
+        },
+        {
+          "clip": "walk.webm",
+          "shown": 59,
+          "first": 33,
+          "last": 1967,
+          "dropped": 6,
+          "droppedAfterSwitch": 0,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        },
+        {
+          "clip": "peek.webm",
+          "shown": 61,
+          "first": 33,
+          "last": 2033,
+          "dropped": 6,
+          "droppedAfterSwitch": 0,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        },
+        {
+          "clip": "nap.webm",
+          "shown": 110,
+          "first": 33,
+          "last": 3667,
+          "dropped": 0,
+          "droppedAfterSwitch": 0,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        }
+      ]
+    },
+    {
+      "scenario": "immediate",
+      "canvasPoses": 5,
+      "video": [
+        {
+          "clip": "wave.webm",
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 6,
+          "droppedAfterSwitch": 1,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        },
+        {
+          "clip": "wave.webm",
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 0,
+          "droppedAfterSwitch": 0,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        },
+        {
+          "clip": "wave.webm",
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 0,
+          "droppedAfterSwitch": 0,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        }
+      ]
+    },
+    {
+      "scenario": "normal",
+      "canvasPoses": 4,
+      "video": [
+        {
+          "clip": "wave.webm",
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 6,
+          "droppedAfterSwitch": 1,
+          "visibleMaxMs": 34,
+          "largestInterval": 34
+        }
+      ]
+    },
+    {
+      "scenario": "rejected",
+      "canvasPoses": 20,
+      "video": []
+    },
+    {
+      "scenario": "stalled",
+      "canvasPoses": 19,
+      "video": []
+    }
+  ],
+  "fallback": {
+    "groove": {
+      "frames": 70,
+      "seen": 68
+    },
+    "wave": {
+      "frames": 47,
+      "seen": 46
+    },
+    "hop": {
+      "frames": 45,
+      "seen": 45
+    },
+    "nap": {
+      "frames": 111,
+      "seen": 108
+    },
+    "walk": {
+      "frames": 60,
+      "seen": 58
+    },
+    "peek": {
+      "frames": 62,
+      "seen": 60
+    }
+  },
+  "untouched": [
+    "wave.webm",
+    "wave.webp",
+    "hop.webm",
+    "hop.webp",
+    "drag.webp",
+    "touch.webp"
+  ]
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>周恩泽 · 第五轮选稿</title>
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#0b090b;color:#f7e9d9;display:grid;grid-template-rows:auto minmax(0,1fr);--line:#efd7a530;--hot:#ffd18a}
+body[data-design=daylight]{background:#f8fafb;--line:#1d354b29;color:#243643;--hot:#ad422a}
+header,nav,.actors,header b,.end{display:flex;align-items:center}
+header{height:52px;gap:clamp(12px,2.8vw,52px);padding:0 3.4vw;border-bottom:1px solid var(--line);font-size:14px}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--hot)}
+a:focus-visible,button:focus-visible{outline-offset:3px;outline:2px solid var(--hot)}
+header b{font:italic 500 18px Fraunces;gap:12px}
+b span{color:var(--hot);font-size:16px;border-left:1px solid var(--line);padding-left:12px}
+nav,.end{gap:clamp(12px,2vw,36px);height:100%}
+nav a{display:grid;align-items:center;height:100%;position:relative;letter-spacing:.08em}
+nav a[aria-current]{color:var(--hot)}
+nav a[aria-current]::after{content:"";position:absolute;width:100%;height:2px;background:currentColor;bottom:0}
+.actors{margin-left:auto;gap:10px}
+.actors button{width:30px;aspect-ratio:1;border:1px solid transparent;background:#ffffffe3;border-radius:50%;overflow:hidden}
+.actors button[aria-pressed=true]{outline:1px solid var(--hot);outline-offset:2px}
+.actors img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.2);transform-origin:center 4%}
+.actors a{margin-left:6px}
+.end{font-size:13px}
+header a,header button{white-space:nowrap}
+iframe{display:block;border:0;width:100%;height:100%}
+dialog{position:fixed;inset:0;width:min(1540px,96vw);height:94dvh;max-width:none;max-height:none;border:none;padding:0;background:#faf7f0}
+dialog::backdrop{background:#0d080bd6;backdrop-filter:blur(8px)}
+@media(max-width:900px){header{padding-inline:2.5vw;gap:2vw}header b{display:none}.actors{gap:7px}.actors button{width:26px}}
+@media(max-width:630px){header{font-size:13px;height:44px;padding:0 15px;gap:16px}.end{gap:15px}.actors button{display:none}.actors a{margin:0}.long{display:none}.actors{gap:0}dialog{width:100%;height:100dvh}}
+@media(max-width:359px){header{padding:0 10px;gap:12px;font-size:12px}.end{gap:10px;font-size:12px}}
+@media(max-height:440px){header{height:36px}.actors button{width:23px}}
+</style>
+<header>
+  <b>Studio 05 <span hidden>Local</span></b>
+  <nav aria-label="切换主题">
+    <a href="#nocturne">夜曲</a>
+    <a href="#daylight">日光盘</a>
+  </nav>
+  <div class="actors" role="group" aria-label="切换封面上的惠">
+    <button data-pick="a" aria-label="A 红耳麦"><img src="assets/hui-a.webp" alt=""></button>
+    <button data-pick="b" aria-label="B 蓝夹克"><img src="assets/hui-b.webp" alt=""></button>
+    <button data-pick="c" aria-label="C 短狼尾"><img src="assets/hui-c.webp" alt=""></button>
+    <button data-pick="d" aria-label="D 长卷发"><img src="assets/hui-d.webp" alt=""></button>
+    <a href="casting.html" id="choose" aria-haspopup="dialog">惠的选角</a>
+  </div>
+  <div class="end"><a href="history.html">历程</a><a id="pop" target="_blank" rel="noopener" href="nocturne.html"><span class="long">单独</span>打开 ↗</a></div>
+</header>
+<iframe title="首页预览" allow="autoplay"></iframe>
+<dialog aria-label="小雀惠选角"><iframe title="站宠候选对照"></iframe></dialog>
+<script>
+  const $=s=>document.querySelector(s), frame=$('iframe'), box=$('dialog'), cast=$('dialog iframe');
+  const local=new URLSearchParams(location.search).get('music')==='local';
+  $('b span').hidden=!local;
+  let key,theme;
+  function query(){
+    const q=new URLSearchParams();
+    if(local)q.set('music','local');
+    q.set('hui',key);
+    return '?'+q;
+  }
+  function pick(k){
+    key=/^[abcd]$/.test(k)?k:'a';
+    for(const b of document.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(b.dataset.pick===key));
+    frame.contentWindow.postMessage({type:'skylark-hui',key},'*');
+    $('#pop').href=theme+'.html'+query();
+    $('#choose').href='casting.html'+query()+'&theme='+theme;
+    if(new URLSearchParams(location.search).get('hui')!==key)
+      history.replaceState(null,'',query()+'#'+theme);
+  }
+  function select(){
+    const link=$('nav a[href="'+(location.hash==='#daylight'?'#daylight':'#nocturne')+'"]');
+    const next=link.hash.slice(1);
+    const changed=theme!==next;
+    document.body.dataset.design=theme=next;
+    for(const a of document.querySelectorAll('nav a')) {
+      if(link===a)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    pick(new URLSearchParams(location.search).get('hui'));
+    document.title=frame.title=link.textContent+' · 周恩泽'+(local?' · 本机听歌版':'');
+    if(changed)frame.src=$('#pop').href;
+  }
+  for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>pick(b.dataset.pick);
+  $('#choose').onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    cast.src=e.currentTarget.href;
+    box.showModal();
+  };
+  window.addEventListener('message',e=>{
+    if(e.source===frame.contentWindow && e.data?.type==='skylark-ready') pick(key);
+    if(e.source!==cast.contentWindow || !box.open)return;
+    if(e.data?.type==='skylark-close')box.close();
+    if(e.data?.type==='skylark-apply'){
+      pick(e.data.key);
+      box.close();
+    }
+  });
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  window.addEventListener('hashchange',select);
+  select();
+</script>
+</html>

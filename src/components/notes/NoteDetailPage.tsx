@@ -1,80 +1,135 @@
-import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
-import { EditorContent, useEditor } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
+import { lazy, Suspense, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, CalendarDays, Pencil, Trash2 } from 'lucide-react'
-import { siteConfig } from '../../content/site'
-import { contentWithLocalImages, deleteLocalNote } from '../../lib/localNotes'
-import { useLibraryNote } from '../../lib/useNotesLibrary'
-import { contentWithCloudImages, deleteCloudNote, getAuthorSession } from '../../lib/cloudNotes'
-import { LocalImage } from './LocalImage'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, Pencil, Pin, PinOff, Trash2 } from 'lucide-react'
+import { deleteLocalNote, notesDb, noteVersion } from '../../lib/localNotes'
+import { hasPostEditKey, deletePublicPost, setPublicPin } from '../../lib/publicPosts'
+import { usePrivateDraftSync } from '../../lib/privateDraftSync'
+import { useLibraryNoteState } from '../../lib/useNotesLibrary'
+import { deleteCloudNote } from '../../lib/cloudNotes'
+import { useAuthorIdentity } from './useAuthorIdentity'
 import { NotFoundPage } from './NotFoundPage'
+import { NoteLoadState } from './NoteLoadState'
+import { PageMetadata } from '../layout/RouteMetadata'
+import '../../styles/journal-edition.css'
+
+const RichNoteReader = lazy(() => import('./RichNoteReader'))
 
 export function NoteDetailPage() {
+  const { pathname } = useLocation()
+  return <NoteDetail key={pathname} />
+}
+
+function NoteDetail() {
   const { category = '', slug = '' } = useParams()
   const navigate = useNavigate()
-  const note = useLibraryNote(category, slug)
+  const location = useLocation()
+  const { note, loading, error, retry, canPin, canDelete, pinnedAt } = useLibraryNoteState(category, slug)
   const localNote = note?.source === 'local' ? note : undefined
-  const storedNoteId = note && note.source !== 'seed' ? note.id : undefined
-  const [readyContent, setReadyContent] = useState<unknown>()
-  const [isAuthor, setIsAuthor] = useState(false)
+  const userId = useAuthorIdentity()
+  const { paired } = usePrivateDraftSync()
+  const canDeletePost = note?.source === 'public' && canDelete
+  const ownsPublicPost = note?.source === 'public' && (canDeletePost || paired || (note.category === 'messages' && hasPostEditKey(note.id)))
+  const ownsCloudNote = Boolean(userId && note?.source === 'cloud' && note.authorId === userId)
+  const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
-  const urls = useRef<string[]>([])
-  const editor = useEditor({ extensions: [StarterKit, LocalImage], editable: false, content: { type: 'doc', content: [{ type: 'paragraph' }] }, editorProps: { attributes: { class: 'content-prose outline-none' } } })
+  const [pinning, setPinning] = useState(false)
+  const [pinError, setPinError] = useState('')
+  const [pinResult, setPinResult] = useState<boolean>()
+  const pinned = pinResult ?? Boolean(pinnedAt)
 
-  useEffect(() => {
-    void getAuthorSession().then((session) => setIsAuthor(Boolean(session)))
-  }, [])
-
-  useEffect(() => {
-    if (!note || note.source === 'seed' || !editor) return
-    let active = true
-    const contentPromise = note.source === 'local'
-      ? contentWithLocalImages(note.content)
-      : contentWithCloudImages(note.content, note.id).then((content) => ({ content, urls: [] as string[] }))
-
-    void contentPromise.then(({ content, urls: nextUrls }) => {
-      if (!active) { nextUrls.forEach(URL.revokeObjectURL); return }
-      urls.current.forEach(URL.revokeObjectURL)
-      urls.current = nextUrls
-      setReadyContent(content)
-      editor.commands.setContent(content, { emitUpdate: false })
-    })
-    return () => { active = false }
-  }, [editor, storedNoteId, note?.source])
-
-  useEffect(() => () => urls.current.forEach(URL.revokeObjectURL), [])
-
-  async function removeNote() {
-    if (!note || note.source === 'seed' || !window.confirm(`确定删除“${note.title}”吗？此操作无法撤销。`)) return
-    setDeleteError('')
-
+  async function togglePin() {
+    if (!canPin || pinning || deleting || note?.source !== 'public') return
+    setPinning(true)
+    setPinError('')
     try {
-      const result = await deleteCloudNote(note.id)
-      if (result === 'signed-out') {
-        setDeleteError('请先登录作者账户，再删除云端文章。')
-        return
-      }
-      if (localNote) await deleteLocalNote(localNote)
-      navigate(`/notes/${note.category}`)
-    } catch {
-      setDeleteError('删除失败，请重试。')
-    }
+      setPinResult(Boolean(await setPublicPin(note, !pinned)))
+    } catch (error) {
+      setPinError(error instanceof Error && !(error instanceof TypeError) ? error.message : '暂时无法更改置顶状态，请稍后重试。')
+    } finally { setPinning(false) }
   }
 
+  async function removeNote() {
+    if (pinning) return
+    if (note?.source === 'public') {
+      if (!canDeletePost || deleting || !window.confirm(`从新旧两站删除公开记录「${note.title}」？私稿和图片会保留。`)) return
+      setDeleting(true)
+      setDeleteError('')
+      let withdrawn = false
+      try {
+        const linked = notesDb.notes.filter(draft => (draft.publicPost?.id ?? draft.id) === note.id)
+        await notesDb.transaction('rw', notesDb.notes, async () => {
+          if (await linked.clone().first()) return
+          const version = noteVersion(note)
+          await notesDb.notes.add({ ...version, isDraft: false, publication: version, publicPost: { id: note.id, rev: note.rev } })
+        })
+        await deletePublicPost(note)
+        withdrawn = true
+        await linked
+          .modify(draft => { delete draft.publicPost; delete draft.publication; draft.isDraft = true })
+        navigate(returnTo)
+      } catch (error) {
+        setDeleteError(withdrawn ? '文章已撤下，但本机草稿状态未能更新。' : error instanceof Error ? error.message : '暂时无法撤下文章。')
+      } finally { setDeleting(false) }
+      return
+    }
+    if (!note || note.source !== 'cloud' || !ownsCloudNote || deleting ||
+      !window.confirm(`删除公开文章“${note.title}”及其在本机的副本？此操作无法撤销。`)) return
+    setDeleting(true)
+    setDeleteError('')
+    let cloudDeleted = false
+    try {
+      const result = await deleteCloudNote(note.id)
+      if (result !== 'deleted') {
+        setDeleteError(result === 'signed-out' ? '请先登录作者账户，再删除云端文章。' : '云端尚未配置，文章和本机副本均已保留。')
+        return
+      }
+      cloudDeleted = true
+      await deleteLocalNote({ id: note.id })
+      navigate(returnTo)
+    } catch {
+      setDeleteError(cloudDeleted ? '云端文章已删除，本机副本清理失败。请到作者工作区检查。' : '删除未完成，本机副本已保留。请检查网络或作者权限后重试。')
+    } finally { setDeleting(false) }
+  }
+
+  if (!note && (loading || error)) return <NoteLoadState error={error} retry={retry} />
   if (!note) return <NotFoundPage />
+  const categoryUrl = note.category === 'reflections' ? '/notes/reflections' : `/notes?category=${note.category}`
+  const returnTo = location.state?.notesReturnTo || categoryUrl
 
   return (
-    <main className="notes-library relative z-10 min-h-screen px-4 pb-20 pt-28 sm:px-5" style={{ '--site-bg': `url(${siteConfig.notesBackground})` } as CSSProperties}>
-      <article className="mx-auto max-w-4xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4"><Link className="inline-flex items-center gap-2 text-sm text-[var(--muted)] transition hover:text-[var(--ink)]" to={`/notes/${note.category}`}><ArrowLeft size={16} />返回{note.categoryLabel}</Link>{(localNote || (note.source === 'cloud' && isAuthor)) ? <div className="flex items-center gap-2"><Link to={`/notes/${note.category}/${note.slug}/edit`} className="notes-detail-action"><Pencil size={15} />编辑</Link><button type="button" onClick={() => void removeNote()} className="notes-detail-action notes-detail-action--danger"><Trash2 size={15} />删除</button></div> : null}</div>
-        <div className="notes-paper overflow-hidden rounded-[30px] shadow-[0_24px_80px_rgba(0,0,0,0.2)]">
-          {'cover' in note && note.cover ? <img className="aspect-[16/7] w-full object-cover" src={note.cover} alt="" /> : null}
-          <header className="border-b border-[#1d2330]/10 p-7 sm:p-11"><p className="notes-eyebrow">{note.categoryLabel}</p><h1 className="balanced mt-5 text-5xl font-black leading-[0.92] tracking-[-0.055em] sm:text-7xl">{note.title}</h1><p className="mt-6 inline-flex items-center gap-2 text-sm text-[#596473]"><CalendarDays size={16} /> {note.date}{localNote ? ` · 更新于 ${localNote.updatedAt.slice(0, 10)}` : ''}</p>{note.summary ? <p className="pretty mt-7 max-w-2xl text-lg leading-9 text-[#4e5968]">{note.summary}</p> : null}</header>
-          <div className="p-7 sm:p-11">{note.source === 'seed' ? <div className="content-prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{note.body}</ReactMarkdown></div> : readyContent ? <EditorContent editor={editor} /> : <p className="text-[#596473]">正在打开这篇记录…</p>}{deleteError ? <p className="mt-5 text-sm text-[#b94b3d]">{deleteError}</p> : null}</div>
+    <main className="notes-library notes-reading page-width edition-article">
+      {note.category !== 'reflections' && <PageMetadata title={note.title} description={note.summary} />}
+      <article className="notes-article">
+        <div className="notes-article-navigation">
+          <Link className="notes-back-link" to={returnTo}><ArrowLeft size={16} />返回记录</Link>
+          {((localNote && (paired || note.category === 'messages')) || (ownsCloudNote && paired) || ownsPublicPost || canPin) && <div className="notes-article-actions">
+            {((localNote && (paired || note.category === 'messages')) || (ownsCloudNote && paired) || ownsPublicPost) && <Link to={`/notes/${note.category}/${note.slug}/edit`} state={location.state} className="notes-detail-action"><Pencil size={15} />编辑</Link>}
+            {canPin && <button type="button" disabled={pinning || deleting} onClick={() => void togglePin()} className="notes-detail-action notes-detail-action--pin">
+              {pinned ? <PinOff size={15} /> : <Pin size={15} />}{pinned ? '取消置顶' : '置顶'}
+            </button>}
+            {ownsCloudNote && <button type="button" disabled={deleting} onClick={() => void removeNote()} className="notes-detail-action notes-detail-action--danger"><Trash2 size={15} />{deleting ? '正在删除…' : '删除'}</button>}
+            {canDeletePost && <button type="button" disabled={deleting || pinning} onClick={() => void removeNote()} className="notes-detail-action notes-detail-action--danger"><Trash2 size={15} />{deleting ? '正在删除…' : '删除公开记录'}</button>}
+          </div>}
+        </div>
+        {deleteError && <p className="notes-error" role="alert">{deleteError}</p>}
+        {pinError && <p className="notes-error" role="alert">{pinError}</p>}
+        <div className="notes-paper">
+          <header className="notes-article-heading">
+            <Link to={categoryUrl} className="notes-eyebrow">{note.categoryLabel}</Link>
+            <h1>{note.title}</h1>
+            <p className="notes-article-date"><time dateTime={note.date}>{note.date}</time>{note.source === 'public' && (note.category === 'messages' ? ' · 公开留言' : ' · 公开记录')}{localNote ? ` · 更新于 ${localNote.updatedAt.slice(0, 10)}` : ''}</p>
+            {note.summary ? <p className="notes-article-summary">{note.summary}</p> : null}
+          </header>
+          {'cover' in note && note.cover ? <img className="notes-article-cover" src={note.cover} alt="" /> : null}
+          <div className="notes-article-body">
+            {note.source === 'seed'
+              ? <div className="content-prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{note.body}</ReactMarkdown></div>
+              : <Suspense fallback={<p className="notes-loading" role="status">正在打开这篇记录…</p>}>
+                  <RichNoteReader key={note.id} note={note} />
+                </Suspense>}
+          </div>
         </div>
       </article>
     </main>

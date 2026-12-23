@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>作品匣 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body {
+      background-color: #070709;
+    }
+
+    main.hero {
+      --obsidian: #070709;
+      --ivory: #f5efe4;
+      --ivory-soft: rgba(245, 239, 228, 0.78);
+      --ivory-muted: rgba(245, 239, 228, 0.46);
+      --gold: #e6be73;
+      --gold-bright: #f5d896;
+      --gold-dim: rgba(230, 190, 115, 0.24);
+      --crimson: #d62b2b;
+      --mx: 0;
+      --my: 0;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ivory);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(48% 58% at 50% 47%, rgba(218, 44, 44, 0.25) 0%, rgba(132, 20, 24, 0.1) 46%, rgba(7, 7, 9, 0) 76%),
+        radial-gradient(38% 44% at 51% 42%, rgba(245, 204, 122, 0.2) 0%, rgba(230, 190, 115, 0.05) 48%, rgba(230, 190, 115, 0) 72%),
+        radial-gradient(64% 48% at 50% 48%, rgba(168, 92, 32, 0.11) 0%, rgba(7, 7, 9, 0) 72%),
+        radial-gradient(88% 82% at 50% 50%, rgba(22, 14, 16, 0.22) 0%, rgba(5, 5, 7, 0.96) 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(16px, 2.4vh, 32px) clamp(22px, 4vw, 64px) clamp(14px, 2.2vh, 28px);
+      box-sizing: border-box;
+    }
+
+    main.hero *,
+    main.hero *::before,
+    main.hero *::after {
+      box-sizing: border-box;
+    }
+
+    main.hero .reel-atmos {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(7, 7, 9, 0.62) 0%, rgba(7, 7, 9, 0) 20%, rgba(7, 7, 9, 0) 78%, rgba(7, 7, 9, 0.78) 100%);
+    }
+
+    /* Colossal ZNZSKYLARK — Back Layer */
+    main.hero .reel-giant {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * -16px),
+        calc(-50% + var(--my) * -9px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .reel-giant-word {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(64px, 13.8vw, 224px);
+      line-height: 0.84;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 232, 174, 0.46) 0%,
+        rgba(238, 196, 118, 0.26) 48%,
+        rgba(218, 48, 48, 0.34) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 28px rgba(238, 196, 118, 0.16));
+      color: transparent;
+    }
+
+    main.hero .reel-giant-sub {
+      margin-top: clamp(4px, 0.7vh, 10px);
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(28px, 5.4vw, 84px);
+      line-height: 0.9;
+      letter-spacing: 0.18em;
+      color: rgba(238, 198, 124, 0.14);
+      white-space: nowrap;
+    }
+
+    /* Center 3D Collectible Box Stage — 1:1, max min(68dvh, 49vw) */
+    main.hero .stage {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      width: min(68dvh, 49vw);
+      height: min(68dvh, 49vw);
+      aspect-ratio: 1 / 1;
+      z-index: 2;
+      transform: translate3d(
+        calc(-50% + var(--mx) * 5px),
+        calc(-50% + var(--my) * 5px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero #art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    /* Colossal ZNZSKYLARK — Front Interlaced Stroke Layer */
+    main.hero .reel-giant-front {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * 10px),
+        calc(-50% + var(--my) * 6px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-mask-image: radial-gradient(ellipse 25% 48% at 50% 50%, transparent 0%, transparent 64%, rgba(0, 0, 0, 0.85) 100%);
+      mask-image: radial-gradient(ellipse 25% 48% at 50% 50%, transparent 0%, transparent 64%, rgba(0, 0, 0, 0.85) 100%);
+    }
+
+    main.hero .reel-giant-front .reel-giant-word {
+      background: none;
+      color: transparent;
+      -webkit-text-stroke: 1.1px rgba(248, 218, 152, 0.42);
+      filter: none;
+    }
+
+    main.hero .reel-giant-front .reel-giant-sub {
+      opacity: 0;
+    }
+
+    /* Top Bar */
+    main.hero .reel-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    main.hero .reel-tally {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    main.hero .reel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px var(--crimson), 0 0 24px rgba(214, 43, 43, 0.55);
+      flex: 0 0 auto;
+      animation: reelPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes reelPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    main.hero .reel-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(12px, 0.92vw, 13.5px);
+      letter-spacing: 0.26em;
+      color: var(--ivory);
+    }
+
+    main.hero .reel-tag {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ivory-muted);
+      padding-left: 12px;
+      border-left: 1px solid var(--gold-dim);
+      white-space: nowrap;
+    }
+
+    main.hero .reel-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 30px);
+    }
+
+    main.hero .reel-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 8px 4px;
+      color: var(--ivory-soft);
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.25s ease;
+    }
+
+    main.hero .reel-nav-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .reel-nav-btn:hover,
+    main.hero .reel-nav-btn:focus-visible {
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    main.hero .reel-nav-btn:hover::before,
+    main.hero .reel-nav-btn:focus-visible::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    main.hero .reel-nav-btn:focus-visible {
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    main.hero .reel-sound-btn {
+      padding: 7px 14px;
+      border: 1px solid rgba(230, 190, 115, 0.3);
+      background: rgba(16, 13, 16, 0.62);
+      color: var(--ivory);
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    main.hero .reel-sound-btn::before {
+      display: none;
+    }
+
+    main.hero .reel-sound-btn:hover,
+    main.hero .reel-sound-btn:focus-visible {
+      border-color: var(--gold);
+      background: rgba(230, 190, 115, 0.1);
+      color: var(--gold-bright);
+    }
+
+    main.hero .reel-vu {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    main.hero .reel-vu i {
+      display: block;
+      width: 2px;
+    }
+
+    main.hero .reel-vu i:nth-child(1) { height: 4px; background: var(--gold); }
+    main.hero .reel-vu i:nth-child(2) { height: 9px; background: var(--gold-bright); }
+    main.hero .reel-vu i:nth-child(3) { height: 6px; background: var(--crimson); }
+
+    main.hero .reel-sound-btn[aria-pressed="true"] {
+      border-color: var(--crimson);
+      background: rgba(214, 43, 43, 0.16);
+      color: var(--gold-bright);
+    }
+
+    main.hero .reel-sound-btn[aria-pressed="true"] .reel-vu i:nth-child(1) {
+      animation: reelVu 0.7s ease-in-out infinite alternate;
+    }
+    main.hero .reel-sound-btn[aria-pressed="true"] .reel-vu i:nth-child(2) {
+      animation: reelVu 0.56s ease-in-out 0.14s infinite alternate;
+    }
+    main.hero .reel-sound-btn[aria-pressed="true"] .reel-vu i:nth-child(3) {
+      animation: reelVu 0.64s ease-in-out 0.26s infinite alternate;
+    }
+
+    @keyframes reelVu {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    /* Main Asymmetric Stage — Left Identity / Center 3D Box / Right Works & CTA */
+    main.hero .reel-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 32%) 1fr minmax(0, 27%);
+      align-items: end;
+      padding-bottom: clamp(10px, 2vh, 24px);
+      min-height: 0;
+      pointer-events: none;
+    }
+
+    main.hero .reel-identity,
+    main.hero .reel-center-bar,
+    main.hero .reel-right {
+      pointer-events: auto;
+    }
+
+    /* Bottom-Left Identity */
+    main.hero .reel-identity {
+      grid-column: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(8px, 1.3vh, 15px);
+    }
+
+    main.hero .reel-latin-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    main.hero .reel-crimson-mark {
+      width: 22px;
+      height: 2px;
+      background: var(--crimson);
+    }
+
+    main.hero .reel-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(17px, 1.65vw, 25px);
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    main.hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(46px, 5.8vw, 90px);
+      line-height: 1.0;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    main.hero .reel-edu {
+      margin: 0;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(11.5px, 0.88vw, 13px);
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      color: var(--gold-bright);
+    }
+
+    main.hero .reel-edu .unbroken {
+      white-space: nowrap;
+    }
+
+    main.hero .reel-voice {
+      margin: 0;
+      max-width: 26em;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 300;
+      font-size: clamp(12.5px, 0.95vw, 14.5px);
+      line-height: 1.74;
+      letter-spacing: 0.02em;
+      text-wrap: pretty;
+      color: var(--ivory-soft);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Bottom-Center Subtle 3D Box Cycle Control */
+    main.hero .reel-center-bar {
+      grid-column: 2;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 10px;
+      border-bottom: 1px solid rgba(230, 190, 115, 0.18);
+    }
+
+    main.hero .reel-cycle-btn {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(230, 190, 115, 0.28);
+      background: rgba(16, 13, 16, 0.55);
+      color: var(--gold);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.24s ease, color 0.24s ease, background-color 0.24s ease;
+    }
+
+    main.hero .reel-cycle-btn:hover,
+    main.hero .reel-cycle-btn:focus-visible {
+      border-color: var(--crimson);
+      background: rgba(214, 43, 43, 0.18);
+      color: var(--ivory);
+      outline: none;
+    }
+
+    main.hero .reel-current {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--ivory-soft);
+      white-space: nowrap;
+      min-width: 112px;
+      text-align: center;
+    }
+
+    /* Bottom-Right Real Work Picker Buttons + Bio CTA */
+    main.hero .reel-right {
+      grid-column: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: clamp(14px, 2.2vh, 24px);
+    }
+
+    main.hero .reel-works {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 290px;
+      border-top: 1px solid rgba(230, 190, 115, 0.24);
+    }
+
+    main.hero .reel-pick {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(245, 239, 228, 0.1);
+      padding: clamp(7px, 1.1vh, 11px) 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--ivory-soft);
+      transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    main.hero .reel-pick .idx {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #eea075;
+      opacity: 0.72;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    main.hero .reel-pick .name {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      color: var(--ivory-soft);
+      transition: color 0.25s ease;
+    }
+
+    main.hero .reel-pick:hover,
+    main.hero .reel-pick:focus-visible {
+      border-bottom-color: var(--gold);
+      transform: translateX(-4px);
+      outline: none;
+    }
+
+    main.hero .reel-pick:hover .name,
+    main.hero .reel-pick:focus-visible .name {
+      color: var(--gold-bright);
+    }
+
+    /* Active State Synced to main.hero[data-active] */
+    main.hero[data-active="0"] .reel-pick[data-pick="0"],
+    main.hero[data-active="1"] .reel-pick[data-pick="1"],
+    main.hero[data-active="2"] .reel-pick[data-pick="2"] {
+      border-bottom-color: var(--crimson);
+      transform: translateX(-4px);
+    }
+
+    main.hero[data-active="0"] .reel-pick[data-pick="0"] .idx,
+    main.hero[data-active="1"] .reel-pick[data-pick="1"] .idx,
+    main.hero[data-active="2"] .reel-pick[data-pick="2"] .idx {
+      color: var(--crimson);
+      opacity: 1;
+    }
+
+    main.hero[data-active="0"] .reel-pick[data-pick="0"] .name,
+    main.hero[data-active="1"] .reel-pick[data-pick="1"] .name,
+    main.hero[data-active="2"] .reel-pick[data-pick="2"] .name {
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    /* Signature Gold-Crimson Reveal CTA */
+    main.hero .reel-cta {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: clamp(11px, 1.5vh, 14px) clamp(20px, 2vw, 26px);
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold) 0%, #d4a14d 100%);
+      color: #0b090a;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(13.5px, 1vw, 15.5px);
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      transition:
+        background 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease;
+    }
+
+    main.hero .reel-cta-mark {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .reel-cta:hover,
+    main.hero .reel-cta:focus-visible {
+      background: linear-gradient(135deg, #df3434 0%, #b51f24 100%);
+      border-color: #f05252;
+      color: var(--ivory);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(214, 43, 43, 0.34);
+      outline: none;
+    }
+
+    main.hero .reel-cta:hover .reel-cta-mark,
+    main.hero .reel-cta:focus-visible .reel-cta-mark {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    main.hero .reel-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(230, 190, 115, 0.12);
+    }
+
+    main.hero .reel-meta {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ivory-muted);
+    }
+
+    main.hero .reel-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    main.hero .reel-cue-chev {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-top: 1.2px solid var(--crimson);
+      border-left: 1.2px solid var(--crimson);
+      transform: rotate(45deg) translateY(2px);
+      animation: reelLift 2.2s ease-in-out infinite;
+    }
+
+    @keyframes reelLift {
+      0%, 100% { transform: rotate(45deg) translate(2px, 2px); opacity: 0.5; }
+      50% { transform: rotate(45deg) translate(-2px, -2px); opacity: 1; }
+    }
+
+    /* 1280x670 Compact Laptop & 1024 Safe Framing */
+    @media (max-height: 740px) and (min-width: 961px) {
+      main.hero {
+        padding: 14px clamp(20px, 3.4vw, 48px) 12px;
+      }
+      main.hero .stage {
+        top: 45%;
+        width: min(64dvh, 45vw);
+        height: min(64dvh, 45vw);
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 45%;
+      }
+      main.hero h1 {
+        font-size: clamp(42px, 5vw, 70px);
+      }
+      main.hero .reel-identity {
+        gap: 7px;
+      }
+      main.hero .reel-voice {
+        line-height: 1.58;
+      }
+      main.hero .reel-pick {
+        padding: 6px 0;
+      }
+    }
+
+    @media (orientation: landscape) and (max-width: 1200px) and (min-width: 900px) {
+      main.hero .stage {
+        width: min(62dvh, 42vw);
+        height: min(62dvh, 42vw);
+      }
+      main.hero .reel-works {
+        max-width: 240px;
+      }
+      main.hero .reel-edu .disjoin {
+        display: block;
+        height: 0;
+        overflow: hidden;
+      }
+    }
+
+    @media (orientation: landscape) and (max-width: 1140px) and (min-width: 900px) {
+      main.hero .stage {
+        top: 44%;
+        width: min(56dvh, 38vw);
+        height: min(56dvh, 38vw);
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 44%;
+      }
+      main.hero .reel-giant-word {
+        font-size: 13vw;
+      }
+      main.hero .reel-grid {
+        grid-template-columns: minmax(0, 34%) 1fr minmax(0, 28%);
+      }
+      main.hero .reel-works {
+        max-width: 230px;
+      }
+      main.hero .reel-edu {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+      main.hero .reel-edu .disjoin {
+        display: block;
+        height: 0;
+        overflow: hidden;
+      }
+    }
+
+    /* 768x980 Tablet Portrait */
+    @media (max-width: 960px) and (orientation: portrait) {
+      main.hero {
+        padding: 20px 28px 18px;
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 33%;
+      }
+      main.hero .reel-giant-word {
+        font-size: 13.6vw;
+        letter-spacing: -0.025em;
+      }
+      main.hero .stage {
+        top: 34%;
+        width: min(46dvh, 66vw);
+        height: min(46dvh, 66vw);
+      }
+      main.hero .reel-grid {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 14px 20px;
+        align-items: end;
+      }
+      main.hero .reel-center-bar {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 4px;
+      }
+      main.hero .reel-identity {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      main.hero .reel-right {
+        grid-column: 2;
+        grid-row: 2;
+      }
+    }
+
+    /* 390x802 Mobile Portrait */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 14px 18px 14px;
+      }
+      main.hero .reel-top {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      main.hero .reel-tag {
+        display: none;
+      }
+      main.hero .reel-handle {
+        font-size: 11.5px;
+        letter-spacing: 0.22em;
+      }
+      main.hero .reel-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      main.hero .reel-nav-btn {
+        font-size: 12px;
+        padding: 4px 2px;
+      }
+      main.hero .reel-sound-btn {
+        padding: 4px 10px;
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 32%;
+      }
+      main.hero .reel-giant-word {
+        font-size: 18.5vw;
+      }
+      main.hero .reel-giant-sub {
+        display: none;
+      }
+      main.hero .stage {
+        top: 32%;
+        width: min(36dvh, 72vw);
+        height: min(36dvh, 72vw);
+      }
+      main.hero .reel-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        align-content: end;
+        padding-bottom: 6px;
+      }
+      main.hero .reel-center-bar {
+        grid-column: 1;
+        justify-self: center;
+        padding: 2px 6px;
+      }
+      main.hero .reel-identity {
+        grid-column: 1;
+        gap: 5px;
+      }
+      main.hero h1 {
+        font-size: clamp(38px, 11.2vw, 48px);
+      }
+      main.hero .reel-latin {
+        font-size: 16px;
+      }
+      main.hero .reel-edu {
+        font-size: 11px;
+        letter-spacing: 0.03em;
+      }
+      main.hero .reel-voice {
+        font-size: 12.5px;
+        line-height: 1.56;
+      }
+      main.hero .reel-right {
+        grid-column: 1;
+        align-items: stretch;
+        gap: 10px;
+      }
+      main.hero .reel-works {
+        max-width: none;
+      }
+      main.hero .reel-pick {
+        justify-content: flex-start;
+        gap: 14px;
+        padding: 5px 0;
+        text-align: left;
+      }
+      main.hero .reel-pick::after {
+        content: "↗";
+        margin-left: auto;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 12px;
+        color: var(--gold);
+        opacity: 0.7;
+      }
+      main.hero .reel-cta {
+        align-self: flex-start;
+        padding: 10px 20px;
+        font-size: 13.5px;
+      }
+      main.hero .reel-meta {
+        display: none;
+      }
+      main.hero .reel-foot {
+        justify-content: center;
+        padding-top: 7px;
+      }
+    }
+
+    /* 390x844 / 390x802 Mobile Portrait — Fix explicit row stacking & complete wordmark */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 29%;
+      }
+      main.hero .reel-giant-word {
+        font-size: 13.4vw;
+        letter-spacing: -0.025em;
+      }
+      main.hero .stage {
+        top: 29%;
+        width: min(33dvh, 66vw);
+        height: min(33dvh, 66vw);
+      }
+      main.hero .reel-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 10px;
+        align-content: end;
+      }
+      main.hero .reel-center-bar {
+        grid-column: 1;
+        grid-row: 1;
+        margin-bottom: 2px;
+      }
+      main.hero .reel-identity {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      main.hero .reel-right {
+        grid-column: 1;
+        grid-row: 3;
+      }
+      main.hero h1 {
+        font-size: clamp(36px, 10.6vw, 46px);
+      }
+    }
+
+    /* 375x667 Compact Portrait Phone */
+    @media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) {
+      main.hero {
+        padding: 11px 16px 10px;
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front,
+      main.hero .stage {
+        top: 28%;
+      }
+      main.hero .stage {
+        width: min(30dvh, 58vw);
+        height: min(30dvh, 58vw);
+      }
+      main.hero .reel-grid {
+        gap: 7px;
+        padding-bottom: 4px;
+      }
+      main.hero .reel-center-bar {
+        display: none;
+      }
+      main.hero h1 {
+        font-size: 36px;
+      }
+      main.hero .reel-voice {
+        font-size: 11.5px;
+        line-height: 1.46;
+      }
+      main.hero .reel-pick {
+        padding: 4px 0;
+      }
+      main.hero .reel-cta {
+        padding: 8px 18px;
+        font-size: 12.5px;
+      }
+    }
+
+    /* 320x530 Small Phone */
+    @media (max-width: 360px) and (max-height: 600px) {
+      main.hero {
+        padding: 10px 14px 8px;
+      }
+      main.hero .reel-top {
+        gap: 5px;
+      }
+      main.hero .reel-nav-btn {
+        font-size: 11px;
+      }
+      main.hero .stage {
+        top: 31%;
+        width: min(30dvh, 58vw);
+        height: min(30dvh, 58vw);
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 31%;
+      }
+      main.hero .reel-center-bar {
+        display: none;
+      }
+      main.hero .reel-grid {
+        gap: 6px;
+        padding-bottom: 4px;
+      }
+      main.hero h1 {
+        font-size: 32px;
+      }
+      main.hero .reel-latin {
+        font-size: 14px;
+      }
+      main.hero .reel-edu {
+        font-size: 10px;
+        letter-spacing: 0.01em;
+      }
+      main.hero .reel-voice {
+        display: none;
+      }
+      main.hero .reel-pick {
+        padding: 3.5px 0;
+      }
+      main.hero .reel-pick .name {
+        font-size: 11.5px;
+      }
+      main.hero .reel-cta {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+      main.hero .reel-foot {
+        padding-top: 5px;
+      }
+      main.hero .reel-cue {
+        font-size: 10.5px;
+      }
+    }
+
+    /* 844x350 Mobile Landscape */
+    @media (max-height: 440px) and (orientation: landscape) {
+      main.hero {
+        padding: 8px 20px 8px;
+      }
+      main.hero .reel-tag,
+      main.hero .reel-meta,
+      main.hero .reel-giant-sub,
+      main.hero .reel-center-bar {
+        display: none;
+      }
+      main.hero .reel-nav {
+        gap: 14px;
+      }
+      main.hero .reel-nav-btn {
+        font-size: 11.5px;
+        padding: 3px 2px;
+      }
+      main.hero .reel-sound-btn {
+        padding: 3px 9px;
+      }
+      main.hero .stage {
+        top: 50%;
+        width: min(64dvh, 30vw);
+        height: min(64dvh, 30vw);
+      }
+      main.hero .reel-giant,
+      main.hero .reel-giant-front {
+        top: 50%;
+      }
+      main.hero .reel-grid {
+        grid-template-columns: minmax(0, 34%) 1fr minmax(0, 30%);
+        padding-bottom: 4px;
+      }
+      main.hero .reel-identity {
+        gap: 4px;
+      }
+      main.hero h1 {
+        font-size: clamp(28px, 4.4vw, 38px);
+      }
+      main.hero .reel-latin {
+        font-size: 14px;
+      }
+      main.hero .reel-edu {
+        font-size: 10.5px;
+      }
+      main.hero .reel-voice {
+        display: none;
+      }
+      main.hero .reel-right {
+        gap: 8px;
+      }
+      main.hero .reel-pick {
+        padding: 4px 0;
+      }
+      main.hero .reel-pick .name {
+        font-size: 11.5px;
+      }
+      main.hero .reel-cta {
+        padding: 7px 14px;
+        font-size: 12px;
+      }
+      main.hero .reel-foot {
+        padding-top: 5px;
+        justify-content: center;
+      }
+      main.hero .reel-cue {
+        font-size: 10.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main.hero .reel-giant,
+      main.hero .reel-giant-front,
+      main.hero .stage,
+      main.hero .reel-dot,
+      main.hero .reel-cue-chev,
+      main.hero .reel-nav-btn,
+      main.hero .reel-nav-btn::before,
+      main.hero .reel-pick,
+      main.hero .reel-cta,
+      main.hero .reel-cta-mark,
+      main.hero .reel-vu i {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="reel.css">
+</head>
+<body data-design="reel" data-scene="prism">
+  <main class="hero" data-active="1">
+    <div class="reel-atmos" aria-hidden="true"></div>
+
+    <div class="reel-giant" aria-hidden="true">
+      <span class="reel-giant-word">ZNZSKYLARK</span>
+      <span class="reel-giant-sub">Enze Zhou</span>
+    </div>
+
+    <div class="stage">
+      <canvas id="art" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="reel-giant-front" aria-hidden="true">
+      <span class="reel-giant-word">ZNZSKYLARK</span>
+      <span class="reel-giant-sub">Enze Zhou</span>
+    </div>
+
+    <header class="reel-top">
+      <div class="reel-tally">
+        <span class="reel-dot" aria-hidden="true"></span>
+        <span class="reel-handle">ZNZSKYLARK</span>
+        <span class="reel-tag">周恩泽 · 个人主页</span>
+      </div>
+
+      <nav class="reel-nav" aria-label="主导航">
+        <button type="button" class="reel-nav-btn" data-go="work">作品</button>
+        <button type="button" class="reel-nav-btn" data-go="sound">录音室</button>
+        <button
+          type="button"
+          class="reel-nav-btn reel-sound-btn"
+          data-sound
+          data-on="暂停配乐"
+          data-off="播放配乐"
+          aria-pressed="false"
+        >
+          <span class="reel-vu" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="reel-grid">
+      <div class="reel-identity">
+        <div class="reel-latin-bar">
+          <span class="reel-crimson-mark" aria-hidden="true"></span>
+          <span class="reel-latin">Enze Zhou</span>
+        </div>
+
+        <h1>周恩泽</h1>
+
+        <p class="reel-edu">杜克大学电子与计算机工程<span class="unbroken">硕士在读</span><span class="disjoin"> · </span><span class="unbroken">机器学习与人工智能</span></p>
+
+        <p class="reel-voice">
+          喜欢配音、动漫和游戏。我把对角色的好奇，写进了代码里。
+        </p>
+      </div>
+
+      <div class="reel-center-bar" aria-label="切换当前作品">
+        <button type="button" class="reel-cycle-btn" data-cycle="-1" aria-label="上一件作品">&larr;</button>
+        <span class="reel-current" data-current-title>Persona Storm</span>
+        <button type="button" class="reel-cycle-btn" data-cycle="1" aria-label="下一件作品">&rarr;</button>
+      </div>
+
+      <div class="reel-right">
+        <div class="reel-works" role="group" aria-label="代表作品">
+          <button type="button" class="reel-pick" data-pick="0">
+            <span class="idx">01</span>
+            <span class="name">语音驱动 3D 虚拟人</span>
+          </button>
+          <button type="button" class="reel-pick" data-pick="1">
+            <span class="idx">02</span>
+            <span class="name">Persona Storm</span>
+          </button>
+          <button type="button" class="reel-pick" data-pick="2">
+            <span class="idx">03</span>
+            <span class="name">Comfy Workbench</span>
+          </button>
+        </div>
+
+        <button type="button" class="reel-cta" data-go="bio">
+          <span>揭开自述</span>
+          <span class="reel-cta-mark" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="reel-foot">
+      <span class="reel-meta">ZNZSKYLARK　/　声音、游戏与视觉</span>
+      <span class="reel-cue">
+        <span class="reel-cue-chev" aria-hidden="true"></span>
+        <span>上滑或滚动，读我的自述</span>
+      </span>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var hero = document.querySelector("main.hero");
+      if (!hero) return;
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = hero.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hero.style.setProperty("--mx", x.toFixed(3));
+        hero.style.setProperty("--my", y.toFixed(3));
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--mx", "0");
+        hero.style.setProperty("--my", "0");
+      });
+    })();
+  </script>
+  <script src="cues.js"></script>
+  <script src="site.js"></script>
+  <script src="../v1/audio.js"></script>
+  <script src="../v1/tape.js"></script>
+  <script src="reel.js"></script>
+</body>
+</html>

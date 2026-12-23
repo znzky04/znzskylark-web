@@ -1,0 +1,849 @@
+{
+  "standalone": [
+    {
+      "id": "folio-1024x768",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "folio-1366x768",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "folio-1440x900",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "folio-320x568",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "folio-390x844",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "folio-568x320",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "folio-667x375",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "folio-768x1024",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "folio-844x390",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "folio-880x540",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "reel-1024x768",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "reel-1366x768",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "reel-1440x900",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "reel-320x568",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "reel-390x844",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "reel-568x320",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "reel-667x375",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "reel-768x1024",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "reel-844x390",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 37,
+      "errors": []
+    },
+    {
+      "id": "reel-880x540",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-1024x768",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-1366x768",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-1440x900",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-320x568",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-390x844",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-568x320",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-667x375",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-768x1024",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-844x390",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    },
+    {
+      "id": "scene-880x540",
+      "views": [
+        "home",
+        "bio",
+        "work",
+        "sound",
+        "book"
+      ],
+      "controls": 39,
+      "errors": []
+    }
+  ],
+  "motion": [
+    {
+      "id": "folio-mouse",
+      "passed": [
+        "select",
+        "art",
+        "hover",
+        "cancel",
+        "reveal",
+        "keyboard",
+        "wheel",
+        "reduced"
+      ],
+      "errors": []
+    },
+    {
+      "id": "folio-touch",
+      "passed": [
+        "select",
+        "art",
+        "cancel",
+        "reveal",
+        "keyboard",
+        "reduced"
+      ],
+      "errors": []
+    },
+    {
+      "id": "reel-mouse",
+      "passed": [
+        "select",
+        "art",
+        "vinyl",
+        "hover",
+        "cancel",
+        "reveal",
+        "keyboard",
+        "wheel",
+        "reduced"
+      ],
+      "errors": []
+    },
+    {
+      "id": "reel-touch",
+      "passed": [
+        "select",
+        "art",
+        "vinyl",
+        "cancel",
+        "reveal",
+        "keyboard",
+        "reduced"
+      ],
+      "errors": []
+    },
+    {
+      "id": "scene-mouse",
+      "passed": [
+        "select",
+        "art",
+        "hover",
+        "cancel",
+        "reveal",
+        "keyboard",
+        "wheel",
+        "reduced"
+      ],
+      "errors": []
+    },
+    {
+      "id": "scene-touch",
+      "passed": [
+        "select",
+        "art",
+        "cancel",
+        "reveal",
+        "keyboard",
+        "reduced"
+      ],
+      "errors": []
+    }
+  ],
+  "sound": [
+    {
+      "id": "reel-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "159.0.8154.59",
+      "passed": [
+        "home to recording studio",
+        "mutual exclusion and tape controls with drag accent",
+        "stop, switch and simulated hidden page",
+        "arrow keys and cue selection",
+        "cue 0 signal, wave, completion, replay",
+        "cue 0 script, modal isolation and cross-link",
+        "cue 1 signal, wave, completion, replay",
+        "cue 1 script, modal isolation and cross-link",
+        "cue 2 signal, wave, completion, replay",
+        "cue 2 script, modal isolation and cross-link",
+        "exit by nav, Home, Escape and restore focus",
+        "project buttons, keyboard wrap, cover focus and artwork"
+      ],
+      "samples": [
+        {
+          "peak": 0.6242119449848873,
+          "progress": 0.9929078014184396,
+          "count": 36,
+          "n": 56,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.8733648070590163,
+          "progress": 0.9872000000000003,
+          "count": 36,
+          "n": 59,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.4874543369220443,
+          "progress": 0.9852380952380952,
+          "count": 36,
+          "n": 66,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "reel-mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "159.0.8154.59",
+      "passed": [
+        "home to recording studio",
+        "mutual exclusion and tape controls",
+        "stop, switch and simulated hidden page",
+        "arrow keys and cue selection",
+        "cue 0 signal, wave, completion, replay",
+        "cue 0 script, modal isolation and cross-link",
+        "cue 1 signal, wave, completion, replay",
+        "cue 1 script, modal isolation and cross-link",
+        "cue 2 signal, wave, completion, replay",
+        "cue 2 script, modal isolation and cross-link",
+        "exit by nav, Home, Escape and restore focus",
+        "project buttons, keyboard wrap, cover focus and artwork"
+      ],
+      "samples": [
+        {
+          "peak": 0.6242203688653551,
+          "progress": 0.9906382978723404,
+          "count": 36,
+          "n": 56,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.8808874086785241,
+          "progress": 0.9872,
+          "count": 36,
+          "n": 59,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.4786513208263148,
+          "progress": 0.9976190476190475,
+          "count": 36,
+          "n": 67,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "scene-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "159.0.8154.59",
+      "passed": [
+        "home to recording studio",
+        "mutual exclusion and tape controls with drag accent",
+        "stop, switch and simulated hidden page",
+        "arrow keys and cue selection",
+        "cue 0 signal, wave, completion, replay",
+        "cue 0 script, modal isolation and cross-link",
+        "cue 1 signal, wave, completion, replay",
+        "cue 1 script, modal isolation and cross-link",
+        "cue 2 signal, wave, completion, replay",
+        "cue 2 script, modal isolation and cross-link",
+        "exit by nav, Home, Escape and restore focus",
+        "project buttons, keyboard wrap, cover focus and artwork"
+      ],
+      "samples": [
+        {
+          "peak": 0.6253840422228484,
+          "progress": 0.9929078014184396,
+          "count": 36,
+          "n": 56,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.8121789469964824,
+          "progress": 0.9888,
+          "count": 36,
+          "n": 59,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.4497738795994993,
+          "progress": 0.9866666666666671,
+          "count": 36,
+          "n": 66,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "scene-mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "159.0.8154.59",
+      "passed": [
+        "home to recording studio",
+        "mutual exclusion and tape controls",
+        "stop, switch and simulated hidden page",
+        "arrow keys and cue selection",
+        "cue 0 signal, wave, completion, replay",
+        "cue 0 script, modal isolation and cross-link",
+        "cue 1 signal, wave, completion, replay",
+        "cue 1 script, modal isolation and cross-link",
+        "cue 2 signal, wave, completion, replay",
+        "cue 2 script, modal isolation and cross-link",
+        "exit by nav, Home, Escape and restore focus",
+        "project buttons, keyboard wrap, cover focus and artwork"
+      ],
+      "samples": [
+        {
+          "peak": 0.6221911234023686,
+          "progress": 0.9929078014184396,
+          "count": 36,
+          "n": 56,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.8735924826335049,
+          "progress": 0.9850666666666668,
+          "count": 36,
+          "n": 59,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.4793419424159701,
+          "progress": 0.9995238095238099,
+          "count": 36,
+          "n": 67,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "folio-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "browser": "159.0.8154.59",
+      "passed": [
+        "home to recording studio",
+        "mutual exclusion and tape controls with drag accent",
+        "stop, switch and simulated hidden page",
+        "arrow keys and cue selection",
+        "cue 0 signal, wave, completion, replay",
+        "cue 0 script, modal isolation and cross-link",
+        "cue 1 signal, wave, completion, replay",
+        "cue 1 script, modal isolation and cross-link",
+        "cue 2 signal, wave, completion, replay",
+        "cue 2 script, modal isolation and cross-link",
+        "exit by nav, Home, Escape and restore focus",
+        "project buttons, keyboard wrap, cover focus and artwork"
+      ],
+      "samples": [
+        {
+          "peak": 0.6221153505240474,
+          "progress": 0.9923404255319148,
+          "count": 36,
+          "n": 56,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.8118298227382353,
+          "progress": 0.9893333333333334,
+          "count": 36,
+          "n": 59,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.4497738801229192,
+          "progress": 0.9866666666666669,
+          "count": 36,
+          "n": 66,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "folio-mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "159.0.8154.59",
+      "passed": [
+        "home to recording studio",
+        "mutual exclusion and tape controls",
+        "stop, switch and simulated hidden page",
+        "arrow keys and cue selection",
+        "cue 0 signal, wave, completion, replay",
+        "cue 0 script, modal isolation and cross-link",
+        "cue 1 signal, wave, completion, replay",
+        "cue 1 script, modal isolation and cross-link",
+        "cue 2 signal, wave, completion, replay",
+        "cue 2 script, modal isolation and cross-link",
+        "exit by nav, Home, Escape and restore focus",
+        "project buttons, keyboard wrap, cover focus and artwork"
+      ],
+      "samples": [
+        {
+          "peak": 0.6269773968515702,
+          "progress": 0.9906382978723404,
+          "count": 36,
+          "n": 56,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.8802004032128695,
+          "progress": 0.9855999999999998,
+          "count": 36,
+          "n": 59,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        },
+        {
+          "peak": 0.4874543367363964,
+          "progress": 0.9971428571428574,
+          "count": 36,
+          "n": 67,
+          "bars": 36,
+          "heard": 36,
+          "final": 1,
+          "level": 0
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "chooser": {
+    "checks": [
+      "reel",
+      "scene",
+      "folio",
+      "scene",
+      "folio",
+      "reel",
+      "dawn",
+      "sky",
+      "tape",
+      "prism",
+      "dawn",
+      "air",
+      "mark",
+      "reel",
+      "scene",
+      "folio"
+    ],
+    "layouts": [
+      [
+        1440,
+        900
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        961,
+        700
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        801,
+        640
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        551,
+        720
+      ],
+      [
+        550,
+        720
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        360,
+        766
+      ],
+      [
+        341,
+        720
+      ],
+      [
+        320,
+        568
+      ]
+    ],
+    "errors": []
+  }
+}

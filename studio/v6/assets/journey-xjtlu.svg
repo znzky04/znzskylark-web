@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 243" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="face" x2="1" y2=".14">
+      <stop stop-color="#9d3b20"/><stop offset=".36" stop-color="#ffbd66"/><stop offset=".68" stop-color="#f79343"/><stop offset="1" stop-color="#ffe4a1"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".9" y2=".2">
+      <stop stop-color="#b63a15"/><stop offset=".49" stop-color="#701718"/><stop offset="1" stop-color="#461220"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#271013"/><stop offset=".65" stop-color="#692024"/><stop offset="1" stop-color="#9a331c"/>
+    </linearGradient>
+    <pattern id="fins" width="4.15" height="10" patternUnits="userSpaceOnUse">
+      <path d="M1 0V10" stroke="#410f11" stroke-width="1.6"/><path d="M2.3 0V10" stroke="#ffe49c" stroke-width=".75"/>
+    </pattern>
+    <pattern id="glass-grid" width="9" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 .75H9M1 0V14" stroke="#ffba6e" stroke-width=".8"/>
+      <path d="M0 2.1H9" stroke="#1b1015" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatch" width="2.4" height="4" patternTransform="rotate(48)" patternUnits="userSpaceOnUse">
+      <path d="M1 0V4" stroke="#ff9650" stroke-width=".8"/>
+    </pattern>
+    <!-- Raised ribbon facade and two recessed courtyards of the central building. -->
+    <path id="east" fill-rule="evenodd" d="M91 49L235 12V58L209 64V95L235 91V127L209 129V184L167 185V154L118 157V188L91 190V127L124 122V97L91 104ZM146 79L177 72V47L146 54Z"/>
+    <path id="west" d="M235 12L334 65V112L312 105V136L334 140V187L294 185V153L266 150V184H209V129L235 127V91L209 95V64L235 58Z"/>
+    <path id="front" d="M21 86L91 49V104L124 97V122L91 127V190L51 193V163L21 165V135L46 129V104L21 114Z"/>
+    <g id="tree" stroke-width="1.1">
+      <path d="M0 0L1-36M0-18L-12-32M0-13L13-25" stroke="#fdaf63"/>
+      <path d="M-7-20Q-16-17-17-24L-21-27-16-34-18-38-10-39-9-45-4-46-1-53 5-50 5-45 12-43 10-39 17-36 16-29 19-25 10-20 6-20 0-16Z" fill="#391416" stroke="#f29548"/>
+      <path d="M-17-23L-9-33-14-32-9-37-6-35-3-42 1-48 1-39 7-41 11-37 7-33 15-33 10-26 2-25-5-20Z" fill="url(#hatch)"/>
+      <path d="M1-7L0-37M1-16L-12-28M1-21L11-31" stroke="#fd9d48"/>
+    </g>
+  </defs>
+  <path d="M20 194V84L89 49 235 12 335 65V188Z" fill="url(#glass)"/>
+  <path d="M20 194V84L89 49 235 12 335 65V188Z" fill="url(#glass-grid)"/>
+  <path d="M20 114L72 104 91 111 91 127 44 145ZM145 56L163 59 163 77 177 72 177 45ZM118 156L150 155 151 196 171 196 171 149Z" fill="#1e0e13"/>
+  <path d="M99 184V147L161 142 193 147V186M282 185L283 117 305 123 306 186" fill="url(#hatch)" stroke="#ffaf66"/>
+  <use href="#front" fill="url(#side)"/>
+  <use href="#front" fill="url(#fins)" stroke="#f49c5b" stroke-width="1.6"/>
+  <use href="#west" fill="url(#side)"/>
+  <use href="#west" fill="url(#fins)" stroke="#ffc572" stroke-width="1.7"/>
+  <path d="M235 58L334 101M235 92L312 117M235 127L332 143M267 152L209 145" stroke="#3c1614" stroke-width="2.4"/>
+  <path d="M235 59L334 102M235 93L312 118M235 128L332 144" stroke="#f49956"/>
+  <path d="M209 64L232 73 259 67 235 58ZM209 95L232 103 258 100 235 91ZM209 129L233 133 259 133 235 127ZM167 184L188 186H209V129L168 131Z" fill="#331318" stroke="#f08743"/>
+  <path d="M209 64L234 73V100L209 94ZM209 129L235 134V184L209 185Z" fill="url(#hatch)" stroke="#ffc170"/>
+  <use href="#east" fill="url(#face)" stroke="#ffde97" stroke-width="2"/>
+  <use href="#east" fill="url(#fins)"/>
+  <path d="M92 104L144 93 164 98 124 106V97L92 104ZM91 127L124 122 144 126 110 131V188H91Z" fill="#4a1613" stroke="#ff9a54"/>
+  <path d="M21 115L46 105V129L21 135V165L51 163 53 192M91 87L235 53M91 103L140 92M91 129L231 108M91 153L210 143" stroke="#4d1613" stroke-width="1.8"/>
+  <path d="M21 85L91 49 235 12 334 65M91 49V104M146 53L177 46V72L146 79ZM209 63L235 57M123 122L91 127M209 94L235 91V127L209 129M118 188V157L167 154V184" stroke="#ffe5a0" stroke-width="1.5"/>
+  <path d="M91 54L235 17M91 89L235 55M91 131L235 111M20 90L90 54M234 17L334 69M234 25L334 76" stroke="#491517" stroke-width="1"/>
+  <path d="M91 55L235 18M91 90L235 56M91 132L235 112M20 91L90 55M234 18L334 70" stroke="#ffe397" stroke-width="1"/>
+  <!-- Plinth, plaza and pool. -->
+  <path d="M10 197L252 179 343 190 345 217 94 216Z" fill="#291116"/>
+  <path d="M17 194L297 180M2 198L296 184 345 192M31 202L294 187 337 194M16 207L306 193M47 210L311 197" stroke="#d8763e" stroke-width="1.1"/>
+  <path d="M85 194L286 184 332 192M51 202L175 195M155 202L246 197M122 207L262 202" stroke="#ffe097" stroke-width="1.4"/>
+  <use href="#tree" transform="translate(31 201) scale(1.32)"/>
+  <use href="#tree" transform="translate(61 192) scale(.65)"/>
+  <use href="#tree" transform="translate(82 193) scale(.8)"/>
+  <use href="#tree" transform="translate(103 190) scale(.52)"/>
+  <use href="#tree" transform="translate(259 186) scale(.67)"/>
+  <use href="#tree" transform="translate(282 186) scale(.91)"/>
+  <use href="#tree" transform="translate(312 191) scale(1.22)"/>
+  <use href="#tree" transform="translate(343 196) scale(.74)"/>
+  <path d="M21 214L157 209M35 217L106 217M73 220L240 213M125 221L272 215M149 224L319 219M157 228L241 222M175 231L299 226M223 231L259 230M93 225L133 223M197 213L335 208M250 214L357 211" stroke="#ea9045"/>
+</svg>

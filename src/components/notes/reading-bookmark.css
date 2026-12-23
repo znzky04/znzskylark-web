@@ -1,0 +1,44 @@
+.journal-bookmark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  max-width: 46rem;
+  padding: .25rem .35rem .25rem 2.25rem;
+  background: #eee8d7;
+  border-bottom: 1px solid var(--line);
+}
+.journal-bookmark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: .7rem;
+  width: .8rem;
+  height: 1.85rem;
+  background: var(--syn-blue);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+.journal-bookmark__link {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  text-decoration: none;
+  color: var(--syn-ink);
+}
+.journal-bookmark__label { font-size: .75rem; font-weight: 750; color: var(--syn-blue); }
+.journal-bookmark__text { min-width: 0; }
+.journal-bookmark__text > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.journal-bookmark__text strong { font-size: .96rem; }
+.journal-bookmark__text span { color: var(--muted); font-size: .81rem; }
+.journal-bookmark__link:hover strong { text-decoration: underline; }
+.journal-bookmark button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.journal-bookmark button:hover { color: var(--syn-blue); }
+@media (max-width: 620px) {
+  .journal-bookmark__link { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .4rem; padding-block: .3rem; }
+  .journal-bookmark__label, .journal-bookmark__text { grid-column: 1; }
+  .journal-bookmark__link > svg { grid-column: 2; grid-row: 1 / 3; }
+}

@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>夜曲 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body[data-design="nocturne"] {
+      background-color: #070609;
+    }
+
+    main.hero {
+      --bg: #070609;
+      --ivory: #f5efe4;
+      --ivory-soft: rgba(245, 239, 228, 0.84);
+      --ivory-muted: rgba(245, 239, 228, 0.5);
+      --gold: #e8c074;
+      --gold-bright: #fae0a4;
+      --gold-line: rgba(232, 192, 116, 0.24);
+      --crimson: #db2c2c;
+      --crimson-deep: #9c1b20;
+      --mx: 0;
+      --my: 0;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ivory);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(56% 58% at 54% 46%, rgba(219, 44, 44, 0.27) 0%, rgba(138, 22, 26, 0.12) 44%, rgba(7, 6, 9, 0) 76%),
+        radial-gradient(42% 44% at 54% 40%, rgba(250, 212, 134, 0.2) 0%, rgba(232, 192, 116, 0.06) 46%, rgba(7, 6, 9, 0) 72%),
+        radial-gradient(76% 62% at 50% 50%, rgba(154, 72, 24, 0.1) 0%, rgba(7, 6, 9, 0) 72%),
+        radial-gradient(92% 88% at 50% 50%, rgba(20, 12, 15, 0.2) 0%, rgba(5, 4, 7, 0.96) 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(16px, 2.3vh, 30px) clamp(22px, 4vw, 62px) clamp(14px, 2vh, 26px);
+      box-sizing: border-box;
+    }
+
+    main.hero *,
+    main.hero *::before,
+    main.hero *::after {
+      box-sizing: border-box;
+    }
+
+    /* Ambient vignette & delicate stage axis */
+    main.hero .noc-atmos {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(7, 6, 9, 0.66) 0%, rgba(7, 6, 9, 0) 18%, rgba(7, 6, 9, 0) 76%, rgba(7, 6, 9, 0.86) 100%);
+    }
+
+    main.hero .noc-atmos::after {
+      content: "";
+      position: absolute;
+      left: 53.5%;
+      top: 12%;
+      bottom: 14%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(232, 192, 116, 0.12) 24%, rgba(219, 44, 44, 0.2) 52%, rgba(232, 192, 116, 0.1) 82%, transparent 100%);
+      transform: translateX(-50%);
+    }
+
+    /* Translucent Upper-Right Fraunces Foil ZNZSKYLARK (never clipped, never overpowering) */
+    main.hero .noc-giant {
+      position: absolute;
+      right: clamp(20px, 4vw, 62px);
+      top: 18dvh;
+      z-index: 1;
+      max-width: calc(100% - 40px);
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      justify-content: flex-end;
+      transform: translate3d(
+        calc(var(--mx) * -10px),
+        calc(var(--my) * -6px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .noc-giant-word {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: min(11.7vw, 23dvh);
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 228, 174, 0.18) 0%,
+        rgba(232, 192, 116, 0.09) 58%,
+        rgba(219, 44, 44, 0.07) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.55px rgba(246, 214, 148, 0.09);
+      filter: drop-shadow(0 6px 24px rgba(232, 192, 116, 0.08));
+    }
+
+    /* Slightly Right-of-Center Transparent Square Stage for record.js */
+    main.hero .stage {
+      position: absolute;
+      left: 53.5%;
+      top: 48%;
+      width: min(72dvh, 47vw);
+      height: min(72dvh, 47vw);
+      aspect-ratio: 1 / 1;
+      z-index: 3;
+      background: transparent;
+      transform: translate3d(
+        calc(-50% + var(--mx) * 5px),
+        calc(-50% + var(--my) * 4px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top Bar */
+    main.hero .noc-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    main.hero .noc-tally {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    main.hero .noc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px var(--crimson), 0 0 24px rgba(219, 44, 44, 0.6);
+      flex: 0 0 auto;
+      animation: nocPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes nocPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    main.hero .noc-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(12px, 0.92vw, 13.5px);
+      letter-spacing: 0.26em;
+      color: var(--ivory);
+    }
+
+    main.hero .noc-tag {
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ivory-muted);
+      padding-left: 12px;
+      border-left: 1px solid var(--gold-line);
+      white-space: nowrap;
+    }
+
+    main.hero .noc-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 30px);
+    }
+
+    main.hero .noc-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 8px 4px;
+      color: var(--ivory-soft);
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.24s ease;
+    }
+
+    main.hero .noc-nav-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .noc-nav-btn:hover,
+    main.hero .noc-nav-btn:focus-visible {
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    main.hero .noc-nav-btn:hover::before,
+    main.hero .noc-nav-btn:focus-visible::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    main.hero .noc-nav-btn:focus-visible {
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    main.hero .noc-sound-btn {
+      padding: 7px 14px;
+      border: 1px solid rgba(232, 192, 116, 0.32);
+      background: rgba(16, 12, 16, 0.66);
+      color: var(--ivory);
+      transition: border-color 0.24s ease, background-color 0.24s ease, color 0.24s ease;
+    }
+
+    main.hero .noc-sound-btn::before {
+      display: none;
+    }
+
+    main.hero .noc-sound-btn:hover,
+    main.hero .noc-sound-btn:focus-visible {
+      border-color: var(--gold);
+      background: rgba(232, 192, 116, 0.12);
+      color: var(--gold-bright);
+    }
+
+    main.hero .noc-vu {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    main.hero .noc-vu i {
+      display: block;
+      width: 2px;
+    }
+
+    main.hero .noc-vu i:nth-child(1) { height: 4px; background: var(--gold); }
+    main.hero .noc-vu i:nth-child(2) { height: 9px; background: var(--gold-bright); }
+    main.hero .noc-vu i:nth-child(3) { height: 6px; background: var(--crimson); }
+
+    main.hero .noc-sound-btn[aria-pressed="true"] {
+      border-color: var(--crimson);
+      background: rgba(219, 44, 44, 0.18);
+      color: var(--gold-bright);
+    }
+
+    main.hero .noc-sound-btn[aria-pressed="true"] .noc-vu i:nth-child(1) {
+      animation: nocVu 0.7s ease-in-out infinite alternate;
+    }
+    main.hero .noc-sound-btn[aria-pressed="true"] .noc-vu i:nth-child(2) {
+      animation: nocVu 0.56s ease-in-out 0.14s infinite alternate;
+    }
+    main.hero .noc-sound-btn[aria-pressed="true"] .noc-vu i:nth-child(3) {
+      animation: nocVu 0.64s ease-in-out 0.26s infinite alternate;
+    }
+
+    @keyframes nocVu {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    /* Main Grid — Enlarged Bottom-Left Identity / Center Track Bar / Bottom-Right Chapters & CTA */
+    main.hero .noc-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 39%) minmax(180px, 1fr) minmax(0, 25%);
+      align-items: end;
+      gap: 0 14px;
+      padding-bottom: clamp(10px, 1.8vh, 22px);
+      min-height: 0;
+      pointer-events: none;
+    }
+
+    main.hero .noc-identity,
+    main.hero .noc-player,
+    main.hero .noc-right {
+      pointer-events: auto;
+    }
+
+    /* Bottom-Left Enlarged Editorial Identity */
+    main.hero .noc-identity {
+      grid-column: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(8px, 1.3vh, 15px);
+    }
+
+    main.hero .noc-latin-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    main.hero .noc-crimson-mark {
+      width: 24px;
+      height: 2px;
+      background: var(--crimson);
+    }
+
+    main.hero .noc-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(18px, 1.72vw, 25px);
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    main.hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(50px, 6.55vw, 110px);
+      line-height: 1.0;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      text-shadow: 0 14px 38px rgba(0, 0, 0, 0.82);
+    }
+
+    main.hero .noc-edu {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 1.5px solid rgba(232, 192, 116, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-weight: 400;
+      font-size: clamp(12.5px, 0.98vw, 15px);
+      letter-spacing: 0.04em;
+      line-height: 1.55;
+      color: var(--gold-bright);
+      text-wrap: pretty;
+    }
+
+    main.hero .noc-edu .noc-edu-sub {
+      color: rgba(245, 239, 228, 0.78);
+      font-size: 0.92em;
+    }
+
+    main.hero .noc-edu .sep {
+      color: var(--crimson);
+      margin: 0 6px;
+    }
+
+    main.hero .noc-voice {
+      margin: 0;
+      max-width: 29em;
+      font-weight: 300;
+      font-size: clamp(13px, 1.02vw, 15px);
+      line-height: 1.74;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+      color: var(--ivory-soft);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.86);
+    }
+
+    /* Bottom-Center One-Line Track Stepper */
+    main.hero .noc-player {
+      grid-column: 2;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(300px, 100%);
+      padding: 6px 10px;
+      background: rgba(12, 9, 13, 0.68);
+      border: 1px solid rgba(232, 192, 116, 0.24);
+      backdrop-filter: blur(8px);
+    }
+
+    main.hero .noc-step-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(232, 192, 116, 0.28);
+      background: rgba(20, 15, 18, 0.72);
+      color: var(--gold);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.24s ease, color 0.24s ease, background-color 0.24s ease;
+    }
+
+    main.hero .noc-step-btn:hover,
+    main.hero .noc-step-btn:focus-visible {
+      border-color: var(--crimson);
+      background: rgba(219, 44, 44, 0.2);
+      color: var(--ivory);
+      outline: none;
+    }
+
+    main.hero .noc-track-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 82px;
+      max-width: 210px;
+      overflow: hidden;
+      justify-content: center;
+    }
+
+    main.hero .noc-track-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(232, 192, 116, 0.7);
+      flex: 0 0 auto;
+    }
+
+    main.hero [data-track] {
+      font-family: "Skylark Serif", serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bottom-Right 3 Bio Chapters + Reveal CTA */
+    main.hero .noc-right {
+      grid-column: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: clamp(14px, 2vh, 22px);
+    }
+
+    main.hero .noc-chapters {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 268px;
+      border-top: 1px solid rgba(232, 192, 116, 0.28);
+    }
+
+    main.hero .noc-chap-btn {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(245, 239, 228, 0.11);
+      padding: clamp(7px, 1.05vh, 11px) 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--ivory-soft);
+      transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    main.hero .noc-chap-btn .idx {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #f09e74;
+      opacity: 0.85;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    main.hero .noc-chap-btn .name {
+      flex: 1;
+      text-align: right;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--ivory-soft);
+      transition: color 0.25s ease;
+    }
+
+    main.hero .noc-chap-btn .arr {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      color: var(--gold);
+      opacity: 0.55;
+      transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+    }
+
+    main.hero .noc-chap-btn:hover,
+    main.hero .noc-chap-btn:focus-visible {
+      border-bottom-color: var(--crimson);
+      transform: translateX(-4px);
+      outline: none;
+    }
+
+    main.hero .noc-chap-btn:hover .idx,
+    main.hero .noc-chap-btn:focus-visible .idx {
+      color: var(--crimson);
+      opacity: 1;
+    }
+
+    main.hero .noc-chap-btn:hover .name,
+    main.hero .noc-chap-btn:focus-visible .name {
+      color: var(--gold-bright);
+    }
+
+    main.hero .noc-chap-btn:hover .arr,
+    main.hero .noc-chap-btn:focus-visible .arr {
+      color: var(--crimson);
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    /* Signature Gold-Crimson Reveal CTA */
+    main.hero .noc-cta {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: clamp(11px, 1.45vh, 14px) clamp(20px, 2vw, 28px);
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold) 0%, #d4a14d 100%);
+      color: #0b080a;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(13.5px, 1vw, 15.5px);
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    main.hero .noc-cta-mark {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .noc-cta:hover,
+    main.hero .noc-cta:focus-visible {
+      background: linear-gradient(135deg, #e03232 0%, var(--crimson-deep) 100%);
+      border-color: #f45656;
+      color: var(--ivory);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(219, 44, 44, 0.36);
+      outline: none;
+    }
+
+    main.hero .noc-cta:hover .noc-cta-mark,
+    main.hero .noc-cta:focus-visible .noc-cta-mark {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    main.hero .noc-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(232, 192, 116, 0.13);
+    }
+
+    main.hero .noc-meta {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ivory-muted);
+    }
+
+    main.hero .noc-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    main.hero .noc-cue-chev {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-top: 1.2px solid var(--crimson);
+      border-left: 1.2px solid var(--crimson);
+      transform: rotate(45deg) translateY(2px);
+      animation: nocLift 2.2s ease-in-out infinite;
+    }
+
+    @keyframes nocLift {
+      0%, 100% { transform: rotate(45deg) translate(2px, 2px); opacity: 0.5; }
+      50% { transform: rotate(45deg) translate(-2px, -2px); opacity: 1; }
+    }
+
+    /* 1366x722 Compact Laptop */
+    @media (max-height: 760px) and (min-width: 961px) {
+      main.hero {
+        padding: 14px clamp(20px, 3.4vw, 48px) 12px;
+      }
+      main.hero .noc-giant {
+        top: 16dvh;
+      }
+      main.hero .noc-giant-word {
+        font-size: 11.4vw;
+      }
+      main.hero .stage {
+        left: 53.5%;
+        top: 47%;
+        width: min(66dvh, 44vw);
+        height: min(66dvh, 44vw);
+      }
+      main.hero h1 {
+        font-size: clamp(44px, 5.2vw, 74px);
+      }
+      main.hero .noc-identity {
+        gap: 6px;
+      }
+      main.hero .noc-voice {
+        line-height: 1.58;
+      }
+      main.hero .noc-chap-btn {
+        padding: 6px 0;
+      }
+    }
+
+    /* Narrow Desktop Landscape */
+    @media (orientation: landscape) and (max-width: 1140px) and (min-height: 441px) {
+      main.hero .stage {
+        left: 53%;
+        top: 43%;
+        width: min(58dvh, 39vw);
+        height: min(58dvh, 39vw);
+      }
+      main.hero .noc-giant-word {
+        font-size: 11.4vw;
+      }
+      main.hero .noc-chapters {
+        max-width: 224px;
+      }
+    }
+
+    /* Tablet & Mobile Portrait (768x1024 and down) */
+    @media (max-width: 960px) and (orientation: portrait) {
+      main.hero {
+        grid-template-rows: auto minmax(0, 1fr) auto auto;
+        padding: 18px 26px 16px;
+      }
+      main.hero .noc-atmos::after {
+        left: 50%;
+      }
+      main.hero .noc-top {
+        grid-row: 1;
+        grid-column: 1;
+      }
+      main.hero .noc-giant {
+        grid-row: 2 / 3;
+        grid-column: 1 / 2;
+        right: 0;
+        top: 4%;
+        max-width: 100%;
+      }
+      main.hero .noc-giant-word {
+        font-size: clamp(28px, 8.2vw, 66px);
+      }
+      main.hero .stage {
+        grid-row: 2 / 3;
+        grid-column: 1 / 2;
+        left: 50%;
+        top: 54%;
+        width: auto;
+        height: min(100%, 79vw);
+        max-width: 79vw;
+        aspect-ratio: 1 / 1;
+      }
+      main.hero .noc-grid {
+        grid-row: 3;
+        grid-column: 1;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 12px 22px;
+        align-items: end;
+        align-content: end;
+        padding-bottom: 10px;
+      }
+      main.hero .noc-player {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 2px;
+      }
+      main.hero .noc-identity {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      main.hero .noc-right {
+        grid-column: 2;
+        grid-row: 2;
+      }
+      main.hero .noc-foot {
+        grid-row: 4;
+        grid-column: 1;
+      }
+    }
+
+    /* Mobile Portrait (<= 600px, refined editorial hairline strip, zero boxy stacking) */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 12px 16px 10px;
+      }
+      main.hero .noc-top {
+        gap: 8px;
+      }
+      main.hero .noc-tag {
+        display: none;
+      }
+      main.hero .noc-handle {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+      }
+      main.hero .noc-nav {
+        gap: 10px;
+      }
+      main.hero .noc-nav-btn {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        padding: 4px 2px;
+      }
+      main.hero .noc-sound-btn {
+        padding: 4px 10px;
+      }
+      main.hero .noc-giant {
+        top: 8%;
+      }
+      main.hero .noc-giant-word {
+        font-size: 12.1vw;
+        letter-spacing: 0.02em;
+      }
+      main.hero .stage {
+        top: 54%;
+        height: min(102%, 86vw);
+        max-width: 86vw;
+      }
+      main.hero .noc-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        align-content: end;
+        gap: 9px;
+        padding-bottom: 6px;
+      }
+      main.hero .noc-player {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+        max-width: 92vw;
+        padding: 4px 9px;
+      }
+      main.hero .noc-track-wrap {
+        max-width: 200px;
+      }
+      main.hero [data-track] {
+        font-size: 12px;
+      }
+      main.hero .noc-identity {
+        grid-column: 1;
+        grid-row: 2;
+        gap: 5px;
+      }
+      main.hero .noc-latin {
+        font-size: 15px;
+      }
+      main.hero h1 {
+        font-size: clamp(38px, 5.9dvh, 52px);
+      }
+      main.hero .noc-edu {
+        font-size: 11.5px;
+        line-height: 1.45;
+        padding-left: 9px;
+      }
+      main.hero .noc-voice {
+        font-size: 12px;
+        line-height: 1.52;
+      }
+      main.hero .noc-right {
+        grid-column: 1;
+        grid-row: 3;
+        width: 100%;
+        align-items: stretch;
+        gap: 10px;
+      }
+      /* Editorial inline hairline strip instead of stacked boxes */
+      main.hero .noc-chapters {
+        max-width: none;
+        flex-direction: row;
+        border-top: 1px solid rgba(232, 192, 116, 0.24);
+        border-bottom: 1px solid rgba(232, 192, 116, 0.16);
+      }
+      main.hero .noc-chap-btn {
+        flex: 1;
+        justify-content: center;
+        align-items: baseline;
+        gap: 5px;
+        padding: 7px 4px;
+        border: 0;
+        border-right: 1px solid rgba(232, 192, 116, 0.16);
+        background: transparent;
+      }
+      main.hero .noc-chap-btn:last-child {
+        border-right: 0;
+      }
+      main.hero .noc-chap-btn:hover,
+      main.hero .noc-chap-btn:focus-visible {
+        transform: none;
+      }
+      main.hero .noc-chap-btn .idx {
+        font-size: 10px;
+      }
+      main.hero .noc-chap-btn .name {
+        flex: 0 1 auto;
+        text-align: center;
+        font-size: 11.5px;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      main.hero .noc-chap-btn .arr {
+        display: none;
+      }
+      main.hero .noc-cta {
+        align-self: flex-start;
+        padding: 9px 20px;
+        font-size: 13px;
+      }
+      main.hero .noc-foot {
+        padding-top: 5px;
+      }
+      main.hero .noc-meta {
+        display: none;
+      }
+      main.hero .noc-cue {
+        width: 100%;
+        justify-content: center;
+        font-size: 11px;
+      }
+    }
+
+    /* Small Mobile Portrait (320x530) */
+    @media (max-width: 360px) and (orientation: portrait), (max-height: 620px) and (orientation: portrait) {
+      main.hero {
+        padding: 8px 12px 8px;
+      }
+      main.hero .noc-handle {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+      main.hero .noc-nav {
+        gap: 7px;
+      }
+      main.hero .noc-nav-btn {
+        font-size: 11px;
+      }
+      main.hero .noc-sound-btn {
+        padding: 3px 8px;
+      }
+      main.hero .noc-vu {
+        display: none;
+      }
+      main.hero .noc-giant {
+        top: 2%;
+      }
+      main.hero .noc-stage,
+      main.hero .stage {
+        top: 54%;
+        height: min(101%, 79vw);
+        max-width: 79vw;
+      }
+      main.hero .noc-player {
+        padding: 3px 8px;
+        gap: 7px;
+      }
+      main.hero .noc-step-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+      }
+      main.hero .noc-track-wrap {
+        max-width: 164px;
+      }
+      main.hero [data-track] {
+        font-size: 11px;
+      }
+      main.hero .noc-latin-bar {
+        gap: 8px;
+      }
+      main.hero .noc-crimson-mark {
+        width: 16px;
+      }
+      main.hero .noc-latin {
+        font-size: 13px;
+      }
+      main.hero h1 {
+        font-size: 31px;
+      }
+      main.hero .noc-edu {
+        font-size: 10.5px;
+        line-height: 1.38;
+        gap: 1px;
+      }
+      main.hero .noc-voice {
+        display: none;
+      }
+      main.hero .noc-grid {
+        gap: 7px;
+        padding-bottom: 2px;
+      }
+      main.hero .noc-right {
+        gap: 7px;
+      }
+      main.hero .noc-chap-btn {
+        padding: 6px 2px;
+        gap: 3px;
+      }
+      main.hero .noc-chap-btn .idx {
+        font-size: 9.5px;
+      }
+      main.hero .noc-chap-btn .name {
+        font-size: 10.5px;
+      }
+      main.hero .noc-cta {
+        padding: 7px 16px;
+        font-size: 12px;
+      }
+      main.hero .noc-foot {
+        display: none;
+      }
+    }
+
+    /* Short Mobile Landscape (568x320 & 568x286) */
+    @media (orientation: landscape) and (max-height: 440px) {
+      main.hero {
+        padding: 8px 18px 8px;
+      }
+      main.hero .noc-tag,
+      main.hero .noc-voice,
+      main.hero .noc-foot {
+        display: none;
+      }
+      main.hero .noc-giant {
+        top: 54px;
+        right: 18px;
+      }
+      main.hero .noc-giant-word {
+        font-size: 9.4vw;
+      }
+      main.hero .stage {
+        left: 52.5%;
+        top: 50%;
+        width: min(62dvh, 31vw);
+        height: min(62dvh, 31vw);
+      }
+      main.hero .noc-grid {
+        grid-template-columns: minmax(0, 38%) 1fr minmax(0, 29%);
+        grid-template-rows: auto;
+        padding-bottom: 2px;
+      }
+      main.hero .noc-identity {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 3px;
+      }
+      main.hero .noc-player {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 3px 8px;
+        gap: 7px;
+      }
+      main.hero .noc-right {
+        grid-column: 3;
+        grid-row: 1;
+        gap: 6px;
+      }
+      main.hero .noc-latin {
+        font-size: 13px;
+      }
+      main.hero h1 {
+        font-size: 30px;
+      }
+      main.hero .noc-edu {
+        font-size: 10px;
+        line-height: 1.34;
+        padding-left: 8px;
+      }
+      main.hero .noc-chapters {
+        max-width: 184px;
+      }
+      main.hero .noc-chap-btn {
+        padding: 3px 0;
+      }
+      main.hero .noc-chap-btn .name {
+        font-size: 10.5px;
+      }
+      main.hero .noc-cta {
+        padding: 6px 14px;
+        font-size: 12px;
+        gap: 10px;
+      }
+    }
+
+    @media (min-height: 540px) and (min-width: 960px) {
+      main.hero h1 {
+        margin-bottom: 0.06em;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      main.hero .noc-giant { top: 54px; }
+      main.hero .noc-voice { display:none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main.hero .noc-dot,
+      main.hero .noc-cue-chev,
+      main.hero .noc-sound-btn[aria-pressed="true"] .noc-vu i {
+        animation: none;
+      }
+      main.hero .noc-giant {
+        transition: none;
+        transform: none;
+      }
+      main.hero .stage {
+        transition: none;
+        transform: translate3d(-50%, -50%, 0);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="record.css">
+</head>
+<body data-design="nocturne" data-tone="night">
+  <main class="hero">
+    <div class="noc-atmos" aria-hidden="true"></div>
+
+    <div class="noc-giant" aria-hidden="true">
+      <div class="noc-giant-word">ZNZSKYLARK</div>
+    </div>
+
+    <div class="stage"></div>
+
+    <header class="noc-top">
+      <div class="noc-tally">
+        <span class="noc-dot" aria-hidden="true"></span>
+        <span class="noc-handle">ZNZSKYLARK</span>
+        <span class="noc-tag">周恩泽 · 个人主页</span>
+      </div>
+      <nav class="noc-nav" aria-label="主导航">
+        <button type="button" class="noc-nav-btn" data-go="work">作品</button>
+        <button type="button" class="noc-nav-btn" data-go="sound">听歌</button>
+        <button type="button" class="noc-nav-btn noc-sound-btn" data-sound aria-pressed="false">
+          <span class="noc-vu" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="noc-grid">
+      <section class="noc-identity" aria-label="个人简介">
+        <div class="noc-latin-bar">
+          <span class="noc-crimson-mark" aria-hidden="true"></span>
+          <span class="noc-latin">Enze Zhou</span>
+        </div>
+        <h1>周恩泽</h1>
+        <p class="noc-edu">
+          <span>杜克大学<span class="sep">/</span>电子与计算机工程硕士在读</span>
+          <span class="noc-edu-sub">机器学习与人工智能方向</span>
+        </p>
+        <p class="noc-voice">我喜欢配音、游戏和动画。<br>我的毕设，是一个会说话的虚拟人。</p>
+      </section>
+
+      <div class="noc-player" aria-label="曲目切换">
+        <button type="button" class="noc-step-btn" data-step="-1" aria-label="上一首">←</button>
+        <span class="noc-track-wrap">
+          <span class="noc-track-dot" aria-hidden="true"></span>
+          <span data-track>折光</span>
+        </span>
+        <button type="button" class="noc-step-btn" data-step="1" aria-label="下一首">→</button>
+      </div>
+
+      <aside class="noc-right" aria-label="自述章节">
+        <div class="noc-chapters">
+          <button type="button" class="noc-chap-btn" data-chapter="0">
+            <span class="idx">01</span>
+            <span class="name">日常里的我</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="noc-chap-btn" data-chapter="1">
+            <span class="idx">02</span>
+            <span class="name">学习与实习</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="noc-chap-btn" data-chapter="2">
+            <span class="idx">03</span>
+            <span class="name">配音和表演</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <button type="button" class="noc-cta" data-go="bio">
+          <span>揭开自述</span>
+          <span class="noc-cta-mark" aria-hidden="true">→</span>
+        </button>
+      </aside>
+    </div>
+
+    <footer class="noc-foot">
+      <span class="noc-meta">ZNZSKYLARK / NOCTURNE</span>
+      <span class="noc-cue">
+        <span class="noc-cue-chev" aria-hidden="true"></span>
+        <span>上滑或滚动，读我的自述</span>
+      </span>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+  <script src="audio.js"></script>
+  <script src="exhibits.js"></script>
+  <script src="site.js"></script>
+  <script src="record.js"></script>
+  <script src="hui.js"></script>
+  <script>
+    (function () {
+      var hero = document.querySelector('main.hero');
+      if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hero.style.setProperty('--mx', mx.toFixed(3));
+        hero.style.setProperty('--my', my.toFixed(3));
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () {
+        hero.style.setProperty('--mx', '0');
+        hero.style.setProperty('--my', '0');
+      });
+    })();
+  </script>
+</body>
+</html>

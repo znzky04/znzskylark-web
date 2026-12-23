@@ -1,0 +1,68 @@
+{
+  "round": 12,
+  "environment": "Local Chrome, emulated touch, file URL",
+  "drawings": 37,
+  "proofWidths": [
+    1440,
+    320
+  ],
+  "exposures": {
+    "idle": 8,
+    "hop": 10,
+    "wave": 10,
+    "groove": 13,
+    "walk": 12,
+    "peek": 8,
+    "nap": 12,
+    "drag": 5,
+    "land": 4
+  },
+  "actualCanvasUniqueSources": {
+    "idle": 4,
+    "hop": 6,
+    "wave": 6,
+    "groove": 7,
+    "walk": 5,
+    "peek": 5,
+    "nap": 7,
+    "drag": 3,
+    "land": 3
+  },
+  "sleeves": 14,
+  "mascot": [
+    "568x320-en",
+    "568x320-zh",
+    "768x1024-en",
+    "768x1024-zh",
+    "1440x900-en",
+    "1440x900-zh",
+    "320x568-zh",
+    "320x568-en",
+    "390x844-zh",
+    "390x844-en",
+    "1024x768-zh",
+    "1024x768-en"
+  ],
+  "failedMascotChecks": 0,
+  "journal": {
+    "checkedViews": 4,
+    "bodies": 96,
+    "seed": 7,
+    "oldLinks": 4,
+    "public": {
+      "life": 0,
+      "study": 0,
+      "games": 0,
+      "anime": 0,
+      "messages": 0,
+      "reflections": 17
+    },
+    "attachments": 0,
+    "writeTest": false
+  },
+  "bilingualMain": [
+    10,
+    10
+  ],
+  "silentFilmSeconds": 27.23
+}

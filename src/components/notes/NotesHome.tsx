@@ -1,61 +1,103 @@
-import { useState } from 'react'
-import type { CSSProperties } from 'react'
-import { motion } from 'motion/react'
-import { Link } from 'react-router-dom'
-import { BookOpen, PenLine, Plus } from 'lucide-react'
-import { noteCategories, siteConfig } from '../../content/site'
+import { usePrivateDraftSync } from '../../lib/privateDraftSync'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { noteCategories } from '../../content/site'
+import { getCategory } from '../../lib/notes'
 import { searchLibraryNotes, useNotesLibrary } from '../../lib/useNotesLibrary'
 import { NoteCard } from './NoteCard'
+import { NotFoundPage } from './NotFoundPage'
 import { SearchInput } from './SearchInput'
-import { NotesBackupControls } from './NotesBackupControls'
-import { CloudSyncControls } from './CloudSyncControls'
+import { refreshCloudLibrary, useCloudLibrarySnapshot } from '../../lib/cloudLibraryRuntime'
+import { refreshPublicPosts, usePublicPosts } from '../../lib/publicPosts'
+import { bookmarkUrl, clearBookmark, useReadingBookmark } from '../pet/readingBookmark'
+import { visibleBookmark } from './visibleBookmark'
+import './reading-bookmark.css'
+import '../../styles/journal-edition.css'
 
-export function NotesHome() {
-  const [query, setQuery] = useState('')
+export function NotesHome({ routeCategory = '' }: { routeCategory?: string }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const category = routeCategory || searchParams.get('category') || ''
+  const categoryInfo = category ? getCategory(category) : undefined
+  const query = searchParams.get('q') || ''
+  const { paired } = usePrivateDraftSync()
   const library = useNotesLibrary()
-  const filtered = searchLibraryNotes(query, library)
-  const latest = library[0]
+  const bookmark = visibleBookmark(useReadingBookmark(), library)
+  const [bookmarkError, setBookmarkError] = useState('')
+  const firstTab = useRef<HTMLAnchorElement>(null)
+  const cloud = useCloudLibrarySnapshot()
+  const posts = usePublicPosts()
+  const loadingOrUnavailable = posts.status !== 'ready' || ['connecting', 'error', 'offline'].includes(cloud.status)
+  const categoryNotes = category ? library.filter((note) => note.category === category) : library
+  const filtered = searchLibraryNotes(query, categoryNotes)
+
+  function categoryUrl(id: string) {
+    const params = new URLSearchParams()
+    if (id) params.set('category', id)
+    if (query) params.set('q', query)
+    return '/notes' + (params.size ? `?${params}` : '')
+  }
+
+  function setQuery(value: string) {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      if (value) next.set('q', value)
+      else next.delete('q')
+      return next
+    }, { replace: true })
+  }
+
+  function removeBookmark() {
+    try {
+      clearBookmark()
+      setBookmarkError('')
+      firstTab.current?.focus({ preventScroll: true })
+    } catch { setBookmarkError('书签暂时无法移除，请重试。') }
+  }
+
+  if (category === 'reflections') return <Navigate to="/notes/reflections" replace />
+  if (category && !categoryInfo) return <NotFoundPage />
 
   return (
-    <main className="notes-library relative z-10 min-h-screen px-4 pb-20 pt-24 sm:px-5" style={{ '--site-bg': `url(${siteConfig.notesBackground})` } as CSSProperties}>
-      <section className="mx-auto max-w-6xl min-w-0">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="notes-library__masthead">
-          <div>
-            <p>ENZE'S NOTEBOOK</p>
-            <h1>记录空间</h1>
-          </div>
-          <Link to="/notes/new" className="notes-new-entry"><Plus size={17} />新记录</Link>
-        </motion.div>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <section className="notes-paper rounded-[28px] px-6 py-7 shadow-[0_24px_80px_rgba(0,0,0,0.18)] sm:px-9 sm:py-9">
-            <div className="mb-7 flex flex-col gap-5 border-b border-[#1d2330]/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <p className="notes-eyebrow">Recent writing</p>
-                <h2 className="notes-list-title">最近写下的东西</h2>
-              </div>
-              <div className="w-full max-w-md"><SearchInput value={query} onChange={setQuery} light /></div>
-            </div>
-            {filtered.length > 0 ? <div>{filtered.map((note) => <NoteCard key={`${note.source}-${note.category}-${note.slug}`} note={note} />)}</div> : <p className="py-10 text-[#596473]">还没有匹配的记录。</p>}
-          </section>
-
-          <aside className="space-y-5">
-            <div className="notes-ink-panel rounded-[26px] p-6">
-              <p className="mb-4 flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[var(--gold)]"><PenLine size={15} />写作入口</p>
-              <p className="leading-8 text-[var(--muted)]">选好分类后就直接写。标题、正文和图片会自动保存在当前浏览器。</p>
-            </div>
-            <div className="notes-paper rounded-[26px] p-6">
-              <p className="mb-4 flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[#9a6514]"><BookOpen size={15} />分类</p>
-              <div className="divide-y divide-[#1d2330]/10">
-                {noteCategories.map((category) => <Link key={category.id} to={`/notes/${category.id}`} className="block py-3 transition hover:pl-2"><span className="font-black" style={{ color: category.accent }}>{category.label}</span><span className="mt-1 block text-sm leading-6 text-[#596473]">{category.description}</span></Link>)}
-              </div>
-            </div>
-            <NotesBackupControls />
-            <CloudSyncControls />
-            {latest ? <div className="notes-ink-panel rounded-[26px] p-6"><p className="notes-eyebrow">Latest</p><Link to={`/notes/${latest.category}/${latest.slug}`} className="mt-3 block"><h3 className="text-2xl font-black leading-tight">{latest.title}</h3><p className="mt-3 text-sm text-[var(--muted)]">{latest.date} · {latest.categoryLabel}</p></Link></div> : null}
-          </aside>
+    <main className="notes-library journal-index">
+      <header className="edition-cover">
+        <div className="edition-cover-copy">
+          <h1>记录<span>空间</span></h1>
+          {paired && !category && <Link className="edition-message-link" to="/notes/new?category=messages">公开留言 <ArrowUpRight size={15} aria-hidden="true" /></Link>}
         </div>
+        <Link className="edition-notebook" to={!paired ? '/notes/new?category=messages' : category ? '/notes/new?category=' + category : '/notes/new'}>
+          <span className="edition-print" aria-hidden="true"><i /></span>
+          <span className="edition-notebook-title">{!paired || category === 'messages' ? '写留言' : '写草稿'}<ArrowUpRight aria-hidden="true" /></span>
+        </Link>
+      </header>
+      <div className="journal-catalog">
+      {bookmark && <aside className="journal-bookmark" aria-label="阅读书签">
+        <Link className="journal-bookmark__link" to={bookmarkUrl(bookmark)} state={{ notesReturnTo: location.pathname + location.search }}>
+          <span className="journal-bookmark__label">继续读 · 第 {bookmark.passage + 1} 段</span>
+          <span className="journal-bookmark__text"><strong>{bookmark.title}</strong>{bookmark.excerpt && <span>{bookmark.excerpt}</span>}</span>
+          <ArrowRight size={17} aria-hidden="true"/>
+        </Link>
+        <button type="button" aria-label="移除目录书签" title="移除目录书签" onClick={removeBookmark}><X size={15}/></button>
+      </aside>}
+      {bookmarkError && <p className="notes-error" role="alert">{bookmarkError}</p>}
+      <div className="notebook-controls">
+        <nav className="notebook-tabs" aria-label="记录分类">
+          <Link ref={firstTab} to={categoryUrl('')} aria-current={!category ? 'page' : undefined}>全部 <span>{library.length}</span></Link>
+          {noteCategories.map((item) => <Link key={item.id} to={categoryUrl(item.id)} aria-current={category === item.id ? 'page' : undefined}>{item.label}<span>{library.filter((note) => note.category === item.id).length}</span></Link>)}
+        </nav>
+        <SearchInput value={query} onChange={setQuery} />
+      </div>
+      <section className="notebook-entries" aria-labelledby="notes-index-heading">
+        {cloud.status === 'connecting' || posts.status === 'loading' ? <p className="notes-loading" role="status">正在更新公开记录…</p> : null}
+        {posts.status === 'error' || cloud.status === 'error' || cloud.status === 'offline' ? <div className="notes-library-status" role="status"><p>{cloud.status === 'offline' ? '当前离线，先显示这台设备上可用的记录。' : '暂时无法更新公开记录，先显示已有内容。'}</p><button type="button" className="notes-text-button" onClick={() => { void refreshCloudLibrary(); void refreshPublicPosts() }}>重试加载</button></div> : null}
+        <div className="notebook-index-heading"><h2 id="notes-index-heading">{categoryInfo?.label || '全部记录'}</h2><p role="status">{query.trim() ? '搜索结果 · ' : ''}{filtered.length} 篇</p></div>
+        {filtered.length ? <div className="edition-contents" data-featured={!query.trim() && !category}>
+          {filtered.map((note) => <NoteCard key={note.source + '-' + note.category + '-' + note.slug} note={note} query={query} returnTo={location.pathname + location.search} />)}
+        </div> : loadingOrUnavailable ? null : <div className="notes-empty"><p>{query.trim() ? '没有找到匹配的记录。' : category ? '这个分类还没有记录。' : '这里还没有公开记录。'}</p>{query.trim() && <button type="button" className="notes-text-button" onClick={() => setQuery('')}>清除搜索</button>}</div>}
       </section>
+      {!category && !query && <Link className="journal-reflections-link" to="/notes/reflections">我眼中的我 <ArrowUpRight size={14} aria-hidden="true" /></Link>}
+      </div>
     </main>
   )
 }

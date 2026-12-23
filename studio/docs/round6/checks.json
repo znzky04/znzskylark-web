@@ -1,0 +1,110 @@
+{
+  "round": 6,
+  "revision": 1,
+  "date": "2026-12-19",
+  "theme": "nocturne",
+  "chrome": "159.0.8154.59",
+  "offline": true,
+  "deviceMode": "simulated viewports, including touch",
+  "testedSizes": [
+    "1440x900",
+    "390x844",
+    "1366x768",
+    "375x667",
+    "1024x768",
+    "667x375",
+    "768x1024",
+    "568x320",
+    "880x540",
+    "320x568"
+  ],
+  "local": {
+    "passed": 10,
+    "errors": [],
+    "warnings": [],
+    "works": [
+      {
+        "slug": "character",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "storm",
+        "parts": 3,
+        "zoom": true,
+        "options": 4
+      },
+      {
+        "slug": "workbench",
+        "parts": 3,
+        "zoom": true,
+        "options": 4
+      },
+      {
+        "slug": "dialogue",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "surf",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "gametrace",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      }
+    ],
+    "tracks": 6,
+    "characterTests": 10,
+    "characterFailures": [],
+    "staticFallback": true
+  },
+  "model": {
+    "ok": true,
+    "mocBytes": 678720,
+    "atlas": {
+      "width": 2048,
+      "height": 2048,
+      "channels": 4,
+      "depth": 8
+    },
+    "artMeshes": 19,
+    "parameterIds": [
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamMouthOpenY",
+      "ParamMouthForm",
+      "ParamHairSwayX",
+      "ParamHairBackSway",
+      "ParamBreath"
+    ],
+    "vertices": 1334,
+    "triangles": 2180,
+    "maskReferences": 3,
+    "neutralPoseReadback": "independent @doki-land/live2d-renderer parser"
+  },
+  "crossCheck": {
+    "ok": true,
+    "reader": "@doki-land/live2d-renderer",
+    "matchedEmbeddedTextures": 19,
+    "matchedParameterEndpointsAndNeutral": 23,
+    "maxVertexErrorPx": 0.00004124641418457031,
+    "maxOpacityError": 0,
+    "scope": "Single-axis endpoint positions, opacity, draw order, clipping and embedded PNG bytes."
+  },
+  "limitations": [
+    "No official Cubism Core validation",
+    "Browser renders sampled meshes",
+    "No physical phone tested"
+  ]
+}

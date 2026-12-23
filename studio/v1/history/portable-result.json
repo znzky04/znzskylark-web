@@ -1,0 +1,423 @@
+{
+  "checks": [
+    {
+      "scene": "sky",
+      "width": 1366,
+      "height": 768,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 1366,
+      "height": 768,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 1366,
+      "height": 768,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 390,
+      "height": 844,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 390,
+      "height": 844,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 390,
+      "height": 844,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 320,
+      "height": 568,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 320,
+      "height": 568,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 320,
+      "height": 568,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 375,
+      "height": 667,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 375,
+      "height": 667,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 375,
+      "height": 667,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 600,
+      "height": 400,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 600,
+      "height": 400,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 600,
+      "height": 400,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 844,
+      "height": 390,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 844,
+      "height": 390,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 844,
+      "height": 390,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 768,
+      "height": 1024,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 768,
+      "height": 1024,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 768,
+      "height": 1024,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 1024,
+      "height": 768,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 1024,
+      "height": 768,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 1024,
+      "height": 768,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 540,
+      "height": 720,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 540,
+      "height": 720,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 540,
+      "height": 720,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 412,
+      "height": 915,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 412,
+      "height": 915,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 412,
+      "height": 915,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    },
+    {
+      "scene": "sky",
+      "width": 360,
+      "height": 740,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC",
+        "Fraunces",
+        "Fraunces"
+      ],
+      "still": true
+    },
+    {
+      "scene": "tape",
+      "width": 360,
+      "height": 740,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Noto Serif SC"
+      ],
+      "still": true
+    },
+    {
+      "scene": "prism",
+      "width": 360,
+      "height": 740,
+      "controls": true,
+      "title": "周恩泽",
+      "fonts": [
+        "Noto Sans SC",
+        "Space Grotesk"
+      ],
+      "still": true
+    }
+  ],
+  "fail": []
+}

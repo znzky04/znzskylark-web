@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" fill="none">
+  <title>PANELROAM · Anime and Manga</title>
+  <desc>A castle at sunset. A diagonal gutter divides the same landscape into a colour film frame and an inked comic panel.</desc>
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#193b9b"/><stop offset=".29" stop-color="#9b639a"/>
+      <stop offset=".48" stop-color="#f98173"/><stop offset=".68" stop-color="#ffc25d"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffac9"/><stop offset="1" stop-color="#ffdf75"/>
+    </linearGradient>
+    <pattern id="tone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <rect width="8" height="8" fill="#fffbee"/><circle cx="4" cy="4" r="2.58" fill="#16203a"/>
+    </pattern>
+    <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="5" height="5" fill="#172038"/><path d="M0 2H5" stroke="#fffbee" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="lights" width="13" height="18" patternUnits="userSpaceOnUse">
+      <path d="M3 7V5Q5 1 7 5V12H3Z" fill="#fff2a7"/>
+    </pattern>
+    <pattern id="bars" width="27" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0V42M6 0V42M14 0V42M24 0V42" stroke="#111729" stroke-width="3"/>
+      <path d="M18 0V42" stroke="#111729" stroke-width="5"/>
+    </pattern>
+    <pattern id="film" width="47" height="16" patternUnits="userSpaceOnUse">
+      <rect x="7" y="1" width="26" height="13" rx="2" fill="#fff9e9"/>
+    </pattern>
+    <path id="spark" d="M0-18Q1-1 12 0Q1 1 0 18Q-1 1-12 0Q-1-1 0-18Z" fill="#fffabe"/>
+    <g id="pine">
+      <path d="M0 0L-8 34-4 32-15 53-7 50-20 76-12 72-25 93-16 91-32 129-19 123-41 156-6 146-3 185H3L7 149 42 156 20 123 33 129 16 91 24 94 12 70 20 76 7 48 14 54 4 32 9 36Z"/>
+    </g>
+    <g id="forest">
+      <use href="#pine" transform="translate(0 8) scale(.5 .65)"/>
+      <use href="#pine" transform="translate(26 34) scale(.5 .7)"/>
+      <use href="#pine" transform="translate(49 0) scale(.65 .91)"/>
+      <use href="#pine" transform="translate(77 43) scale(.42 .6)"/>
+      <use href="#pine" transform="translate(100 9) scale(.58 .83)"/>
+      <use href="#pine" transform="translate(130 26) scale(.75 .96)"/>
+    </g>
+    <g id="tower">
+      <path d="M0-174L22-109 31-96 24-93V-78L20-75V0H-21V-76L-25-79V-95L-32-95-21-110Z" fill="var(--ink)"/>
+      <path d="M-21-106L-2-158-11-109-18-100H-26ZM-21-91H-14V-82H-21ZM-18-74H-13V-5H-18Z" fill="var(--light)"/>
+      <path d="M-9-64Q-6-71-3-64V-52H-9ZM4-64Q7-71 10-64V-52H4Z" fill="#fffdea"/>
+      <path d="M0-202V-168M-28-94H27" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M0-202Q12-197 33-204L24-194 41-191Q22-185 0-192Z" fill="var(--flag)"/>
+      <circle cy="-171" r="4" fill="var(--ink)"/>
+    </g>
+    <g id="arch">
+      <path d="M0 180V0H83V180H77V65Q77 33 41 16Q6 33 6 65V180Z" fill="var(--ink)"/>
+      <path d="M10 149V65Q10 36 40 22" stroke="var(--light)" stroke-width="2"/>
+      <path d="M11 0V-10M28 0V-10M52 0V-10M70 0V-10" stroke="var(--ink)" stroke-width="3"/>
+    </g>
+    <g id="scene">
+      <rect width="900" height="620" fill="var(--sky)"/>
+      <circle cx="447" cy="304" r="237" stroke="var(--paper)" stroke-width="2"/>
+      <circle cx="447" cy="304" r="225" fill="var(--disc)"/>
+      <path d="M0 164L113 168Q158 139 217 166Q259 160 287 172L453 181 244 184 153 180 0 191ZM24 230L334 244 150 247ZM625 108L747 95Q785 62 821 80L834 75Q869 28 922 43L918 104ZM552 195L675 194Q710 174 762 177L904 154V196L718 200ZM614 219L900 202V209Z" fill="var(--cloud)"/>
+      <path d="M-22 96Q90 22 195 91L94 62 54 91 11 68ZM626 287L737 254 858 228 942 214V324L740 278Z" fill="var(--cloud)" opacity=".62"/>
+      <path d="M0 370L125 302 192 331 248 303 313 329 399 300 558 333 651 243 674 250 791 167 915 270V640H0Z" fill="var(--mist)"/>
+      <path d="M638 308L724 225 791 167 771 222 806 208 725 279 749 249ZM17 361L126 302 78 345 112 335 48 369Z" fill="var(--paper)"/>
+      <path d="M-20 168L75 223 141 302 173 297 225 351 328 402 504 405 585 341 676 372 783 296 825 310 910 271V644H-20Z" fill="var(--ridge)"/>
+      <path d="M-8 187L63 232 142 312 86 271 93 290 29 238ZM743 354L783 296 883 342 794 319 774 327 787 318Z" fill="var(--mist)"/>
+      <path d="M0 411L98 365 196 401 324 381 506 430 714 384 843 402 902 373V642H0Z" fill="var(--mist)"/>
+      <path d="M0 509Q174 407 377 464Q505 499 906 433L900 653H0Z" fill="var(--cloud)"/>
+      <path d="M0 565Q256 491 450 521Q613 547 900 469V647H0Z" fill="var(--ridge)"/>
+      <g fill="var(--ridge)">
+        <use href="#forest" transform="translate(70 357) scale(.74 .48)"/>
+        <use href="#forest" transform="translate(692 338) scale(.94 .65)"/>
+      </g>
+      <g transform="translate(434 393)">
+        <use href="#tower" transform="translate(-95 -21) scale(.58 .8)"/>
+        <use href="#tower" transform="translate(-40 -21) scale(.67 .91)"/>
+        <use href="#tower" transform="translate(43 -69) scale(1.05 1.18)"/>
+        <use href="#tower" transform="translate(91 -21) scale(.72 .96)"/>
+        <path d="M-105-28V-88H-64V-128H-30V-181L-15-193 12-189 24-169H70V-113H104V0H-105Z" fill="var(--ink)"/>
+        <path d="M-98-77H-51V-60H-98ZM-43-121H47V-84H-43ZM48-157H65V-92H48ZM36-78H101V-45H36Z" fill="url(#lights)"/>
+        <use href="#tower" transform="translate(0 -91) scale(.97 1.28)"/>
+        <use href="#tower" transform="translate(-66 -15) scale(.64 .65)"/>
+        <use href="#tower" transform="translate(64 -2) scale(.67 .64)"/>
+        <use href="#tower" transform="translate(132 11) scale(.5 .58)"/>
+        <path d="M-144 24V-26H-96V-57H-60V-37H-35V-86L0-121 35-86V-32H91V-52H119V-29H144V27Z" fill="var(--ink)"/>
+        <path d="M-135-18H-74V13H-135ZM-22-77H28V-35H-22ZM72-22H137V10H72Z" fill="url(#lights)"/>
+        <path d="M-17 19V-12Q0-36 17-12V19Z" fill="var(--light)"/>
+      </g>
+      <g transform="translate(64 404)">
+        <use href="#arch"/><use href="#arch" x="83"/><use href="#arch" x="166"/><use href="#arch" x="249"/>
+        <use href="#arch" x="415"/><use href="#arch" x="498"/><use href="#arch" x="581"/><use href="#arch" x="664"/>
+        <path d="M0-10H747M0 3H747" stroke="var(--ink)" stroke-width="5"/>
+      </g>
+      <path d="M239 632L306 550 285 482 226 436 270 421 304 391 370 379 417 408 508 389 577 392 630 433 582 453 550 544 596 621Z" fill="var(--ink)"/>
+      <path d="M249 436L325 405 291 440 338 426 368 457 358 431 396 474 358 454 384 511 324 462 309 464 331 536 288 457ZM557 428L604 436 556 454 531 518 543 450 516 472Z" fill="var(--ridge)"/>
+      <path d="M0 405L52 363 111 410 146 453 135 498 210 520 337 620 0 645ZM900 382L788 394 706 453 720 477 661 516 566 621H900Z" fill="var(--ink)"/>
+      <g fill="var(--ink)">
+        <use href="#forest" transform="translate(-26 222) scale(1.11 1.48)"/>
+        <use href="#forest" transform="translate(764 232) scale(1.31 1.58)"/>
+        <use href="#forest" transform="translate(590 482) scale(.76 .9)"/>
+        <use href="#forest" transform="translate(92 470) scale(1.14 1.2)"/>
+      </g>
+      <path d="M177 98Q200 88 218 102Q232 91 253 97Q237 96 218 111Q199 96 177 98ZM137 130Q151 126 163 134Q170 128 187 128L164 140ZM236 73Q245 72 256 77L273 71 257 82Z" fill="var(--ink)"/>
+      <path d="M0 597L114 576 229 598 364 549 500 586 683 530 908 581V640H0Z" fill="#141929"/>
+    </g>
+    <clipPath id="frame"><rect width="900" height="620"/></clipPath>
+    <clipPath id="ink"><path d="M543 0H900V620H305Z"/></clipPath>
+  </defs>
+  <rect width="960" height="960" fill="#fff9ea"/>
+  <g fill="#141929" font-family="Arial, sans-serif" font-weight="800">
+    <text x="30" y="47" font-size="23" letter-spacing="5">ANIME &amp; MANGA EXPLORER</text>
+    <text x="930" text-anchor="end" y="47" font-size="23" letter-spacing="3">FALL 2026</text>
+    <path d="M30 63H930" stroke="#141929" stroke-width="4"/>
+    <g transform="translate(22 0) skewX(-3)" font-size="155" font-weight="900" letter-spacing="-4">
+      <text x="10" y="196" textLength="901" lengthAdjust="spacingAndGlyphs" stroke="#141929" stroke-width="5">PANEL<tspan fill="#1747b9" stroke="#1747b9">ROAM</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(30 216)">
+    <g clip-path="url(#frame)">
+      <use href="#scene" style="--sky:url(#sunset);--disc:url(#sun);--paper:#ffffd8;--cloud:#ffc885;--mist:#e88575;--ridge:#824472;--ink:#1c224c;--light:#fda366;--flag:#e95035"/>
+      <use href="#spark" transform="translate(114 143) scale(.75)"/>
+      <use href="#spark" transform="translate(342 59) scale(.57)"/>
+      <use href="#spark" transform="translate(292 124) scale(1.24)"/>
+      <use href="#spark" transform="translate(238 202) scale(.44)"/>
+      <path d="M42 55L44 55M148 48L151 48M126 137L128 137M335 99L338 99M281 109L282 109M358 139L360 139M77 168L79 168" stroke="#fffabe" stroke-width="3" stroke-linecap="round"/>
+      <g clip-path="url(#ink)">
+        <use href="#scene" style="--sky:url(#tone);--disc:#fff9ee;--paper:#fff9ee;--cloud:#fff9ee;--mist:url(#tone);--ridge:url(#shade);--ink:#131929;--light:#fffbee;--flag:#131929"/>
+        <path d="M609 0L552 129 625 0ZM653 0L571 150 665 0ZM728 0L612 140 738 0ZM783 0L630 141 802 0ZM842 0L664 133 858 0ZM911 5L661 170 930 19ZM920 73L719 176 911 92ZM907 148L753 201 905 158Z" fill="#141929"/>
+        <path d="M923 599L676 488 946 637ZM840 628L632 496 800 629ZM654 633L576 513 635 643ZM520 630L494 516 499 635Z" fill="#fff9ea"/>
+      </g>
+      <path d="M546-8L301 631" stroke="#141929" stroke-width="19"/>
+      <path d="M546-8L301 631" stroke="#fff9ea" stroke-width="10"/>
+      <path d="M0 12H532M0 606H304" stroke="#141929" stroke-width="24"/>
+      <rect y="4" width="526" height="16" fill="url(#film)"/>
+      <rect y="597" width="300" height="16" fill="url(#film)"/>
+    </g>
+    <rect width="900" height="620" stroke="#141929" stroke-width="6"/>
+  </g>
+  <g transform="translate(30 853)">
+    <path d="M0 0H704L675 75H0Z" fill="#f9e942" stroke="#141929" stroke-width="5"/>
+    <text x="22" y="54" font-size="46" fill="#141929" font-family="Arial, sans-serif" font-weight="900" letter-spacing="6">ANIME　×　MANGA</text>
+    <path d="M716 0H900V75H688Z" fill="#1747b9"/>
+    <path d="M733 9H891V65H713Z" fill="#fff9ea"/>
+    <rect x="734" y="15" width="148" height="44" fill="url(#bars)"/>
+  </g>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 376" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="face" x2=".85" y2="0">
+      <stop stop-color="#ffe295"/><stop offset=".46" stop-color="#ffad52"/><stop offset="1" stop-color="#c55826"/>
+    </linearGradient>
+    <linearGradient id="wall" x2=".95" y2=".05">
+      <stop stop-color="#91301a"/><stop offset=".46" stop-color="#7d211b"/><stop offset="1" stop-color="#3c1617"/>
+    </linearGradient>
+    <pattern id="stone" width="8" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H8M0 3H8M4 0V3M1 3V5" stroke="#451417" stroke-width=".76"/>
+    </pattern>
+    <pattern id="roof" width="3.6" height="4" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V4" stroke="#ffbe6f" stroke-width="1"/>
+    </pattern>
+    <pattern id="slats" width="5" height="3.1" patternUnits="userSpaceOnUse">
+      <path d="M.1 .5H5" stroke="#e79350" stroke-width="1"/>
+    </pattern>
+    <g id="finial">
+      <path d="M-4 0V-9L-2-13 0-30 2-13 4-9V0Z" fill="url(#face)" stroke="#ffe19d"/>
+      <path d="M-1 0L0-23 2 0" fill="#69201c"/>
+      <path d="M-4-9H4M-3-13H3M-2-20H2M0-28V-34" stroke="#ffb964" stroke-width="1.3"/>
+    </g>
+    <g id="buttress">
+      <path d="M-8 259V184L-5 175V124L-4 117V35L-6 30V4L0 0L6 4V30L4 35V117L6 124V175L9 184V259Z" fill="url(#face)" stroke="#541b19"/>
+      <path d="M0 0L6 5V30L4 35V117L6 124V175L9 184V259H2V182L0 175Z" fill="#521617"/>
+      <path d="M-7 12H7M-6 27H6M-5 35H5M-4 106H4M-5 115H5M-7 122H7M-6 128H6M-6 168H6M-8 178H8M-9 184H9M-10 232H9" stroke="#ffdc84" stroke-width="1.6"/>
+      <path d="M-2 42V102M-3 132V163M-4 191V228M-3 16V24" stroke="#6e271a" stroke-width="1.8"/>
+      <use href="#finial"/>
+    </g>
+    <path id="lancet" d="M0 74V18Q1 8 10 0Q19 8 20 18V74Z"/>
+    <g id="window">
+      <use href="#lancet" fill="#341112" stroke="#ffe399" stroke-width="2"/>
+      <path d="M2 72V24Q5 13 10 10Q16 14 18 24V72Z" fill="url(#slats)" stroke="#f8a354"/>
+      <path d="M3 31L10 23 17 31M10 24V74M10 4L10 15M4 14L16 21M16 14L4 21M2 39H18M2 59H18" stroke="#ffca74" stroke-width="1.35"/>
+      <ellipse cx="10" cy="14" rx="3.5" ry="5.5" stroke="#ffba59" stroke-width="1.3"/>
+    </g>
+    <g id="bay">
+      <path d="M0 0H40V81H0Z" fill="url(#wall)" stroke="#ffb557"/>
+      <path d="M0 6H40V76H0Z" fill="url(#stone)"/>
+      <use href="#window" transform="translate(10 8) scale(.98 .77)"/>
+      <use href="#finial" transform="translate(2 0) scale(.68)"/>
+      <path d="M-2 1H5V25H7V46H10V80H-2Z" fill="url(#face)" stroke="#7a251a"/>
+      <path d="M1 3V26H4V47H7V80M0 2H39M1 74H40" stroke="#ffc678" stroke-width="1.8"/>
+    </g>
+    <g id="tree">
+      <path d="M0 0V-57M-2-30L-16-42M1-26L14-37" stroke="#e68a45" stroke-width="2"/>
+      <path d="M-4-15L-19-19-18-23-26-28-23-35-28-38-25-44-18-44-18-55-11-53-6-65 1-62 5-69 13-63 12-56 19-57 19-48 24-47 20-40 26-38 24-29 15-29 16-23 6-21Z" fill="#351315" stroke="#f39344"/>
+      <path d="M-5-19L-20-27-14-32-24-36-21-42-14-44-15-51-6-48-6-59 3-55 6-65 10-57 17-53 12-46 20-40 17-33 21-29 9-29 13-24Z" fill="url(#roof)"/>
+      <path d="M-1-14L-2-49M-2-26L-14-42M0-24L16-39M0-36L9-49" stroke="#d87e34" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <!-- Nave, bands of stone and dark lancet windows. -->
+  <path d="M18 255L110 191 277 244 299 295 41 274Z" fill="#4b1114" stroke="#f39150"/>
+  <path d="M18 255L110 191 277 244 299 295 41 274Z" fill="url(#roof)"/>
+  <path d="M168 191L275 238M153 186L274 240M201 208L214 263M219 216L236 268M240 222L257 271M258 232L279 276" stroke="#ffcd71" stroke-width="1.5"/>
+  <g transform="matrix(.93 .19 0 .87 132 209)">
+    <use href="#bay"/><use href="#bay" x="40"/><use href="#bay" x="80"/><use href="#bay" x="120"/>
+  </g>
+  <path d="M116 249L285 278 301 307 117 292" fill="#351217" stroke="#f69d48"/>
+  <path d="M116 249L285 278 301 307 117 292" fill="url(#roof)"/>
+  <g transform="matrix(.97 .12 0 .85 122 260)">
+    <use href="#bay"/><use href="#bay" x="40"/><use href="#bay" x="80"/><use href="#bay" x="120"/>
+  </g>
+  <use href="#bay" transform="translate(38 254) skewY(-7)"/>
+  <!-- Chapel tower, open parapet, paired belfries, four buttresses. -->
+  <path d="M70 47L129 35 175 55V308L130 320 70 317Z" fill="url(#face)"/>
+  <path d="M129 35L175 55V312L129 319Z" fill="url(#wall)"/>
+  <path d="M70 47L129 35 175 55V308L130 320 70 317Z" fill="url(#stone)" stroke="#ffd07c" stroke-width="1.6"/>
+  <g transform="translate(70 47) skewY(-11)">
+    <path d="M0 0V-6H11V0H18V-6H25V0H33V-6H40V0H47V-6H59V17H0Z" fill="url(#face)" stroke="#ffdb83"/>
+    <path d="M3 7H57M0 19H58M0 104H59M-2 111H61M-1 174H59M0 181H61" stroke="#551c18" stroke-width="4"/>
+    <path d="M2 8H57M0 20H58M0 105H59M-2 112H61M-1 175H59M0 182H61" stroke="#ffe4a6" stroke-width="2"/>
+    <path d="M5 6H54M5 14H55" stroke="#6e2219" stroke-width="4" stroke-dasharray="2 3"/>
+    <use href="#window" transform="translate(8 24)"/>
+    <use href="#window" transform="translate(32 24)"/>
+    <path d="M6 96H54V101H6Z" fill="#551916"/>
+    <use href="#window" transform="translate(12 118) scale(.72 .65)"/>
+    <use href="#window" transform="translate(33 118) scale(.72 .65)"/>
+    <use href="#window" transform="translate(13 188) scale(1.65 .89)"/>
+    <path d="M6 112V176M53 112V176M30 111V177" stroke="#ffcf78" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(129 35) skewY(23) scale(.77 1)">
+    <path d="M0 0V-5H9V0H20V-5H28V0H37V-5H45V0H51V-5H59V18H0Z" fill="url(#wall)" stroke="#ffb25a"/>
+    <path d="M4 7H55M4 14H55M0 20H59M1 104H58M0 112H59M0 175H60M0 183H55" stroke="#ffc66e" stroke-width="1.7"/>
+    <use href="#window" transform="translate(8 24)"/>
+    <use href="#window" transform="translate(31 24)"/>
+    <use href="#window" transform="translate(13 118) scale(.68 .65)"/>
+    <use href="#window" transform="translate(33 118) scale(.68 .65)"/>
+  </g>
+  <use href="#buttress" transform="translate(70 45)"/>
+  <use href="#buttress" transform="translate(129 34)"/>
+  <use href="#buttress" transform="translate(174 52) scale(.82 .97)"/>
+  <path d="M51 326V276L99 218 147 269V321Z" fill="url(#face)" stroke="#501314" stroke-width="2"/>
+  <path d="M51 326V276L99 218 147 269V321Z" fill="url(#stone)"/>
+  <path d="M47 278L99 214 150 268 186 279M47 282L99 221 150 273 188 284" stroke="#ffcf7a" stroke-width="2.1"/>
+  <path d="M65 326V289Q66 263 99 241Q130 260 132 288V322Z" fill="#471316" stroke="#ffb75c" stroke-width="2.4"/>
+  <path d="M71 323V290Q75 265 99 250Q126 271 126 288V325M77 323V291Q78 272 99 257Q119 272 120 291V323" stroke="#ffc972" stroke-width="1.8"/>
+  <path d="M76 287H122M76 293H122M85 294V321M98 294V321M111 294V321" stroke="#df803e" stroke-width="2"/>
+  <circle cx="99" cy="275" r="9" stroke="#f7ad5f"/><path d="M99 265V285M89 275H109M92 268L106 282M92 282L106 268" stroke="#f7ad5f"/>
+  <use href="#finial" transform="translate(99 218) scale(.66)"/>
+  <path d="M1 336L98 318 291 331 298 344 10 353Z" fill="#2c1114"/>
+  <path d="M7 335L97 321 298 333M31 335L96 325 264 335M69 335L98 330 231 338M3 344L100 334 293 346M0 348L101 338 220 343M22 352L110 343 231 351M9 356L115 349 164 352M145 358L226 354M77 360L134 355M5 364L123 360" stroke="#db8440" stroke-width="1.25"/>
+  <use href="#tree" transform="translate(26 339) scale(.95)"/>
+  <use href="#tree" transform="translate(53 328) scale(.61)"/>
+  <use href="#tree" transform="translate(173 330) scale(.77)"/>
+  <use href="#tree" transform="translate(206 331) scale(.98)"/>
+  <use href="#tree" transform="translate(273 345) scale(1.22)"/>
+  <use href="#tree" transform="translate(242 339) scale(.65)"/>
+</svg>

@@ -1,0 +1,677 @@
+{
+  "standalone": [
+    {
+      "design": "dawn",
+      "size": [
+        1440,
+        900
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        1440,
+        900
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        1440,
+        900
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        390,
+        844
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        390,
+        844
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        390,
+        844
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        320,
+        568
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        320,
+        568
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        320,
+        568
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        844,
+        390
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        844,
+        390
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        844,
+        390
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        1366,
+        768
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        1366,
+        768
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        1366,
+        768
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        768,
+        1024
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        768,
+        1024
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        768,
+        1024
+      ],
+      "checked": [
+        "home",
+        "bio",
+        "work",
+        "sound"
+      ],
+      "passed": true
+    }
+  ],
+  "interactions": [
+    {
+      "design": "dawn",
+      "test": "drag",
+      "errors": [],
+      "held": {
+        "progress": 0.45,
+        "page": "home",
+        "heroInert": false,
+        "previewInert": true,
+        "previewHidden": "true",
+        "controlsInert": true,
+        "clip": "polygon(0px 65.8646%, 100% 44.1354%, 100% 100%, 0px 100%)"
+      },
+      "aspect": {
+        "before": {
+          "pixels": 1.2006172839506173,
+          "visual": 1.2006172839506173,
+          "scale": [
+            1,
+            1
+          ],
+          "shear": 0
+        },
+        "during": {
+          "pixels": 1.2006172839506173,
+          "visual": 1.2006172839506173,
+          "scale": [
+            0.8386282461377033,
+            0.8386282461377033
+          ],
+          "shear": 0
+        }
+      },
+      "longDrag": true,
+      "shortDrag": true
+    },
+    {
+      "design": "air",
+      "test": "drag",
+      "errors": [],
+      "held": {
+        "progress": 0.45,
+        "page": "home",
+        "heroInert": false,
+        "previewInert": true,
+        "previewHidden": "true",
+        "controlsInert": true,
+        "clip": "polygon(0px 33.4261%, 100% 21.5739%, 100% 66.5739%, 0px 78.4261%)"
+      },
+      "aspect": {
+        "before": {
+          "pixels": 1,
+          "visual": 1,
+          "scale": [
+            1,
+            1
+          ],
+          "shear": 0
+        },
+        "during": {
+          "pixels": 1,
+          "visual": 1,
+          "scale": [
+            0.8359348907426702,
+            0.8359348907426702
+          ],
+          "shear": 0
+        }
+      },
+      "longDrag": true,
+      "shortDrag": true
+    },
+    {
+      "design": "mark",
+      "test": "drag",
+      "errors": [],
+      "held": {
+        "progress": 0.45,
+        "page": "home",
+        "heroInert": false,
+        "previewInert": true,
+        "previewHidden": "true",
+        "controlsInert": true,
+        "clip": "polygon(68.8276% 0px, 100% 0px, 100% 100%, 41.1724% 100%)"
+      },
+      "aspect": {
+        "before": {
+          "pixels": 2,
+          "visual": 2,
+          "scale": [
+            1,
+            1
+          ],
+          "shear": 0
+        },
+        "during": {
+          "pixels": 2,
+          "visual": 2,
+          "scale": [
+            0.7752806807963164,
+            0.7752806807963164
+          ],
+          "shear": 0
+        }
+      },
+      "longDrag": true,
+      "shortDrag": true
+    },
+    {
+      "design": "dawn",
+      "test": "tour",
+      "errors": [],
+      "wheel": true,
+      "keyboard": true,
+      "directory": true,
+      "book": true,
+      "reelAccents": 9,
+      "audio": true
+    },
+    {
+      "design": "air",
+      "test": "tour",
+      "errors": [],
+      "wheel": true,
+      "keyboard": true,
+      "directory": true,
+      "book": true,
+      "reelAccents": 9,
+      "audio": true
+    },
+    {
+      "design": "mark",
+      "test": "tour",
+      "errors": [],
+      "wheel": true,
+      "keyboard": true,
+      "directory": true,
+      "book": true,
+      "reelAccents": 9,
+      "audio": true
+    },
+    {
+      "design": "dawn",
+      "test": "swipe",
+      "errors": [],
+      "directoryTap": true,
+      "directorySwipe": true,
+      "swipe": true
+    },
+    {
+      "design": "air",
+      "test": "swipe",
+      "errors": [],
+      "directoryTap": true,
+      "directorySwipe": true,
+      "swipe": true
+    },
+    {
+      "design": "mark",
+      "test": "swipe",
+      "errors": [],
+      "directoryTap": true,
+      "directorySwipe": true,
+      "swipe": true
+    },
+    {
+      "design": "dawn",
+      "test": "fallback",
+      "errors": [],
+      "fallback": true
+    },
+    {
+      "design": "air",
+      "test": "fallback",
+      "errors": [],
+      "fallback": true
+    },
+    {
+      "design": "mark",
+      "test": "fallback",
+      "errors": [],
+      "fallback": true
+    },
+    {
+      "design": "air",
+      "test": "motion",
+      "errors": [],
+      "still": true
+    },
+    {
+      "design": "dawn",
+      "test": "motion",
+      "errors": [],
+      "still": true
+    },
+    {
+      "design": "mark",
+      "test": "motion",
+      "errors": [],
+      "still": true
+    }
+  ],
+  "chooser": [
+    {
+      "design": "dawn",
+      "size": [
+        390,
+        844
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        1440,
+        900
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        390,
+        844
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        1440,
+        900
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        390,
+        844
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        1440,
+        900
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        844,
+        390
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        844,
+        390
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        844,
+        390
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        375,
+        667
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        375,
+        667
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        375,
+        667
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        414,
+        760
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        414,
+        760
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        414,
+        760
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "design": "dawn",
+      "size": [
+        1024,
+        768
+      ],
+      "passed": true
+    },
+    {
+      "design": "air",
+      "size": [
+        1024,
+        768
+      ],
+      "passed": true
+    },
+    {
+      "design": "mark",
+      "size": [
+        1024,
+        768
+      ],
+      "passed": true
+    }
+  ]
+}

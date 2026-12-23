@@ -1,0 +1,24 @@
+{
+  "name": "nocturne-desk",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node ../tools/writer21.cjs" },
+  "dependencies": {
+    "@tiptap/core": "3.27.3",
+    "@tiptap/extension-image": "3.27.3",
+    "@tiptap/react": "3.27.3",
+    "@tiptap/starter-kit": "3.27.3",
+    "dexie": "4.4.4",
+    "dexie-react-hooks": "4.4.0",
+    "lucide-react": "1.23.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-router-dom": "7.18.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "typescript": "6.0.3",
+    "vite": "8.1.3"
+  }
+}

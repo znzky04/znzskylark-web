@@ -1,0 +1,237 @@
+{
+  "round": 8,
+  "date": "2026-12-20",
+  "chrome": "159.0.8154.59",
+  "offline": true,
+  "viewportEmulation": true,
+  "site": {
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "1366x768",
+      "375x667",
+      "1024x768",
+      "667x375",
+      "768x1024",
+      "568x320",
+      "880x540",
+      "320x568"
+    ],
+    "reducedMotion": [
+      "880x540",
+      "320x568"
+    ],
+    "checks": [
+      "home",
+      "gestures",
+      "bio",
+      "music",
+      "keyboard",
+      "character",
+      "storm",
+      "workbench",
+      "dialogue",
+      "surf",
+      "gametrace"
+    ],
+    "projects": [
+      {
+        "slug": "character",
+        "title": "语音驱动 3D 虚拟人",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "storm",
+        "title": "Persona Storm",
+        "parts": 3,
+        "zoom": true,
+        "options": 4
+      },
+      {
+        "slug": "workbench",
+        "title": "Comfy Workbench",
+        "parts": 3,
+        "zoom": true,
+        "options": 4
+      },
+      {
+        "slug": "dialogue",
+        "title": "论文变成一场对谈",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "surf",
+        "title": "SURF 2024 音频源分离",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      },
+      {
+        "slug": "gametrace",
+        "title": "GameTrace AI",
+        "parts": 3,
+        "zoom": true,
+        "options": 3
+      }
+    ]
+  },
+  "selection": {
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "568x320",
+      "320x568",
+      "768x1024",
+      "1024x768",
+      "880x540",
+      "375x667",
+      "667x375",
+      "1366x768",
+      "1280x580",
+      "800x600"
+    ],
+    "failed": [],
+    "fallback": true,
+    "checks": [
+      "three independent portraits",
+      "paused wink",
+      "face zoom",
+      "pointer tracking",
+      "swipe",
+      "arrows",
+      "rapid changes",
+      "focus restoration",
+      "cover",
+      "background playback",
+      "studio and standalone",
+      "reduced motion"
+    ]
+  },
+  "songs": {
+    "count": 6,
+    "personalComments": "draft",
+    "checks": [
+      "playlist order",
+      "decode",
+      "short review per track",
+      "seek",
+      "end of track",
+      "volume",
+      "next",
+      "previous",
+      "retry",
+      "pagehide"
+    ]
+  },
+  "generation": {
+    "local": true,
+    "engine": "ComfyUI / Anima Base 1.0",
+    "outputs": 30,
+    "includesIntermediateDrafts": true
+  },
+  "models": {
+    "a": {
+      "name": "Prima",
+      "ok": true,
+      "reader": "@doki-land/live2d-renderer",
+      "source": "e1d0b2213e69119b6bde9b84647f6617e947fd5bf9bffea5db69dec8b044f26b",
+      "canvas": {
+        "width": 1088,
+        "height": 1344
+      },
+      "artMeshes": 17,
+      "parameters": 12,
+      "vertices": 2060,
+      "triangles": 3384,
+      "maskReferences": 4,
+      "atlasWidth": 2048,
+      "atlasHeight": 2048,
+      "texelsMatched": 2093506,
+      "singleAxisAndNeutral": 25,
+      "multiAxis": 50,
+      "maxEndpointErrorPx": 0.000049591064453125,
+      "maxVertexErrorPx": 0.007678294412940545,
+      "maxOpacityError": 0.000015926780179142952,
+      "foldedTriangles": 0,
+      "mocBytes": 3213376,
+      "limitations": [
+        "Official Cubism Core not tested.",
+        "No facial tracking, physics, recorded motions or CMO3."
+      ],
+      "neutralAlpha": {
+        "sourceAbove240BecameBelow215": 0,
+        "sourceBelow20BecameAbove45": 0
+      }
+    },
+    "b": {
+      "name": "Duet",
+      "ok": true,
+      "reader": "@doki-land/live2d-renderer",
+      "source": "01c946e208327a50dcb838322511e83c317b9e890950e74593c3ab24cf95d086",
+      "canvas": {
+        "width": 1088,
+        "height": 1344
+      },
+      "artMeshes": 20,
+      "parameters": 12,
+      "vertices": 2828,
+      "triangles": 4728,
+      "maskReferences": 4,
+      "atlasWidth": 2048,
+      "atlasHeight": 2048,
+      "texelsMatched": 2273638,
+      "singleAxisAndNeutral": 25,
+      "multiAxis": 50,
+      "maxEndpointErrorPx": 0.000034332275390625,
+      "maxVertexErrorPx": 0.005781418401966221,
+      "maxOpacityError": 0.000015926780179142952,
+      "foldedTriangles": 0,
+      "mocBytes": 5972864,
+      "limitations": [
+        "Official Cubism Core not tested.",
+        "No facial tracking, physics, recorded motions or CMO3."
+      ],
+      "neutralAlpha": {
+        "sourceAbove240BecameBelow215": 0,
+        "sourceBelow20BecameAbove45": 0
+      }
+    },
+    "c": {
+      "name": "Rondo",
+      "ok": true,
+      "reader": "@doki-land/live2d-renderer",
+      "source": "be579aac3cf873b9ec26dc468b8b3b86c8fc1cd9a85b4d5b5dd09614af3446b4",
+      "canvas": {
+        "width": 1088,
+        "height": 1344
+      },
+      "artMeshes": 18,
+      "parameters": 12,
+      "vertices": 2144,
+      "triangles": 3504,
+      "maskReferences": 4,
+      "atlasWidth": 2048,
+      "atlasHeight": 2048,
+      "texelsMatched": 2627728,
+      "singleAxisAndNeutral": 25,
+      "multiAxis": 50,
+      "maxEndpointErrorPx": 0.00003814697265625,
+      "maxVertexErrorPx": 0.0044599365772342026,
+      "maxOpacityError": 0.000015926780179142952,
+      "foldedTriangles": 0,
+      "mocBytes": 3288704,
+      "limitations": [
+        "Official Cubism Core not tested.",
+        "No facial tracking, physics, recorded motions or CMO3."
+      ],
+      "neutralAlpha": {
+        "sourceAbove240BecameBelow215": 0,
+        "sourceBelow20BecameAbove45": 0
+      }
+    }
+  }
+}

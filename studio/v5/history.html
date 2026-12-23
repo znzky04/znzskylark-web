@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从黑胶到日光盘 · 第五轮手记</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body{height:auto;overflow:visible;background:#110d10;color:#f3e9d8}
+body{font:400 16px/1.95 "Space Grotesk","Skylark Sans",sans-serif;--accent:#ffca83}
+main,header,footer{width:min(88%,1330px);margin:auto}
+header,footer,nav,.cap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:14px;letter-spacing:.05em}
+header,section{border-bottom:1px solid #fbd3a337}
+a{color:var(--accent);text-underline-offset:.35em}
+a:hover{color:white}
+h1,h2,em{font-family:Fraunces,"Skylark Serif",serif;font-weight:520;line-height:1.3}
+h1{font-size:clamp(40px,5.4vw,85px);margin:0 0 .3em}
+h2{font-size:clamp(28px,3.5vw,59px);margin:.3em 0}
+em{font-size:1.1em;letter-spacing:-.05em;color:var(--accent)}
+section{padding:clamp(42px,6vw,100px) 0}
+p{max-width:42em;color:#ddcec3;text-wrap:pretty}
+h1+p{font-size:clamp(16px,1.3vw,21px);max-width:44em}
+nav{margin:30px 0 16px;justify-content:start;gap:18px;font-size:14px}
+nav button{padding:4px 0;color:#cfbfad;border-bottom:2px solid transparent}
+nav [aria-pressed=true]{color:#ffd396;border-color:#e34d30}
+figure{background:#080609;position:relative}
+img{display:block;width:100%;height:auto}
+.hero-shot{width:100%;display:block}
+.cap{margin-top:14px;font-size:14px}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,100px);align-items:center}
+aside figure{display:flex;align-items:center;justify-content:center;gap:4%;background:none}
+aside figure img{max-width:46%;max-height:68vh;object-fit:contain}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.four a{display:grid;gap:10px;text-decoration:none;font-size:15px}
+.four img{border:1px solid #ffe6b522}
+@media(max-width:760px){
+ aside,.four{grid-template-columns:1fr}
+ h1 em{display:block;white-space:nowrap}
+ body{font-size:15px}
+ aside figure img{max-height:52vh}
+ header,footer,.cap,nav{font-size:13px;gap:12px}
+ nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+ .four{gap:22px}
+}
+</style>
+<header><span>SKYLARK　/　05</span><a href="index.html">返回第五轮</a></header>
+<main>
+  <section>
+    <h1>一张唱片，<em>两种光。</em></h1>
+    <p>第四轮留下了金红黑胶和从中间揭开的自述。这一轮，把名字让回给周恩泽，把封套交给小雀惠。点击下面的标签，比较同一尺寸下的三次调整。</p>
+    <nav id="timeline" aria-label="夜曲迭代对比">
+      <button data-id="0">第四轮原稿</button><button data-id="1">第五轮初稿</button><button data-id="2" aria-pressed="true">第五轮修订稿</button>
+    </nav>
+    <figure><button class="hero-shot" id="switch" aria-label="切到下一张对照"><img id="stage" src="../docs/round5/nocturne.jpg" width="1440" height="900" alt="夜曲第五轮"></button></figure>
+    <div class="cap"><p id="note" aria-live="polite"></p><a href="nocturne.html">打开夜曲 ↗</a></div>
+  </section>
+  <section>
+   <aside>
+    <div>
+      <em>01　/　The two sleeves</em><h2>同一位站主</h2>
+      <p>夜曲的唱片稍微右移。左下角先读到姓名和在读专业，再看到配音、游戏、动画和虚拟人毕业设计之间的联系。手机上，唱片变大，姓名下方的文字变短。</p>
+      <p>浅色稿移除了信件和天空，用透明 CD 盒与黑胶做对照。封套打开自述，露出来的光盘直接播放音乐。两张封面共用四件作品和同一组自述。</p>
+      <p><a href="daylight.html">打开日光盘 ↗</a></p>
+    </div>
+    <figure><img loading="lazy" src="../docs/round5/nocturne-phone.jpg" alt="夜曲手机布局"><img loading="lazy" src="../docs/round5/daylight-phone.jpg" alt="日光盘手机布局"></figure>
+   </aside>
+  </section>
+  <section>
+    <em>02　/　Hui</em><h2>耳麦与挑染</h2>
+    <p>旧设的金发、蓝紫眼和怕雷的小秘密留了下来。四种新轮廓分别试了侧马尾、半扎发、短狼尾和长卷发。黑胶暂用 A。D 把耳机挂在颈间，给未来的口型与表情留出空间。发夹与分缝要等选定后再统一。</p>
+    <nav aria-label="惠的版本"><a href="casting.html">看神情 ↗</a><a href="casting.html#f">看全身 ↗</a><a href="casting.html#q">看 Q 版 ↗</a></nav>
+    <a href="casting.html"><img src="../docs/round5/casting.jpg" alt="小雀惠四款特写" loading="lazy"></a>
+  </section>
+  <section>
+    <em>03　/　Four inserts</em><h2>翻到作品里面</h2>
+    <p>四件作品各多了一张能切换内容的附图。点下面的图进入相应项目，打开图版下方的文字链接，就能自己比较。</p>
+    <div class="four">
+      <a href="nocturne.html#work/character/2"><img loading="lazy" src="../docs/round5/character.jpg" alt="虚拟人表情与声音时序对比">01　对照四组实验时序 ↗</a>
+      <a href="daylight.html#work/storm/2"><img loading="lazy" src="../docs/round5/storm.jpg" alt="脱口秀事件与五个人格的变化">02　比较四种回答 ↗</a>
+      <a href="nocturne.html#work/workbench/2"><img loading="lazy" src="../docs/round5/workbench.jpg" alt="追踪绘图参数">03　追踪绘图参数 ↗</a>
+      <a href="daylight.html#work/dialogue/2"><img loading="lazy" src="../docs/round5/dialogue.jpg" alt="论文台本改写示例">04　翻阅双人台本 ↗</a>
+    </div>
+  </section>
+</main>
+<footer><a href="../v4/history.html">第四轮与更早的手记</a><a href="../v4/theatre.html">回看封存的换场</a><a href="index.html">返回第五轮</a></footer>
+<script>
+const frames=[
+  ['../docs/round4/nocturne.jpg','上一轮用明亮的大写字贯穿画面。名字和封套争夺视线，左下信息相对细小。'],
+  ['../docs/round5/first.jpg','初稿把斜体字收进右上角，和唱片分得太开。惠的鞋尖压着封套下缘。'],
+  ['../docs/round5/nocturne.jpg','扩大艺术字的覆盖范围，减淡描边，让字沉到黑胶背后。封套留出底边，左下姓名再放大。']
+];
+let n=2;
+function choose(i){
+  n=i;
+  document.querySelector('#stage').src=frames[n][0];
+  document.querySelector('#stage').alt=document.querySelector('[data-id="'+n+'"]').textContent;
+  document.querySelector('#note').textContent=frames[n][1];
+  for(const b of document.querySelectorAll('#timeline button'))b.setAttribute('aria-pressed',String(n===+b.dataset.id));
+}
+document.querySelector('#switch').onclick=()=>choose((n+1)%3);
+for(const b of document.querySelectorAll('#timeline button'))b.onclick=()=>choose(+b.dataset.id);
+choose(n);
+</script>
+</html>

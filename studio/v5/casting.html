@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小雀惠 · 站宠选角</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--paper:#f8f4ed;--ink:#291e26;--red:#a83031;--faint:#75665e;--line:#37291e38;--serif:Fraunces,"Skylark Serif",serif}
+html,body{overflow:auto;height:auto;min-height:100%;background:var(--paper);color:var(--ink)}
+body{padding:0 4.8vw;max-width:1900px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button:hover,a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+header,footer,.row,.actions,.switch{display:flex;justify-content:space-between;align-items:center;gap:15px}
+header{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kicker{font:600 12px "Space Grotesk",sans-serif;letter-spacing:.18em}
+.kicker b{color:var(--red);margin-right:14px}
+main{margin:auto 0;width:100%}
+.row{align-items:end;padding:clamp(16px,3.7vh,54px) 0 clamp(18px,3vh,36px)}
+h1{font:610 clamp(42px,5.35vw,100px)/1.1 var(--serif);letter-spacing:.05em}
+h1 em{font:italic 420 .65em Fraunces;letter-spacing:-.055em;color:var(--red);margin-left:.35em}
+.row p{text-wrap:balance;margin:12px 0 0;color:#6a5d58;font-size:14px}
+.switch{white-space:nowrap;gap:clamp(18px,2.5vw,42px);font-size:15px;border-bottom:1px solid var(--line)}
+.switch button{position:relative;padding:10px 0}
+.switch [aria-pressed=true]{color:var(--red);font-weight:600}
+.switch [aria-pressed=true]::after{position:absolute;content:"";inset:auto 0 -1px;height:2px;background:currentColor}
+#cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.45vw,32px)}
+figure{--ink2:#953128;min-width:0}
+[data-key=b]{--ink2:#14568f}
+[data-key=c]{--ink2:#972449}
+[data-key=d]{--ink2:#984616}
+.poster{width:100%;position:relative;display:block;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--ink2) 8%,#fff),#fffaf4)}
+.poster img{display:block;width:100%;height:clamp(225px,min(42vh,29vw),600px);object-fit:cover;object-position:50% 32%;mix-blend-mode:multiply;transition:transform .55s cubic-bezier(.2,.72,.15,1)}
+#cast:not([data-view=p]) img{object-fit:contain;mix-blend-mode:normal;padding:3% 2%;height:clamp(285px,min(47vh,36vw),690px)}
+.poster::after{content:"＋";display:grid;place-items:center;position:absolute;bottom:0;right:0;font-size:22px;width:38px;height:38px;background:var(--ink2);color:#fff}
+@media(hover:hover){.poster:hover img{transform:scale(1.045)}}
+figcaption{padding-top:14px}
+figcaption h2{font:580 clamp(17px,1.55vw,30px) var(--serif);display:flex;align-items:baseline;gap:9px}
+figcaption h2 i{font:italic 500 1.28em Fraunces;color:var(--ink2)}
+figcaption p{font-size:13px;color:#695d58;margin-top:4px;line-height:1.7}
+.use{padding:8px 0;margin-top:4px;color:var(--ink2);border-bottom:1px solid var(--ink2);font-size:14px;font-weight:500}
+.use:hover{color:var(--ink)}
+footer{margin-top:clamp(25px,4vh,60px);padding:16px 0 23px;border-top:1px solid var(--line);font-size:13px}
+footer span:first-child{color:#594b45}
+footer span:last-child{font:italic 450 19px Fraunces;white-space:nowrap}
+dialog{border:0;padding:0;background:var(--paper);color:inherit;max-height:none;max-width:none;width:100vw;height:100dvh;margin:0}
+dialog::backdrop{background:#1b0e0e99}
+dialog[open]{display:flex;flex-direction:column;align-items:stretch;padding:0 4vw 3vh;overflow:auto}
+dialog header{flex:none}
+dialog header h2{font:570 clamp(20px,2.5vw,42px) var(--serif)}
+#spread{display:grid;grid-template-columns:1fr .74fr .78fr;align-items:stretch;gap:2vw;flex:1;min-height:240px;margin:2.2vh 0}
+#spread button{position:relative;min-width:0;cursor:zoom-in}
+#spread img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#spread button:first-child img{mix-blend-mode:multiply}
+#spread.zoom{display:block;min-height:0;overflow:auto;scrollbar-width:thin;text-align:center}
+#spread.zoom button{cursor:zoom-out;display:block;margin:auto;width:fit-content}
+#spread.zoom img{position:static;display:block;max-width:none;height:auto;width:auto;min-width:50vw}
+.actions{border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+.actions p{flex:1;max-width:46em}
+.actions button{flex:none;padding:9px 5px}
+#apply{color:var(--paper);background:var(--red);padding-inline:20px}
+@media(max-width:960px){
+  .row p{max-width:30em}
+  .row{align-items:center}
+  h1{font-size:42px}
+  footer span:last-child{display:none}
+  figcaption p{min-height:3.4em}
+}
+@media(max-width:760px){
+  .row{display:block;padding:21px 0 16px}.switch{margin-top:10px;justify-content:start;gap:32px;font-size:14px}
+  #cast{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .poster img{height:min(50vw,350px)}
+  #cast:not([data-view=p]) img{height:min(65vw,395px)}
+  figcaption{padding-top:6px}
+  figcaption p{font-size:12px}
+  .poster::after{width:29px;height:29px;font-size:18px}
+  .actions{flex-wrap:wrap;gap:6px}
+  .actions p{flex:1 0 100%;order:-1;font-size:13px}
+  .actions button{font-size:13px}
+  .kicker{font-size:10px;letter-spacing:.1em}
+  .kicker b{margin-right:6px}
+  header{padding:12px 0;font-size:13px}
+  .row p{font-size:13px}
+}
+@media(orientation:portrait) and (max-width:760px){
+  #spread{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+  #spread button:first-child{grid-column:1/-1}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #spread{min-height:120px}
+  .actions{flex-wrap:nowrap;padding-top:6px}
+  .actions p{display:none}
+  dialog header{padding:8px 0}
+}
+@media(prefers-reduced-motion:reduce){.poster img{transition:none}}
+</style>
+<body>
+<header><span class="kicker"><b>05 / HUI</b> CHARACTER STUDIES</span><a id="back" href="index.html">返回封面 ↗</a></header>
+<main>
+  <div class="row">
+    <div><h1>小雀惠<em>Hui</em></h1><p>她说自己不怕打雷。可一下雨，耳机里的歌就特别响。</p></div>
+    <div class="switch" role="group" aria-label="切换画稿">
+      <button data-view="p">神情特写</button><button data-view="f">全身立绘</button><button data-view="">Q 版</button>
+    </div>
+  </div>
+  <div id="cast" data-view="p"></div>
+</main>
+<footer><span>点图看三张对照，再点一次放大。发夹、挑染和左右分缝仍在试稿，尚未做 Live2D 拆件。</span><span>Hui &amp; Skylark · 01 — 04</span></footer>
+<dialog aria-labelledby="detail">
+  <header><button id="prev">← 上一款</button><h2 id="detail"></h2><button id="close">收起 ×</button></header>
+  <div id="spread"></div>
+  <div class="actions"><p></p><button id="next">下一款 →</button><button id="apply"></button></div>
+</dialog>
+<script>
+const data=[
+  ['a','试音室','莓粉挑染 · 高侧马尾 · 红耳麦','录音时抢着试第一句台词的惠。耳麦和挑染在小尺寸下也看得清，我会选这款做《夜曲》的封面。'],
+  ['b','课后社团','电蓝内层 · 半扎发 · 棒球外套','从原来的蓝色发梢里挑了一束，移到脸侧。配一件宽松的蓝夹克，像刚从实验室出来，喊你去打游戏。'],
+  ['c','唱片店','粉色发尾 · 短狼尾 · 格裙','耳机紧贴短发，嘴角带一点挑衅。她听出了左右声道的差别，偏要等你再听一遍才肯说。'],
+  ['d','放学以后','珊瑚内层 · 金色长卷发 · 针织衫','把耳机挂到领口，脸侧的发丝顺着肩膀散开。嘴角和下颌无遮挡，适合继续画 Live2D 的表情设定。']
+];
+const $=s=>document.querySelector(s), q=new URLSearchParams(location.search),embedded=window!==parent;
+const theme=q.get('theme')==='daylight'?'daylight':'nocturne', action='放进'+(theme==='daylight'?'日光盘':'夜曲')+' ↗';
+const params=new URLSearchParams();
+if(q.get('music')==='local')params.set('music','local');
+const toCover=key=>{params.set('hui',key);return 'index.html?'+params+'#'+theme};
+const image=(k,type)=>'assets/hui-'+k+type+'.webp';
+const title=i=>data[i][0].toUpperCase()+'　'+data[i][1];
+const back=$('#back'), box=$('dialog'), spread=$('#spread');
+back.href=toCover(/^[a-d]$/.test(q.get('hui'))?q.get('hui'):'a');
+function leave(){if(embedded)parent.postMessage({type:'skylark-close'},'*');else location.href=back.href}
+if(embedded){back.textContent='返回封面 ×';back.onclick=e=>{e.preventDefault();leave()}}
+function apply(k){if(embedded)parent.postMessage({type:'skylark-apply',key:k},'*');else location.href=toCover(k)}
+const cast=$('#cast');
+cast.innerHTML=data.map(([k,name,look])=>`<figure data-key="${k}">
+<button class="poster" aria-label="查看${name}的三张对照" aria-haspopup="dialog"><img alt="小雀惠 · ${name}" draggable="false"></button>
+<figcaption><h2><i>${k.toUpperCase()}</i>${name}</h2><p>${look}</p><button class="use">${action}</button></figcaption></figure>`).join('');
+function change(type){
+  cast.dataset.view=type;
+  for(const b of document.querySelectorAll('.switch button'))b.setAttribute('aria-pressed',String(b.dataset.view===type));
+  for(const f of cast.children)f.querySelector('img').src=image(f.dataset.key,type);
+}
+for(const b of document.querySelectorAll('.switch button'))b.onclick=()=>change(b.dataset.view);
+change(['q','f'].includes(location.hash.slice(1))?location.hash==='#f'?'f':'':'p');
+let current=0;
+function reset(){
+  spread.classList.remove('zoom');
+  for(const b of spread.children)b.hidden=false;
+  $('#close').textContent='收起 ×';
+}
+function display(index){
+  current=(index+data.length)%data.length;
+  const [k,name,,note]=data[current];
+  $('#detail').textContent=title(current);
+  $('.actions p').textContent=note;
+  $('#apply').textContent=action;
+  spread.replaceChildren();
+  for(const [mode,label] of [['p','神情'],['f','全身'],['','Q 版']]){
+    const b=document.createElement('button');
+    b.innerHTML='<img alt="'+name+' · '+label+'" src="'+image(k,mode)+'">';
+    b.onclick=()=>{
+      if(spread.classList.contains('zoom'))return reset();
+      for(const child of spread.children)child.hidden=child!==b;
+      spread.classList.add('zoom');
+      spread.scrollTo({left:Math.max(0,(spread.scrollWidth-spread.clientWidth)/2),top:0});
+      $('#close').textContent='缩小 −';
+    };
+    spread.append(b);
+  }
+  reset();
+  if(!box.open)box.showModal();
+}
+for(const [i,f] of Array.from(cast.children).entries()){
+  f.querySelector('.poster').onclick=()=>display(i);
+  f.querySelector('.use').onclick=()=>apply(f.dataset.key);
+}
+$('#apply').onclick=()=>apply(data[current][0]);
+$('#close').onclick=()=>spread.classList.contains('zoom')?reset():box.close();
+$('#prev').onclick=()=>display(current-1);
+$('#next').onclick=()=>display(current+1);
+box.addEventListener('cancel',e=>{if(spread.classList.contains('zoom')){e.preventDefault();reset()}});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!box.open&&e.key==='Escape'&&embedded){e.preventDefault();leave()}
+  if(box.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();display(current+(e.key==='ArrowRight'?1:-1))}
+});
+</script>
+</body>
+</html>

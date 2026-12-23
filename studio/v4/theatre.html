@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>换场 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body {
+      background-color: #090608;
+    }
+
+    main.hero {
+      --bg: #090608;
+      --ivory: #f7f1e6;
+      --ivory-soft: rgba(247, 241, 230, 0.84);
+      --ivory-muted: rgba(247, 241, 230, 0.56);
+      --gold: #e4ba70;
+      --gold-bright: #fbe2ab;
+      --gold-line: rgba(228, 186, 112, 0.3);
+      --crimson: #c92a2c;
+      --velvet: #24090d;
+      --mx: 0;
+      --my: 0;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ivory);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--bg);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(16px, 2.2vh, 28px) clamp(24px, 4.2vw, 64px) clamp(14px, 2vh, 26px);
+      box-sizing: border-box;
+    }
+
+    main.hero *,
+    main.hero *::before,
+    main.hero *::after {
+      box-sizing: border-box;
+    }
+
+    /* Full-bleed Scenic Cyclorama Stage */
+    main.hero .th-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    main.hero .th-backdrop {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center 42%;
+      opacity: 0;
+      transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -9px), 0) scale(1.07);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    main.hero .th-backdrop[data-scene="0"] {
+      background-image: url("assets/garden.webp");
+      background-position: center 44%;
+      filter: brightness(1.22) contrast(1.06) saturate(1.16);
+    }
+
+    main.hero .th-backdrop[data-scene="1"] {
+      background-image: url("assets/desk.webp");
+      background-position: center 46%;
+      filter: brightness(1.2) contrast(1.06) saturate(1.14);
+    }
+
+    main.hero .th-backdrop[data-scene="2"] {
+      background-image: url("../v1/assets/sky.png");
+      background-position: 84% 75%;
+      filter: brightness(0.98) contrast(1.08) saturate(1.08);
+    }
+
+    main.hero[data-act="0"] .th-backdrop[data-scene="0"],
+    main.hero[data-act="1"] .th-backdrop[data-scene="1"],
+    main.hero[data-act="2"] .th-backdrop[data-scene="2"] {
+      opacity: 1;
+      transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -9px), 0) scale(1.02);
+    }
+
+    /* Theatrical Lighting & Spotlight Wash (keeps center/upper scenery vivid and luminous) */
+    main.hero .th-light {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(52% 44% at 50% 14%, rgba(255, 232, 178, 0.22) 0%, rgba(255, 212, 138, 0.05) 54%, transparent 78%),
+        radial-gradient(64% 34% at 50% 100%, rgba(201, 42, 44, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(9, 6, 8, 0.48) 0%, rgba(9, 6, 8, 0) 18%, rgba(9, 6, 8, 0) 56%, rgba(10, 6, 9, 0.56) 76%, rgba(9, 5, 8, 0.92) 100%);
+      transition: background 0.6s ease;
+    }
+
+    main.hero[data-act="2"] .th-light {
+      background:
+        radial-gradient(54% 46% at 50% 16%, rgba(255, 234, 184, 0.24) 0%, rgba(228, 186, 112, 0.06) 52%, transparent 78%),
+        radial-gradient(64% 36% at 50% 100%, rgba(188, 38, 42, 0.26) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(10, 14, 28, 0.54) 0%, rgba(10, 14, 28, 0) 20%, rgba(9, 6, 8, 0) 50%, rgba(10, 8, 14, 0.62) 74%, rgba(9, 5, 8, 0.93) 100%);
+    }
+
+    /* Projected Cyclorama Gobo Typography */
+    main.hero .th-gobo {
+      position: absolute;
+      left: 50%;
+      top: 19%;
+      z-index: 2;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(54px, 12.2vw, 196px);
+      line-height: 0.85;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      color: rgba(255, 240, 206, 0.16);
+      -webkit-text-stroke: 1px rgba(255, 226, 164, 0.28);
+      text-shadow: 0 0 36px rgba(255, 214, 136, 0.22);
+      mix-blend-mode: screen;
+      transform: translate3d(calc(-50% + var(--mx) * 12px), calc(-50% + var(--my) * 7px), 0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Proscenium Velvet Side Wings */
+    main.hero .th-wing {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(22px, 3.8vw, 64px);
+      z-index: 3;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, rgba(96, 18, 26, 0.86) 0 10px, rgba(36, 7, 11, 0.95) 10px 22px, rgba(116, 22, 30, 0.82) 22px 30px);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.76);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .th-wing-l {
+      left: 0;
+      border-right: 1.5px solid rgba(232, 190, 118, 0.42);
+      transform: translateX(calc(var(--mx) * -4px));
+    }
+
+    main.hero .th-wing-r {
+      right: 0;
+      border-left: 1.5px solid rgba(232, 190, 118, 0.42);
+      transform: translateX(calc(var(--mx) * 4px));
+    }
+
+    /* Animated Curtain Wipe on Scene Change */
+    main.hero .th-curtain-l,
+    main.hero .th-curtain-r {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      z-index: 6;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(16, 4, 7, 0.96), rgba(54, 10, 16, 0.92) 72%, rgba(228, 186, 112, 0.24) 99%, rgba(228, 186, 112, 0.65) 100%);
+      transition: transform 0.36s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    main.hero .th-curtain-l {
+      left: 0;
+      transform: translateX(-102%);
+    }
+
+    main.hero .th-curtain-r {
+      right: 0;
+      background:
+        linear-gradient(270deg, rgba(16, 4, 7, 0.96), rgba(54, 10, 16, 0.92) 72%, rgba(228, 186, 112, 0.24) 99%, rgba(228, 186, 112, 0.65) 100%);
+      transform: translateX(102%);
+    }
+
+    main.hero.is-changing .th-curtain-l {
+      transform: translateX(-28%);
+    }
+
+    main.hero.is-changing .th-curtain-r {
+      transform: translateX(28%);
+    }
+
+    /* Delicate Proscenium Inner Hairline */
+    main.hero .th-frame {
+      position: absolute;
+      inset: clamp(10px, 1.5vh, 18px) clamp(26px, 4.6vw, 78px);
+      z-index: 4;
+      pointer-events: none;
+      border: 1px solid rgba(228, 186, 112, 0.16);
+    }
+
+    /* Top Proscenium Header */
+    main.hero .th-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 clamp(8px, 1.2vw, 22px);
+    }
+
+    main.hero .th-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    main.hero .th-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(228, 186, 112, 0.7);
+      flex: 0 0 auto;
+    }
+
+    main.hero .th-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(11.5px, 0.9vw, 13px);
+      letter-spacing: 0.26em;
+      color: var(--ivory);
+    }
+
+    main.hero .th-act-pill {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gold-bright);
+      padding-left: 12px;
+      border-left: 1px solid var(--gold-line);
+      white-space: nowrap;
+    }
+
+    main.hero .th-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 28px);
+    }
+
+    main.hero .th-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 7px 4px;
+      color: var(--ivory-soft);
+      font-family: "Skylark Sans", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transition: color 0.24s ease;
+    }
+
+    main.hero .th-nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .th-nav-btn:hover,
+    main.hero .th-nav-btn:focus-visible {
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    main.hero .th-nav-btn:hover::after,
+    main.hero .th-nav-btn:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    main.hero .th-sound-btn {
+      padding: 6px 14px;
+      border: 1px solid rgba(228, 186, 112, 0.36);
+      background: rgba(14, 9, 12, 0.64);
+      backdrop-filter: blur(6px);
+    }
+
+    main.hero .th-sound-btn::after {
+      display: none;
+    }
+
+    main.hero .th-sound-btn[aria-pressed="true"] {
+      border-color: var(--crimson);
+      background: rgba(201, 42, 44, 0.22);
+      color: var(--gold-bright);
+    }
+
+    main.hero .th-sound-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      transition: background-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    main.hero .th-sound-btn[aria-pressed="true"] .th-sound-dot {
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+    }
+
+    /* Center Open Stage & Centered Theatrical Identity / Subtitle */
+    main.hero .th-center {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 0 clamp(12px, 3vw, 40px) clamp(14px, 2.4vh, 30px);
+      min-height: 0;
+    }
+
+    main.hero .th-cue-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: clamp(6px, 1vh, 12px);
+    }
+
+    main.hero .th-rule {
+      width: clamp(20px, 3vw, 40px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    main.hero .th-rule-r {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    main.hero .th-act-label {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: clamp(13px, 1.1vw, 16px);
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+
+    main.hero .th-title-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    main.hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(44px, 5.8vw, 86px);
+      line-height: 1.02;
+      letter-spacing: 0.1em;
+      color: var(--ivory);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    main.hero .th-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(18px, 1.8vw, 27px);
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+    }
+
+    main.hero .th-edu {
+      margin: clamp(6px, 0.9vh, 10px) 0 0;
+      font-size: clamp(11.5px, 0.88vw, 13px);
+      letter-spacing: 0.1em;
+      color: var(--ivory-muted);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Cinema / Stage Surtitle Strip */
+    main.hero .th-subtitle {
+      margin-top: clamp(12px, 1.8vh, 22px);
+      max-width: min(680px, 88vw);
+      padding: clamp(10px, 1.3vh, 14px) clamp(18px, 2.4vw, 30px);
+      background: rgba(11, 7, 10, 0.74);
+      border-top: 1px solid rgba(228, 186, 112, 0.42);
+      border-bottom: 1px solid rgba(228, 186, 112, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    main.hero .th-sub-text {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 400;
+      font-size: clamp(14px, 1.25vw, 18px);
+      line-height: 1.65;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      text-wrap: pretty;
+      transition: opacity 0.26s ease;
+    }
+
+    main.hero.is-changing .th-sub-text {
+      opacity: 0;
+    }
+
+    /* Lower Stage Apron: 3-Act Switcher + Direct Chapter Jump + Bio CTA */
+    main.hero .th-apron {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: clamp(10px, 1.4vh, 16px) clamp(8px, 1.2vw, 22px) 0;
+      border-top: 1px solid rgba(228, 186, 112, 0.2);
+    }
+
+    main.hero .th-acts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.4vw, 18px);
+      max-width: 660px;
+    }
+
+    main.hero .th-act-slot {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 2px solid rgba(247, 241, 230, 0.14);
+      transition: border-color 0.28s ease, background-color 0.28s ease;
+    }
+
+    main.hero .th-act-slot.is-active {
+      border-bottom-color: var(--crimson);
+      background: linear-gradient(180deg, rgba(228, 186, 112, 0.08) 0%, rgba(201, 42, 44, 0.12) 100%);
+    }
+
+    main.hero .th-act-switch {
+      appearance: none;
+      flex: 1;
+      background: transparent;
+      border: 0;
+      padding: 8px 6px 8px 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ivory-soft);
+      transition: color 0.24s ease;
+    }
+
+    main.hero .th-act-switch:hover,
+    main.hero .th-act-switch:focus-visible {
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    main.hero .th-act-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      opacity: 0.72;
+    }
+
+    main.hero .th-act-slot.is-active .th-act-num {
+      color: #f36264;
+      opacity: 1;
+    }
+
+    main.hero .th-act-name {
+      font-size: clamp(12px, 0.95vw, 13.5px);
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    main.hero .th-act-slot.is-active .th-act-name {
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    main.hero .th-chap-go {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0 8px;
+      color: var(--gold);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    main.hero .th-chap-go:hover,
+    main.hero .th-chap-go:focus-visible {
+      opacity: 1;
+      color: var(--crimson);
+      transform: translate(2px, -2px);
+      outline: none;
+    }
+
+    main.hero .th-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    main.hero .th-cta {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: clamp(10px, 1.35vh, 13px) clamp(18px, 2vw, 26px);
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold) 0%, #cf9a48 100%);
+      color: #10090b;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(13px, 1vw, 15px);
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.26s ease, box-shadow 0.28s ease;
+    }
+
+    main.hero .th-cta:hover,
+    main.hero .th-cta:focus-visible {
+      background: linear-gradient(135deg, #d63032 0%, #9b1c20 100%);
+      border-color: #f46666;
+      color: var(--ivory);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(201, 42, 44, 0.34);
+      outline: none;
+    }
+
+    /* 1366x722 Compact Laptop */
+    @media (max-height: 760px) and (min-width: 961px) {
+      main.hero {
+        padding: 14px clamp(20px, 3.6vw, 48px) 12px;
+      }
+      main.hero .th-gobo {
+        top: 23%;
+        font-size: clamp(50px, 11vw, 156px);
+      }
+      main.hero h1 {
+        font-size: clamp(40px, 5vw, 66px);
+      }
+      main.hero .th-center {
+        padding-bottom: 12px;
+      }
+      main.hero .th-subtitle {
+        margin-top: 10px;
+        padding: 9px 20px;
+      }
+      main.hero .th-sub-text {
+        font-size: 14.5px;
+      }
+    }
+
+    /* 768x1024 Tablet Portrait */
+    @media (max-width: 960px) and (orientation: portrait) {
+      main.hero {
+        padding: 18px 24px 16px;
+      }
+      main.hero .th-wing {
+        width: 18px;
+      }
+      main.hero .th-frame {
+        inset: 10px 20px;
+      }
+      main.hero .th-gobo {
+        top: 24%;
+        font-size: 13vw;
+      }
+      main.hero .th-apron {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 12px;
+      }
+      main.hero .th-acts {
+        grid-column: 1;
+        grid-row: 1;
+        max-width: none;
+      }
+      main.hero .th-actions {
+        grid-column: 1;
+        grid-row: 2;
+        justify-content: center;
+      }
+    }
+
+    /* 390x798 Mobile Portrait */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 12px 14px 12px;
+      }
+      main.hero .th-wing {
+        width: 8px;
+      }
+      main.hero .th-frame {
+        inset: 8px 10px;
+      }
+      main.hero .th-top {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 4px;
+      }
+      main.hero .th-act-pill {
+        display: none;
+      }
+      main.hero .th-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      main.hero .th-nav-btn {
+        font-size: 12px;
+        padding: 4px 2px;
+      }
+      main.hero .th-sound-btn {
+        padding: 4px 10px;
+      }
+      main.hero .th-gobo {
+        top: 22%;
+        font-size: 14vw;
+      }
+      main.hero .th-center {
+        padding: 0 6px 12px;
+      }
+      main.hero h1 {
+        font-size: 40px;
+      }
+      main.hero .th-latin {
+        font-size: 16px;
+      }
+      main.hero .th-edu {
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+      main.hero .th-subtitle {
+        margin-top: 10px;
+        padding: 9px 12px;
+        max-width: 100%;
+      }
+      main.hero .th-sub-text {
+        font-size: 13px;
+        line-height: 1.56;
+      }
+      main.hero .th-apron {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        padding: 10px 4px 0;
+      }
+      main.hero .th-acts {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 6px;
+      }
+      main.hero .th-act-switch {
+        padding: 6px 4px;
+      }
+      main.hero .th-act-num {
+        font-size: 9.5px;
+      }
+      main.hero .th-act-name {
+        font-size: 11px;
+        letter-spacing: 0.03em;
+      }
+      main.hero .th-chap-go {
+        padding: 0 4px;
+        font-size: 11px;
+      }
+      main.hero .th-actions {
+        grid-column: 1;
+        grid-row: 2;
+        justify-content: center;
+      }
+      main.hero .th-cta {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 18px;
+        font-size: 13.5px;
+      }
+    }
+
+    /* 320x530 Small Mobile Portrait */
+    @media (max-width: 360px) and (orientation: portrait), (max-height: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 8px 10px 8px;
+      }
+      main.hero .th-cue-line {
+        margin-bottom: 4px;
+      }
+      main.hero h1 {
+        font-size: 32px;
+      }
+      main.hero .th-edu {
+        font-size: 10px;
+      }
+      main.hero .th-subtitle {
+        margin-top: 7px;
+        padding: 7px 10px;
+      }
+      main.hero .th-sub-text {
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      main.hero .th-act-name {
+        font-size: 10px;
+      }
+      main.hero .th-cta {
+        padding: 8px 14px;
+        font-size: 12.5px;
+      }
+    }
+
+    /* 568x286 Short Landscape */
+    @media (orientation: landscape) and (max-height: 440px) {
+      main.hero {
+        padding: 8px 16px 8px;
+      }
+      main.hero .th-wing,
+      main.hero .th-act-pill,
+      main.hero .th-cue-line,
+      main.hero .th-edu {
+        display: none;
+      }
+      main.hero .th-frame {
+        inset: 4px 8px;
+      }
+      main.hero .th-gobo {
+        top: 26%;
+        font-size: 11vw;
+      }
+      main.hero .th-center {
+        padding: 0 8px 6px;
+      }
+      main.hero h1 {
+        font-size: 28px;
+      }
+      main.hero .th-latin {
+        font-size: 14px;
+      }
+      main.hero .th-subtitle {
+        margin-top: 6px;
+        padding: 5px 12px;
+      }
+      main.hero .th-sub-text {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      main.hero .th-apron {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto;
+        padding: 6px 4px 0;
+        gap: 10px;
+      }
+      main.hero .th-acts {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 6px;
+      }
+      main.hero .th-act-switch {
+        padding: 4px;
+      }
+      main.hero .th-act-name {
+        font-size: 11px;
+      }
+      main.hero .th-actions {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      main.hero .th-cta {
+        padding: 6px 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main.hero .th-backdrop,
+      main.hero .th-gobo,
+      main.hero .th-wing,
+      main.hero .th-curtain-l,
+      main.hero .th-curtain-r {
+        transition: none;
+      }
+    }
+    main.hero .th-light::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,#090d1bb0,transparent 18%,transparent 50%,#0809139e 73%,transparent 96%);
+    }
+    main.hero .th-edu{color:#fff5df;opacity:1;text-shadow:0 1px 4px #030713}
+    main.hero .th-nav-btn{text-shadow:0 1px 5px #000}
+    @media(max-width:600px){
+      main.hero .th-light::after{background:linear-gradient(180deg,#090d1bb0,transparent 22%,transparent 42%,#070615ba 69%,#0b050934)}
+    }
+    /* The third act lets one line sound two ways. */
+    .th-lines {
+      position:absolute;left:50%;top:40%;z-index:3;
+      transform:translate(-50%,-50%) rotate(-6deg);
+      display:flex;gap:.8em;white-space:nowrap;
+      font:540 min(6vw,8dvh)/1.36 "Skylark Serif",serif;
+      color:#fff8e8;text-shadow:0 3px 20px #001e52a8;
+    }
+    .th-lines span{opacity:0;transform:translateY(.42em);transition:opacity .24s,transform .45s}
+    .th-lines em{color:var(--gold-bright);font-style:normal}
+    .th-lines span:last-child{position:relative;top:.9em}
+    [data-act="2"] .th-lines span{opacity:1;transform:none;transition-duration:.85s}
+    [data-act="2"] .th-lines span:last-child{transition-delay:.55s}
+    @media(orientation:portrait) and (min-height:630px){
+      .th-lines{flex-direction:column;gap:.12em;font-size:min(10vw,6dvh);top:39%}
+      .th-lines span:first-child{margin-left:-24%}
+      .th-lines span:last-child{top:0;left:24%}
+    }
+    @media(max-height:630px){
+      .th-lines{top:36%;font-size:min(7vw,6.2dvh)}
+    }
+    @media(max-height:440px),(prefers-reduced-motion:reduce){
+      main.hero .th-lines span{transition:none}
+    }
+    @media(max-height:440px){.th-lines{display:none}}
+  </style>
+</head>
+<body data-design="theatre" data-tone="stage">
+  <main class="hero" data-act="0">
+    <div class="th-stage" aria-hidden="true">
+      <div class="th-backdrop" data-scene="0"></div>
+      <div class="th-backdrop" data-scene="1"></div>
+      <div class="th-backdrop" data-scene="2"></div>
+      <div class="th-light"></div>
+      <div class="th-gobo">ZNZSKYLARK</div>
+      <div class="th-lines"><span>你来了<em>？</em></span><span>你来了<em>。</em></span></div>
+      <div class="th-wing th-wing-l"></div>
+      <div class="th-wing th-wing-r"></div>
+      <div class="th-curtain-l"></div>
+      <div class="th-curtain-r"></div>
+      <div class="th-frame"></div>
+    </div>
+
+    <header class="th-top">
+      <div class="th-brand">
+        <span class="th-diamond" aria-hidden="true"></span>
+        <span class="th-handle">ZNZSKYLARK</span>
+        <span class="th-act-pill" id="thActPill">ACT 01 / 03</span>
+      </div>
+      <nav class="th-nav" aria-label="主导航">
+        <button type="button" class="th-nav-btn" data-go="work">作品</button>
+        <button type="button" class="th-nav-btn" data-go="sound">听歌</button>
+        <button type="button" class="th-nav-btn th-sound-btn" data-sound data-on="暂停配乐" data-off="播放配乐" aria-pressed="false">
+          <span class="th-sound-dot" aria-hidden="true"></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="th-center" aria-label="舞台人物介绍">
+      <div class="th-cue-line">
+        <span class="th-rule" aria-hidden="true"></span>
+        <span class="th-act-label" id="thActLabel">Act I · 日常里的我</span>
+        <span class="th-rule th-rule-r" aria-hidden="true"></span>
+      </div>
+
+      <div class="th-title-row">
+        <h1>周恩泽</h1>
+        <span class="th-latin">Enze Zhou</span>
+      </div>
+
+      <p class="th-edu">西交利物浦大学本科 · 杜克大学电子与计算机工程硕士在读 · 机器学习与人工智能</p>
+
+      <div class="th-subtitle" aria-live="polite">
+        <p class="th-sub-text" id="thSubText">我喜欢看动画、打游戏。有时候，一句台词比整段剧情还难忘。</p>
+      </div>
+    </section>
+
+    <footer class="th-apron">
+      <div class="th-acts" role="tablist" aria-label="三幕换场">
+        <div class="th-act-slot is-active" data-slot="0">
+          <button type="button" class="th-act-switch" data-act-btn="0" role="tab" aria-selected="true">
+            <span class="th-act-num">ACT 01</span>
+            <span class="th-act-name">日常里的我</span>
+          </button>
+          <button type="button" class="th-chap-go" data-chapter="0" title="直达《日常里的我》" aria-label="直达日常里的我">↗</button>
+        </div>
+
+        <div class="th-act-slot" data-slot="1">
+          <button type="button" class="th-act-switch" data-act-btn="1" role="tab" aria-selected="false">
+            <span class="th-act-num">ACT 02</span>
+            <span class="th-act-name">学习与实习</span>
+          </button>
+          <button type="button" class="th-chap-go" data-chapter="1" title="直达《学习与实习》" aria-label="直达学习与实习">↗</button>
+        </div>
+
+        <div class="th-act-slot" data-slot="2">
+          <button type="button" class="th-act-switch" data-act-btn="2" role="tab" aria-selected="false">
+            <span class="th-act-num">ACT 03</span>
+            <span class="th-act-name">配音和表演</span>
+          </button>
+          <button type="button" class="th-chap-go" data-chapter="2" title="直达《配音和表演》" aria-label="直达配音和表演">↗</button>
+        </div>
+      </div>
+
+      <div class="th-actions">
+        <button type="button" class="th-cta" data-go="bio">
+          <span>拉开大幕 · 读自述</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+  <script src="audio.js"></script>
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      var hero = document.querySelector('main.hero');
+      if (!hero) return;
+
+      var acts = [
+        {
+          pill: 'ACT 01 / 03',
+          label: 'Act I · 日常里的我',
+          line: '我喜欢看动画、打游戏。有时候，一句台词比整段剧情还难忘。'
+        },
+        {
+          pill: 'ACT 02 / 03',
+          label: 'Act II · 学习与实习',
+          line: '在苏州实习时，我试过把一堂课拆开，让学生从一个知识点跳回老师讲它的那几分钟。'
+        },
+        {
+          pill: 'ACT 03 / 03',
+          label: 'Act III · 配音和表演',
+          line: '试着把「你来了」读两遍。第一次是意外，第二次是终于等到了。'
+        }
+      ];
+
+      var current = 0;
+      var timer = null;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pillEl = document.getElementById('thActPill');
+      var labelEl = document.getElementById('thActLabel');
+      var subEl = document.getElementById('thSubText');
+      var slots = hero.querySelectorAll('.th-act-slot');
+      var btns = hero.querySelectorAll('[data-act-btn]');
+
+      function switchAct(idx) {
+        if (idx === current || idx < 0 || idx >= acts.length) return;
+        current = idx;
+        slots.forEach(function (slot, i) {
+          slot.classList.toggle('is-active', i === idx);
+        });
+        btns.forEach(function (btn, i) {
+          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        if (reduced) {
+          hero.setAttribute('data-act', String(idx));
+          if (pillEl) pillEl.textContent = acts[idx].pill;
+          if (labelEl) labelEl.textContent = acts[idx].label;
+          if (subEl) subEl.textContent = acts[idx].line;
+          return;
+        }
+        clearTimeout(timer);
+        hero.classList.add('is-changing');
+        timer = setTimeout(function () {
+          hero.setAttribute('data-act', String(idx));
+          if (pillEl) pillEl.textContent = acts[idx].pill;
+          if (labelEl) labelEl.textContent = acts[idx].label;
+          if (subEl) subEl.textContent = acts[idx].line;
+          setTimeout(function () {
+            hero.classList.remove('is-changing');
+          }, 120);
+        }, 240);
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchAct(Number(btn.getAttribute('data-act-btn')));
+        });
+      });
+
+      if (!reduced) {
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          var mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          var my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          hero.style.setProperty('--mx', mx.toFixed(3));
+          hero.style.setProperty('--my', my.toFixed(3));
+        }, { passive: true });
+        hero.addEventListener('pointerleave', function () {
+          hero.style.setProperty('--mx', '0');
+          hero.style.setProperty('--my', '0');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

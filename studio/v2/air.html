@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>声场 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body {
+      background-color: #070709;
+    }
+
+    .hero {
+      --obsidian: #070709;
+      --obsidian-soft: #100d10;
+      --ivory: #f5efe4;
+      --ivory-soft: rgba(245, 239, 228, 0.78);
+      --ivory-muted: rgba(245, 239, 228, 0.46);
+      --gold: #e6be73;
+      --gold-bright: #f5d896;
+      --gold-dim: rgba(230, 190, 115, 0.26);
+      --crimson: #d62b2b;
+      --crimson-glow: rgba(214, 43, 43, 0.28);
+      --mx: 0;
+      --my: 0;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ivory);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(42% 54% at 50% 48%, rgba(214, 43, 43, 0.16) 0%, rgba(120, 18, 22, 0.06) 46%, rgba(7, 7, 9, 0) 76%),
+        radial-gradient(36% 42% at 52% 40%, rgba(230, 190, 115, 0.12) 0%, rgba(230, 190, 115, 0) 68%),
+        radial-gradient(88% 82% at 50% 50%, rgba(20, 14, 16, 0.28) 0%, rgba(5, 5, 7, 0.94) 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(20px, 2.8vh, 34px) clamp(24px, 4.2vw, 64px) clamp(18px, 2.5vh, 30px);
+      box-sizing: border-box;
+    }
+
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+      box-sizing: border-box;
+    }
+
+    /* Subtle studio spotlight & architectural framing hairlines */
+    .hero .air-atmos {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(7, 7, 9, 0.65) 0%, rgba(7, 7, 9, 0) 20%, rgba(7, 7, 9, 0) 78%, rgba(7, 7, 9, 0.78) 100%);
+    }
+
+    /* Colossal ZNZSKYLARK Interlaced Typography — Back Layer */
+    .hero .air-giant {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * -16px),
+        calc(-50% + var(--my) * -10px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero .air-giant-word {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(72px, 14.6vw, 236px);
+      line-height: 0.84;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      background: linear-gradient(
+        180deg,
+        rgba(245, 216, 150, 0.28) 0%,
+        rgba(230, 190, 115, 0.15) 48%,
+        rgba(214, 43, 43, 0.2) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero .air-giant-sub {
+      margin-top: clamp(4px, 0.8vh, 10px);
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(32px, 6.2vw, 96px);
+      line-height: 0.9;
+      letter-spacing: 0.18em;
+      color: rgba(230, 190, 115, 0.07);
+      white-space: nowrap;
+    }
+
+    /* 3D Vintage Microphone Canvas — Center, ~84% height, 1:1 square */
+    .hero .air-art {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(85dvh, 72vw);
+      height: min(85dvh, 72vw);
+      aspect-ratio: 1 / 1;
+      z-index: 2;
+      pointer-events: none;
+      transform: translate3d(
+        calc(-50% + var(--mx) * 6px),
+        calc(-49% + var(--my) * 6px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero #art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    /* Colossal ZNZSKYLARK Interlaced Wireframe — Front Layer (masked around mic core) */
+    .hero .air-giant-front {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * 10px),
+        calc(-50% + var(--my) * 7px),
+        0
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-mask-image: radial-gradient(ellipse 24% 48% at 50% 50%, transparent 0%, transparent 62%, rgba(0, 0, 0, 0.85) 100%);
+      mask-image: radial-gradient(ellipse 24% 48% at 50% 50%, transparent 0%, transparent 62%, rgba(0, 0, 0, 0.85) 100%);
+    }
+
+    .hero .air-giant-front .air-giant-word {
+      background: none;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(230, 190, 115, 0.28);
+    }
+
+    .hero .air-giant-front .air-giant-sub {
+      opacity: 0;
+    }
+
+    /* Top Bar */
+    .hero .air-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero .air-tally {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .hero .air-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px var(--crimson), 0 0 24px rgba(214, 43, 43, 0.55);
+      flex: 0 0 auto;
+      animation: airPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes airPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    .hero .air-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(12px, 0.92vw, 13.5px);
+      letter-spacing: 0.26em;
+      color: var(--ivory);
+    }
+
+    .hero .air-tag {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ivory-muted);
+      padding-left: 12px;
+      border-left: 1px solid var(--gold-dim);
+      white-space: nowrap;
+    }
+
+    .hero .air-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 30px);
+    }
+
+    .hero .air-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 8px 4px;
+      color: var(--ivory-soft);
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.25s ease;
+    }
+
+    .hero .air-nav-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero .air-nav-btn:hover,
+    .hero .air-nav-btn:focus-visible {
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    .hero .air-nav-btn:hover::before,
+    .hero .air-nav-btn:focus-visible::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .hero .air-nav-btn:focus-visible {
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .hero .air-sound-btn {
+      padding: 7px 14px;
+      border: 1px solid rgba(230, 190, 115, 0.3);
+      background: rgba(16, 13, 16, 0.62);
+      color: var(--ivory);
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .hero .air-sound-btn::before {
+      display: none;
+    }
+
+    .hero .air-sound-btn:hover,
+    .hero .air-sound-btn:focus-visible {
+      border-color: var(--gold);
+      background: rgba(230, 190, 115, 0.1);
+      color: var(--gold-bright);
+    }
+
+    .hero .air-vu {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .hero .air-vu i {
+      display: block;
+      width: 2px;
+      background: var(--crimson);
+    }
+
+    .hero .air-vu i:nth-child(1) { height: 4px; background: var(--gold); }
+    .hero .air-vu i:nth-child(2) { height: 9px; background: var(--gold-bright); }
+    .hero .air-vu i:nth-child(3) { height: 6px; background: var(--crimson); }
+
+    .hero .air-sound-btn[aria-pressed="true"] {
+      border-color: var(--crimson);
+      background: rgba(214, 43, 43, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .hero .air-sound-btn[aria-pressed="true"] .air-vu i:nth-child(1) {
+      animation: airVu 0.7s ease-in-out infinite alternate;
+    }
+    .hero .air-sound-btn[aria-pressed="true"] .air-vu i:nth-child(2) {
+      animation: airVu 0.56s ease-in-out 0.14s infinite alternate;
+    }
+    .hero .air-sound-btn[aria-pressed="true"] .air-vu i:nth-child(3) {
+      animation: airVu 0.64s ease-in-out 0.26s infinite alternate;
+    }
+
+    @keyframes airVu {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    /* Main Stage — Asymmetric Framing Around Central Microphone */
+    .hero .air-stage {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 34%) 1fr minmax(0, 29%);
+      align-items: end;
+      padding-bottom: clamp(12px, 2.4vh, 28px);
+      min-height: 0;
+    }
+
+    /* Left Identity Block */
+    .hero .air-identity {
+      grid-column: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(10px, 1.6vh, 18px);
+    }
+
+    .hero .air-latin-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero .air-crimson-mark {
+      width: 22px;
+      height: 2px;
+      background: var(--crimson);
+    }
+
+    .hero .air-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(18px, 1.75vw, 26px);
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(50px, 6.2vw, 96px);
+      line-height: 1.0;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    .hero .air-edu {
+      margin: 0;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(12px, 0.9vw, 13.5px);
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+    }
+
+    .hero .air-voice {
+      margin: 0;
+      max-width: 28em;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 300;
+      font-size: clamp(13px, 0.98vw, 15px);
+      line-height: 1.78;
+      letter-spacing: 0.02em;
+      color: var(--ivory-soft);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Right Works Ledger + Reveal Bio CTA */
+    .hero .air-right {
+      grid-column: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: clamp(16px, 2.6vh, 28px);
+      text-align: right;
+    }
+
+    .hero .air-works {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 290px;
+      border-top: 1px solid rgba(230, 190, 115, 0.22);
+    }
+
+    .hero .air-works li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(245, 239, 228, 0.09);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      color: var(--ivory-soft);
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero .air-works li:hover,
+    .hero .air-works li:focus-visible {
+      border-bottom-color: var(--gold);
+      transform: translateX(-4px);
+      outline: none;
+    }
+
+    .hero .air-works .idx {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--crimson);
+      transition: color 0.25s ease;
+    }
+
+    .hero .air-works .name {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      color: var(--ivory);
+      transition: color 0.25s ease;
+    }
+
+    .hero .air-works li:hover .name,
+    .hero .air-works li:focus-visible .name {
+      color: var(--gold-bright);
+    }
+
+    /* Bespoke Gold & Crimson Studio Reveal Button */
+    .hero .air-cta {
+      appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 26px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold) 0%, #d4a14d 100%);
+      color: #0b090a;
+      font-family: "Skylark Serif", serif;
+      font-weight: 700;
+      font-size: clamp(14px, 1vw, 15.5px);
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease;
+    }
+
+    .hero .air-cta-mark {
+      display: inline-flex;
+      align-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero .air-cta:hover,
+    .hero .air-cta:focus-visible {
+      background: linear-gradient(135deg, #df3434 0%, #b51f24 100%);
+      border-color: #f05252;
+      color: var(--ivory);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(214, 43, 43, 0.34);
+      outline: none;
+    }
+
+    .hero .air-cta:hover .air-cta-mark,
+    .hero .air-cta:focus-visible .air-cta-mark {
+      transform: translateX(4px);
+    }
+
+    /* Bottom Footer & Gesture Cue */
+    .hero .air-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(230, 190, 115, 0.12);
+    }
+
+    .hero .air-meta {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--ivory-muted);
+    }
+
+    .hero .air-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+
+    .hero .air-cue-chev {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-top: 1.2px solid var(--crimson);
+      border-left: 1.2px solid var(--crimson);
+      transform: rotate(45deg) translateY(2px);
+      animation: airLift 2.2s ease-in-out infinite;
+    }
+
+    @keyframes airLift {
+      0%, 100% { transform: rotate(45deg) translate(2px, 2px); opacity: 0.5; }
+      50% { transform: rotate(45deg) translate(-2px, -2px); opacity: 1; }
+    }
+
+    /* 1280x720 Compact Laptop */
+    @media (max-height: 760px) and (min-width: 1024px) {
+      .hero {
+        padding: 18px clamp(24px, 3.8vw, 52px) 16px;
+      }
+      .hero .air-art {
+        width: min(82dvh, 66vw);
+        height: min(82dvh, 66vw);
+      }
+      .hero h1 {
+        font-size: clamp(46px, 5.4vw, 76px);
+      }
+      .hero .air-identity {
+        gap: 10px;
+      }
+      .hero .air-voice {
+        line-height: 1.66;
+      }
+      .hero .air-works li {
+        padding: 7px 0;
+      }
+    }
+
+    /* 768x1024 Tablet Portrait */
+    @media (max-width: 960px) and (orientation: portrait) {
+      .hero {
+        padding: 22px 30px 22px;
+      }
+
+      .hero .air-giant,
+      .hero .air-giant-front {
+        top: 35%;
+      }
+
+      .hero .air-giant-word {
+        font-size: 17vw;
+      }
+
+      .hero .air-art {
+        top: 36%;
+        width: min(54dvh, 84vw);
+        height: min(54dvh, 84vw);
+      }
+
+      .hero .air-stage {
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: end;
+        padding-bottom: 14px;
+      }
+
+      .hero .air-identity {
+        grid-column: 1;
+      }
+
+      .hero .air-right {
+        grid-column: 2;
+      }
+    }
+
+    /* 390x844 Mobile Portrait */
+    @media (max-width: 600px) and (orientation: portrait) {
+      .hero {
+        padding: 16px 20px 16px;
+      }
+
+      .hero .air-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .hero .air-tag {
+        display: none;
+      }
+
+      .hero .air-handle {
+        font-size: 11.5px;
+        letter-spacing: 0.22em;
+      }
+
+      .hero .air-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .hero .air-nav-btn {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        padding: 5px 2px;
+      }
+
+      .hero .air-sound-btn {
+        padding: 5px 10px;
+      }
+
+      .hero .air-giant,
+      .hero .air-giant-front {
+        top: 34%;
+      }
+
+      .hero .air-giant-word {
+        font-size: 16.35vw;
+      }
+
+      .hero .air-giant-sub {
+        display: none;
+      }
+
+      .hero .air-art {
+        top: 34%;
+        width: min(44dvh, 92vw);
+        height: min(44dvh, 92vw);
+      }
+
+      .hero .air-stage {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-content: end;
+        padding-bottom: 8px;
+      }
+
+      .hero .air-identity {
+        grid-column: 1;
+        gap: 7px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 12.2vw, 54px);
+      }
+
+      .hero .air-latin {
+        font-size: 17px;
+      }
+
+      .hero .air-edu {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
+      .hero .air-voice {
+        font-size: 13px;
+        line-height: 1.62;
+        text-wrap: pretty;
+      }
+
+      .hero .air-right {
+        grid-column: 1;
+        align-items: stretch;
+        text-align: left;
+        gap: 12px;
+      }
+
+      .hero .air-works {
+        display: block;
+        max-width: none;
+      }
+
+      .hero .air-works li {
+        padding: 6px 0;
+        font-size: 12px;
+      }
+
+      .hero .air-cta {
+        align-self: flex-start;
+        padding: 11px 22px;
+        font-size: 13.5px;
+      }
+
+      .hero .air-meta {
+        display: none;
+      }
+
+      .hero .air-foot {
+        justify-content: center;
+      }
+    }
+
+    /* Short phones, including embedded previews */
+    @media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) {
+      .hero {
+        padding: 12px 14px 10px;
+      }
+
+      .hero .air-art {
+        top: 33%;
+        width: min(35dvh, 76vw);
+        height: min(35dvh, 76vw);
+      }
+
+      .hero .air-giant,
+      .hero .air-giant-front {
+        top: 33%;
+      }
+
+      .hero .air-identity {
+        gap: 5px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero .air-edu {
+        font-size: 10px;
+        letter-spacing: 0.01em;
+      }
+
+      .hero .air-voice {
+        font-size: 11.5px;
+        line-height: 1.48;
+      }
+
+      .hero .air-works {
+        display: none;
+      }
+
+      .hero .air-cta {
+        padding: 9px 18px;
+        font-size: 12.5px;
+      }
+
+      .hero .air-foot {
+        padding-top: 6px;
+      }
+
+      .hero .air-cue {
+        font-size: 11px;
+      }
+    }
+
+    /* 844x390 Mobile Landscape */
+    @media (max-height: 460px) and (orientation: landscape) {
+      .hero {
+        padding: 10px 24px 10px;
+      }
+
+      .hero .air-tag,
+      .hero .air-works,
+      .hero .air-meta,
+      .hero .air-giant-sub {
+        display: none;
+      }
+
+      .hero .air-nav {
+        gap: 14px;
+      }
+
+      .hero .air-nav-btn {
+        font-size: 12px;
+        padding: 4px 2px;
+      }
+
+      .hero .air-sound-btn {
+        padding: 4px 10px;
+      }
+
+      .hero .air-art {
+        width: min(76dvh, 44vw);
+        height: min(76dvh, 44vw);
+        top: 52%;
+      }
+
+      .hero .air-stage {
+        grid-template-columns: minmax(0, 38%) 1fr auto;
+        padding-bottom: 6px;
+      }
+
+      .hero .air-identity {
+        gap: 5px;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 5vw, 46px);
+      }
+
+      .hero .air-latin {
+        font-size: 15px;
+      }
+
+      .hero .air-edu {
+        font-size: 11px;
+      }
+
+      .hero .air-voice {
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      .hero .air-cta {
+        padding: 9px 18px;
+        font-size: 12.5px;
+      }
+
+      .hero .air-foot {
+        padding-top: 6px;
+        justify-content: center;
+      }
+
+      .hero .air-cue {
+        font-size: 11px;
+      }
+    }
+
+
+    .hero .air-edu .unbroken{white-space:nowrap}
+    @media (orientation:landscape) and (max-width:1240px), (orientation:landscape) and (max-aspect-ratio:1.54){
+      .hero .air-art{width:min(76dvh,50vw);height:min(76dvh,50vw)}
+      .hero .air-edu{font-size:12px;letter-spacing:.035em}
+      .hero .air-edu .disjoin{display:block;height:0;overflow:hidden}
+      .hero .air-works{width:min(24vw,260px)}
+    }
+    @media(max-width:600px) and (orientation:portrait){
+      .hero .air-works li{justify-content:flex-start;gap:16px}
+      .hero .air-works li::after{content:"↗";margin-left:auto;color:#e9aa70}
+    }
+    .hero .air-works .idx{color:#eea075;opacity:.85}
+    @media(max-width:600px) and (orientation:portrait) and (max-height:800px){
+      .hero .air-art{width:38dvh;height:38dvh;top:30%}
+      .hero .air-giant,.hero .air-giant-front{top:29%}
+      .hero .air-stage{gap:8px}
+      .hero .air-works li{padding-block:4px}
+    }
+    @media(max-width:600px) and (orientation:portrait) and (max-height:700px){
+      .hero .air-art{width:37dvh;height:37dvh;top:34%}
+      .hero .air-giant,.hero .air-giant-front{top:33%}
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero .air-giant,
+      .hero .air-giant-front,
+      .hero .air-art,
+      .hero .air-dot,
+      .hero .air-cue-chev,
+      .hero .air-nav-btn,
+      .hero .air-nav-btn::before,
+      .hero .air-cta,
+      .hero .air-cta-mark,
+      .hero .air-vu i {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-scene="prism" data-design="air">
+  <main class="hero">
+    <div class="air-atmos" aria-hidden="true"></div>
+
+    <div class="air-giant" aria-hidden="true">
+      <span class="air-giant-word">ZNZSKYLARK</span>
+      <span class="air-giant-sub">Enze Zhou</span>
+    </div>
+
+    <div class="air-art" aria-hidden="true">
+      <canvas id="art" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="air-giant-front" aria-hidden="true">
+      <span class="air-giant-word">ZNZSKYLARK</span>
+      <span class="air-giant-sub">Enze Zhou</span>
+    </div>
+
+    <header class="air-top">
+      <div class="air-tally">
+        <span class="air-dot" aria-hidden="true"></span>
+        <span class="air-handle">ZNZSKYLARK</span>
+        <span class="air-tag">周恩泽 · 个人主页</span>
+      </div>
+
+      <nav class="air-nav" aria-label="主导航">
+        <button type="button" class="air-nav-btn" data-go="work">作品</button>
+        <button type="button" class="air-nav-btn" data-go="sound">录音室</button>
+        <button
+          type="button"
+          class="air-nav-btn air-sound-btn"
+          data-sound
+          data-on="暂停配乐"
+          data-off="播放配乐"
+          aria-pressed="false"
+        >
+          <span class="air-vu" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="air-stage">
+      <div class="air-identity">
+        <div class="air-latin-bar">
+          <span class="air-crimson-mark" aria-hidden="true"></span>
+          <span class="air-latin">Enze Zhou</span>
+        </div>
+
+        <h1>周恩泽</h1>
+
+        <p class="air-edu">杜克大学电子与计算机工程<span class="unbroken">硕士在读</span><span class="disjoin"> · </span><span class="unbroken">机器学习与人工智能</span></p>
+
+        <p class="air-voice">
+          我想留住喜欢的声音。做毕业设计时，我试着让虚拟角色跟着声音开口、点头，露出表情。
+        </p>
+      </div>
+
+      <div class="air-right">
+        <ul class="air-works" aria-label="代表作品">
+          <li><span class="idx">01</span><span class="name">语音驱动 3D 虚拟人</span></li>
+          <li><span class="idx">02</span><span class="name">Persona Storm</span></li>
+          <li><span class="idx">03</span><span class="name">Comfy Workbench</span></li>
+        </ul>
+
+        <button type="button" class="air-cta" data-go="bio">
+          <span>揭开自述</span>
+          <span class="air-cta-mark" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="air-foot">
+      <span class="air-meta">ZNZSKYLARK　/　声音与虚拟角色</span>
+      <span class="air-cue">
+        <span class="air-cue-chev" aria-hidden="true"></span>
+        <span>上滑或滚动，读我的自述</span>
+      </span>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var hero = document.querySelector(".hero");
+      if (!hero) return;
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = hero.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hero.style.setProperty("--mx", x.toFixed(3));
+        hero.style.setProperty("--my", y.toFixed(3));
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--mx", "0");
+        hero.style.setProperty("--my", "0");
+      });
+    })();
+  </script>
+
+  <script src="three.min.js"></script>
+  <script src="site.js"></script>
+  <script src="../v1/audio.js"></script>
+  <script src="../v1/tape.js"></script>
+  <script src="mic.js"></script>
+</body>
+</html>

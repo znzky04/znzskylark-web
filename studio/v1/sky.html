@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>云雀来信 · 周恩泽 Enze Zhou — ZNZSKYLARK</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/sans.woff") format("woff");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/serif.woff") format("woff");
+      font-weight: 200 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Fraunces";
+      src: url("assets/fraunces.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Fraunces";
+      src: url("assets/fraunces-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --cobalt-deep: #0b26b8;
+      --cobalt: #1034e8;
+      --sky-mid: #2a63f6;
+      --sun-gold: #ffd026;
+      --lark-orange: #ff5a1f;
+      --paper: #faf8f3;
+      --ink: #121833;
+      --ink-soft: #3a456b;
+      --white: #ffffff;
+      --white-soft: rgba(255, 255, 255, 0.86);
+      --white-faint: rgba(255, 255, 255, 0.24);
+      --font-display-en: "Fraunces", Georgia, serif;
+      --font-serif-cn: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --ease-air: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 76% 68%, rgba(255, 212, 118, 0.42) 0%, rgba(255, 134, 72, 0.14) 24%, transparent 54%),
+        linear-gradient(155deg, #09209e 0%, #1034e8 42%, #2c70ff 78%, #83b7ff 100%);
+      color: var(--white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--sun-gold);
+      outline-offset: 4px;
+    }
+
+    /* ==================== STAGE ==================== */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .sky-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 85% 65% at 18% 18%, rgba(8, 28, 140, 0.52) 0%, transparent 62%),
+        url("assets/sky.png") center center / cover no-repeat;
+      transform: scale(1.015);
+      transition:
+        transform 1.1s var(--ease-air),
+        filter 0.9s var(--ease-air);
+    }
+
+    /* Subtle atmospheric vignette on top-left to ensure crisp white typography */
+    .sky-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 62% at 16% 24%, rgba(7, 23, 112, 0.48) 0%, rgba(11, 35, 160, 0.16) 52%, transparent 78%),
+        linear-gradient(180deg, rgba(6, 19, 96, 0.22) 0%, transparent 32%, rgba(6, 19, 96, 0.14) 100%);
+      transition: opacity 0.8s var(--ease-air);
+    }
+
+    body.is-open .sky-backdrop {
+      transform: scale(1.06);
+      filter: brightness(0.68) saturate(1.12);
+    }
+
+    canvas#sky {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      background: transparent;
+      transition: opacity 0.7s var(--ease-air), transform 1s var(--ease-air);
+    }
+
+    body.is-open canvas#sky {
+      opacity: 0.72;
+      transform: translateX(-4%);
+    }
+
+    /* ==================== HERO OVERLAY ==================== */
+    .hero {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: clamp(24px, 4.2vh, 46px) clamp(24px, 4.5vw, 68px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      pointer-events: none;
+      transition:
+        opacity 0.55s var(--ease-air),
+        transform 0.75s var(--ease-air);
+    }
+
+    body.is-open .hero {
+      opacity: 0;
+      transform: translate3d(-28px, 0, 0);
+      pointer-events: none;
+    }
+
+    .hero > * {
+      pointer-events: auto;
+    }
+
+    /* Custom Lark Emblem (No generic navbar) */
+    .mark-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 56%;
+    }
+
+    .lark-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      user-select: none;
+    }
+
+    .lark-mark svg {
+      width: 34px;
+      height: 22px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .lark-mark .wing-stroke {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 0;
+      transition: transform 0.6s var(--ease-air);
+    }
+
+    body.playing .lark-mark .wing-stroke {
+      animation: wingBreathe 2.8s ease-in-out infinite;
+      transform-origin: 17px 12px;
+    }
+
+    .handle {
+      font-family: var(--font-display-en);
+      font-size: clamp(0.8rem, 1.05vw, 0.96rem);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Main artistic typography cluster in upper-left clean blue sky */
+    .sky-title-wrap {
+      align-self: start;
+      margin-top: clamp(22px, 6.2vh, 72px);
+      max-width: min(540px, 46vw);
+      position: relative;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+      transition: transform 0.25s ease-out;
+    }
+
+    .name-lockup {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .name-cn {
+      font-family: var(--font-serif-cn);
+      font-size: clamp(3.4rem, 7.2vw, 6.6rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-shadow: 0 14px 44px rgba(5, 18, 92, 0.36);
+      animation: riseIn 0.95s var(--ease-glide) both;
+    }
+
+    .name-en-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.8vw, 22px);
+      margin-top: clamp(6px, 1vh, 14px);
+      padding-left: 2px;
+      animation: riseIn 0.95s 0.1s var(--ease-glide) both;
+    }
+
+    .name-en {
+      font-family: var(--font-display-en);
+      font-style: italic;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-size: clamp(1.5rem, 3vw, 2.65rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #ffe066;
+      text-shadow: 0 8px 28px rgba(8, 22, 104, 0.32);
+    }
+
+    .feather-line {
+      width: clamp(48px, 6.8vw, 94px);
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .sky-lead {
+      margin-top: clamp(22px, 3.2vh, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: riseIn 0.95s 0.2s var(--ease-glide) both;
+    }
+
+    .sky-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-serif-cn);
+      font-size: clamp(0.96rem, 1.2vw, 1.12rem);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    .sky-focus {
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1.02vw, 0.94rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: rgba(255, 228, 128, 0.94);
+    }
+
+    .sky-wish {
+      font-size: clamp(0.88rem, 1.04vw, 0.98rem);
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.03em;
+      text-wrap: balance;
+    }
+
+    /* Bottom controls anchored cleanly in lower-left away from main bird */
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      max-width: 58%;
+      animation: riseIn 0.95s 0.3s var(--ease-glide) both;
+    }
+
+    /* Sound toggle button: deeper cobalt glass so it stays crisp over bright clouds */
+    .sound-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px 11px 15px;
+      border-radius: 999px;
+      background: rgba(8, 25, 114, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--white);
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      box-shadow: 0 10px 26px rgba(7, 22, 102, 0.24);
+      transition:
+        background 0.35s var(--ease-air),
+        border-color 0.35s var(--ease-air),
+        transform 0.35s var(--ease-air),
+        box-shadow 0.35s var(--ease-air);
+    }
+
+    .sound-btn:hover {
+      background: rgba(8, 25, 114, 0.86);
+      border-color: var(--sun-gold);
+      transform: translateY(-2px);
+    }
+
+    body.playing .sound-btn,
+    .sound-btn[aria-pressed="true"] {
+      background: rgba(12, 34, 146, 0.86);
+      border-color: var(--sun-gold);
+      box-shadow: 0 0 0 1px rgba(255, 208, 38, 0.45), 0 12px 28px rgba(10, 22, 98, 0.34);
+    }
+
+    .sound-waves {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 15px;
+      width: 17px;
+      justify-content: center;
+    }
+
+    .sound-waves i {
+      display: block;
+      width: 2.2px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--sun-gold);
+      transition: height 0.3s var(--ease-air);
+    }
+
+    .sound-waves i:nth-child(2) { height: 11px; }
+    .sound-waves i:nth-child(3) { height: 7px; }
+    .sound-waves i:nth-child(4) { height: 4px; }
+
+    body.playing .sound-waves i,
+    .sound-btn[aria-pressed="true"] .sound-waves i {
+      animation: featherEq 1.05s ease-in-out infinite;
+    }
+
+    body.playing .sound-waves i:nth-child(2),
+    .sound-btn[aria-pressed="true"] .sound-waves i:nth-child(2) { animation-delay: 0.16s; }
+    body.playing .sound-waves i:nth-child(3),
+    .sound-btn[aria-pressed="true"] .sound-waves i:nth-child(3) { animation-delay: 0.32s; }
+    body.playing .sound-waves i:nth-child(4),
+    .sound-btn[aria-pressed="true"] .sound-waves i:nth-child(4) { animation-delay: 0.48s; }
+
+    /* Primary open trigger */
+    .open-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 22px 11px 20px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--cobalt-deep);
+      font-family: var(--font-serif-cn);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      box-shadow: 0 12px 30px rgba(7, 22, 102, 0.28);
+      transition:
+        transform 0.4s var(--ease-air),
+        background 0.35s var(--ease-air),
+        color 0.35s var(--ease-air),
+        box-shadow 0.4s var(--ease-air);
+    }
+
+    .open-btn:hover {
+      background: var(--sun-gold);
+      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(8, 23, 108, 0.36);
+    }
+
+    .open-btn .arrow-quill {
+      width: 22px;
+      height: 12px;
+      transition: transform 0.4s var(--ease-air);
+    }
+
+    .open-btn:hover .arrow-quill {
+      transform: translateX(4px);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(8, 25, 114, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.9);
+      user-select: none;
+    }
+
+    .scroll-cue .cue-mobile {
+      display: none;
+    }
+
+    .scroll-cue svg {
+      width: 11px;
+      height: 11px;
+      animation: cueBob 2.2s ease-in-out infinite;
+    }
+
+    /* ==================== OPENED SHEET (PROFILE) ==================== */
+    .sky-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
+      visibility: hidden;
+      transition: visibility 0s linear 0.75s;
+    }
+
+    body.is-open .sky-sheet {
+      pointer-events: auto;
+      visibility: visible;
+      transition: visibility 0s linear 0s;
+    }
+
+    .sheet-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 20, 88, 0.22);
+      opacity: 0;
+      transition: opacity 0.65s var(--ease-air);
+    }
+
+    body.is-open .sheet-scrim {
+      opacity: 1;
+    }
+
+    .sheet-paper {
+      position: relative;
+      width: min(740px, 60vw);
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: clamp(28px, 5vh, 54px) clamp(28px, 5vw, 64px);
+      box-shadow: -24px 0 72px rgba(7, 19, 86, 0.34);
+      transform: translate3d(104%, 0, 0);
+      transition: transform 0.78s var(--ease-glide);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    /* Warm sunlit feather-spectrum edge along the left border of the paper */
+    .sheet-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--cobalt) 0%, var(--lark-orange) 52%, var(--sun-gold) 100%);
+    }
+
+    body.is-open .sheet-paper {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(16, 52, 232, 0.14);
+    }
+
+    .sheet-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display-en);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 52, 232, 0.24);
+      color: var(--cobalt-deep);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition:
+        background 0.3s var(--ease-air),
+        color 0.3s var(--ease-air),
+        border-color 0.3s var(--ease-air),
+        transform 0.3s var(--ease-air);
+    }
+
+    .back-btn:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: var(--white);
+      transform: translateX(-2px);
+    }
+
+    .sheet-body {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(22px, 3.2vh, 34px);
+    }
+
+    .sheet-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 18px;
+    }
+
+    .sheet-name-cn {
+      font-family: var(--font-serif-cn);
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .sheet-name-en {
+      font-family: var(--font-display-en);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 400;
+      color: var(--lark-orange);
+    }
+
+    /* Horizontal calm spectrum divider */
+    .spectrum-rule {
+      width: 100%;
+      height: 18px;
+      display: block;
+    }
+
+    .spectrum-rule path {
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      transition: stroke-dashoffset 1.2s 0.25s var(--ease-glide);
+    }
+
+    body.is-open .spectrum-rule path {
+      stroke-dashoffset: 0;
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif-cn);
+      font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+    }
+
+    .story-grid {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 2.8vh, 26px);
+      max-width: 52ch;
+    }
+
+    .story-block {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s var(--ease-glide),
+        transform 0.65s var(--ease-glide);
+    }
+
+    body.is-open .story-block {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.is-open .story-block:nth-child(1) { transition-delay: 0.16s; }
+    body.is-open .story-block:nth-child(2) { transition-delay: 0.26s; }
+    body.is-open .story-block:nth-child(3) { transition-delay: 0.36s; }
+
+    .story-text {
+      font-family: var(--font-serif-cn);
+      font-size: clamp(1.02rem, 1.24vw, 1.16rem);
+      line-height: 1.95;
+      color: var(--ink);
+    }
+
+    .story-text strong {
+      font-weight: 700;
+      color: var(--cobalt-deep);
+    }
+
+    .story-text em {
+      font-style: normal;
+      color: var(--lark-orange);
+      border-bottom: 1.5px solid rgba(255, 90, 31, 0.32);
+      padding-bottom: 1px;
+    }
+
+    .wish-quote {
+      position: relative;
+      margin-top: 4px;
+      padding-left: 18px;
+      border-left: 3px solid var(--sun-gold);
+      font-family: var(--font-serif-cn);
+      font-size: clamp(1.1rem, 1.38vw, 1.28rem);
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .sheet-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(16, 52, 232, 0.12);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .letter-signoff {
+      font-family: var(--font-display-en);
+      font-style: italic;
+      color: var(--cobalt);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes featherEq {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    @keyframes wingBreathe {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(-4deg); }
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    /* Compact desktop 1280x720 */
+    @media (max-height: 760px) and (min-width: 900px) {
+      .sky-title-wrap {
+        margin-top: clamp(12px, 3.2vh, 34px);
+      }
+      .name-cn {
+        font-size: clamp(3rem, 6.2vw, 5.2rem);
+      }
+      .name-en {
+        font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+      }
+      .sky-lead {
+        margin-top: 14px;
+      }
+    }
+
+    /* Portrait mobile (390x844, 320x568): keep text in upper blue sky, clear of bird at (57%, 57%) */
+    @media (orientation: portrait) {
+      .hero {
+        padding: max(20px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+      }
+
+      .mark-row {
+        max-width: 100%;
+      }
+
+      .sky-title-wrap {
+        margin-top: clamp(14px, 3.4vh, 30px);
+        max-width: 100%;
+      }
+
+      .name-cn {
+        font-size: clamp(2.55rem, 12vw, 3.6rem);
+      }
+
+      .name-en {
+        font-size: clamp(1.2rem, 5.4vw, 1.65rem);
+      }
+
+      .sky-lead {
+        margin-top: 14px;
+        gap: 6px;
+        max-width: 100%;
+      }
+
+      .sky-field {
+        font-size: clamp(0.88rem, 3.8vw, 1rem);
+      }
+
+      .sky-focus {
+        font-size: clamp(0.78rem, 3.2vw, 0.88rem);
+      }
+
+      .sky-wish {
+        font-size: clamp(0.82rem, 3.4vw, 0.92rem);
+        line-height: 1.55;
+      }
+
+      .hero-actions {
+        max-width: 100%;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .scroll-cue {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+        padding: 4px 10px;
+        font-size: 0.74rem;
+        background: rgba(8, 25, 114, 0.48);
+      }
+
+      .scroll-cue .cue-desktop {
+        display: none;
+      }
+
+      .scroll-cue .cue-mobile {
+        display: inline;
+      }
+
+      .sound-btn {
+        padding: 10px 14px;
+        font-size: 0.84rem;
+      }
+
+      .open-btn {
+        padding: 11px 18px;
+        font-size: 0.88rem;
+        gap: 10px;
+      }
+
+      .sheet-paper {
+        width: 100%;
+        height: 92%;
+        margin-top: auto;
+        border-radius: 22px 22px 0 0;
+        transform: translate3d(0, 104%, 0);
+        padding: 24px 22px max(24px, env(safe-area-inset-bottom));
+      }
+
+      .sheet-paper::before {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: 4px;
+        background: linear-gradient(90deg, var(--cobalt) 0%, var(--lark-orange) 55%, var(--sun-gold) 100%);
+      }
+
+      body.is-open .sheet-paper {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Ultra-small portrait mobile 320x568 */
+    @media (max-width: 350px) and (max-height: 600px) {
+      .hero {
+        padding: 14px 16px 16px;
+      }
+      .lark-mark svg {
+        width: 26px;
+        height: 18px;
+      }
+      .handle {
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+      }
+      .sky-title-wrap {
+        margin-top: 10px;
+      }
+      .name-cn {
+        font-size: 2.2rem;
+      }
+      .name-en {
+        font-size: 1.05rem;
+      }
+      .feather-line {
+        width: 34px;
+      }
+      .sky-lead {
+        margin-top: 8px;
+      }
+      .sky-field {
+        font-size: 0.78rem;
+      }
+      .sky-wish {
+        font-size: 0.75rem;
+      }
+      .scroll-cue {
+        display: none;
+      }
+      .sound-btn {
+        padding: 8px 11px;
+        font-size: 0.76rem;
+        gap: 7px;
+      }
+      .open-btn {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Landscape mobile 844x390 */
+    @media (max-height: 460px) and (orientation: landscape) {
+      .hero {
+        padding: 14px max(22px, env(safe-area-inset-left)) 16px max(22px, env(safe-area-inset-right));
+      }
+      .mark-row {
+        max-width: 52%;
+      }
+      .lark-mark svg {
+        width: 26px;
+        height: 18px;
+      }
+      .handle {
+        font-size: 0.74rem;
+      }
+      .sky-title-wrap {
+        margin-top: 8px;
+        max-width: 50vw;
+      }
+      .name-cn {
+        font-size: clamp(2rem, 5.2vw, 2.8rem);
+      }
+      .name-en-row {
+        margin-top: 2px;
+      }
+      .name-en {
+        font-size: clamp(1rem, 2.4vw, 1.35rem);
+      }
+      .sky-lead {
+        margin-top: 8px;
+        gap: 3px;
+      }
+      .sky-field {
+        font-size: 0.82rem;
+        line-height: 1.4;
+      }
+      .sky-wish {
+        font-size: 0.78rem;
+        line-height: 1.4;
+      }
+      .hero-actions {
+        max-width: 58%;
+        gap: 8px 10px;
+      }
+      .scroll-cue {
+        display: none;
+      }
+      .sound-btn {
+        padding: 7px 13px;
+        font-size: 0.78rem;
+      }
+      .open-btn {
+        padding: 8px 16px;
+        font-size: 0.82rem;
+      }
+      .sheet-paper {
+        width: min(560px, 78vw);
+        padding: 18px 26px;
+        gap: 16px;
+      }
+      .sheet-head {
+        padding-bottom: 10px;
+      }
+      .sheet-body {
+        gap: 14px;
+      }
+      .sheet-name-cn {
+        font-size: 1.75rem;
+      }
+      .story-text, .interest-prose, .wish-quote {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-delay: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+      }
+      .sky-title-wrap {
+        transform: none !important;
+      }
+    }
+
+    [data-reprise] {display:inline-flex; align-items:center; gap:9px; min-height:36px; font:500 13px/1.4 "Noto Sans SC",sans-serif}
+    [data-reprise]::before {content:""; width:12px;height:13px; background:currentColor;clip-path:polygon(10% 0,95% 50%,10% 100%)}
+    .playing [data-reprise]::before {clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,67% 0,67% 100%,100% 100%,100% 0)}
+    [data-reprise]:hover {text-decoration:underline; text-underline-offset:4px}
+    @media (max-width:400px) {[data-reprise] + span {display:none}}
+
+    .sky-lead {max-width:min(100%,28em)}
+    .hero-actions {max-width:100%}
+    .sky-sheet .sheet-scrim {background:transparent}
+    body.is-open .sky-backdrop {filter:brightness(.87) saturate(1.08)}
+    body.is-open canvas#sky {opacity:1}
+    .sheet-foot [data-reprise] {color:#183cba}
+    .scroll-cue {background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:#071a62;font-weight:600;text-shadow:0 0 4px #fff,0 0 9px #fff}
+    @media(orientation:portrait) { .scroll-cue {width:auto;order:0;padding:3px; margin:auto; background:none} .hero-actions {flex-wrap:nowrap;gap:5px} .hero-actions button,.scroll-cue{white-space:nowrap} .open-btn{order:1} .scroll-cue svg {transform:rotate(180deg);animation:none} }
+    @media(max-width:389px), (max-height:480px){.scroll-cue{display:none}}
+    @media(min-width:760px) and (orientation:portrait) {.name-cn{font-size:8vw}.sky-title-wrap{margin-top:4vh}.hero {padding:4vw} .sky-field {font-size:1.15rem} .sky-wish {font-size:1rem}}
+    aside p {text-wrap:pretty}
+    .curtain-wish,.wish-quote,.folio-short-wish {text-wrap:balance}
+  </style>
+</head>
+<body data-scene="sky">
+  <main class="stage">
+    <div class="sky-backdrop" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <section class="hero" id="sky-hero" aria-label="周恩泽主视觉">
+      <div class="mark-row">
+        <div class="lark-mark">
+          <svg viewBox="0 0 42 26" fill="none" aria-hidden="true">
+            <path class="wing-stroke" d="M2 18C9 15 15 9 20 3C19 10 21 14 27 14C32 14 36 11 40 7" stroke="#FFD026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 22C16 20 24 19 37 18" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 4"/>
+          </svg>
+          <span class="handle">ZNZSKYLARK</span>
+        </div>
+      </div>
+
+      <div class="sky-title-wrap" id="sky-title">
+        <div class="name-lockup">
+          <h1 class="name-cn">周恩泽</h1>
+          <div class="name-en-row">
+            <span class="name-en">Enze Zhou</span>
+            <svg class="feather-line" viewBox="0 0 96 14" fill="none" aria-hidden="true">
+              <path d="M1 8C18 8 24 2 39 7C54 12 63 3 78 7C85 9 90 7 95 6" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="sky-lead">
+          <p class="sky-field">
+            杜克大学 · 电子与计算机工程硕士在读
+            <span class="sky-focus">机器学习与人工智能</span>
+          </p>
+          <p class="sky-wish">我想留住喜欢的声音，也想与虚拟角色对话。</p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button
+          type="button"
+          class="sound-btn"
+          data-sound
+          aria-pressed="false"
+          data-on="暂停配乐"
+          data-off="播放配乐">
+          <span class="sound-waves" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+
+        <button
+          type="button"
+          class="open-btn"
+          data-open
+          aria-expanded="false"
+          aria-controls="sky-sheet">
+          <span>读我的信</span>
+          <svg class="arrow-quill" viewBox="0 0 26 12" fill="none" aria-hidden="true">
+            <path d="M1 6H23M18 1.5L23.5 6L18 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <span class="scroll-cue" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none">
+            <path d="M6 1.5V10M2.5 6.8L6 10.3L9.5 6.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="cue-desktop">也可向下滚动</span>
+          <span class="cue-mobile">上滑读信</span>
+        </span>
+      </div>
+    </section>
+
+    <aside
+      class="sky-sheet"
+      id="sky-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheet-title"
+      aria-hidden="true">
+      <div class="sheet-scrim" data-scrim></div>
+
+      <div class="sheet-paper" tabindex="-1">
+        <div class="sheet-head">
+          <span class="sheet-sign">
+            <svg width="22" height="14" viewBox="0 0 42 26" fill="none" aria-hidden="true">
+              <path d="M2 18C9 15 15 9 20 3C19 10 21 14 27 14C32 14 36 11 40 7" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            ZNZSKYLARK
+          </span>
+
+          <button type="button" class="back-btn" data-back>
+            <svg width="16" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+              <path d="M17 6H2M6.5 1.5L1.5 6L6.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>回到晴空</span>
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <div>
+            <p class="letter-salutation">你好，我是</p>
+            <div class="sheet-identity">
+              <h2 class="sheet-name-cn" id="sheet-title">周恩泽</h2>
+              <span class="sheet-name-en">Enze Zhou</span>
+            </div>
+          </div>
+
+          <svg class="spectrum-rule" viewBox="0 0 440 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M0 9 H112 Q126 1 140 9 T168 9 Q182 17 196 9 T224 9 Q238 2 252 9 T280 9 H440" stroke="#1034E8" stroke-width="1.5" stroke-opacity="0.42"/>
+          </svg>
+
+          <div class="story-grid">
+            <p class="story-block story-text">
+              我的网名是 ZNZSKYLARK。Skylark 是云雀，刚才替我跟你打招呼的那一只。
+            </p>
+
+            <p class="story-block story-text">
+              我在<strong>西交利物浦大学</strong>读了信息与计算科学，现在在<strong>杜克大学</strong>读电子与计算机工程硕士，关注机器学习与人工智能。
+            </p>
+            <p class="story-block story-text">
+              我喜欢游戏和动漫，也喜欢<em>角色表演</em>、<em>视觉创作</em>和<em>写作</em>。如果能和喜欢的角色聊聊天，它会怎么接话？
+            </p>
+
+            <p class="story-block wish-quote">
+              谢谢你来，愿你今天有个好心情。
+            </p>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <button type="button" aria-pressed="false" data-reprise data-on="暂停《云雀来信》" data-off="播放《云雀来信》"><span data-sound-label>播放《云雀来信》</span></button>
+          <span>周恩泽 · Enze Zhou</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const hero = document.getElementById("sky-hero");
+      const sheet = document.getElementById("sky-sheet");
+      const paper = sheet.querySelector(".sheet-paper");
+      const openBtn = document.querySelector("[data-open]");
+      const backBtn = document.querySelector("[data-back]");
+      const scrim = document.querySelector("[data-scrim]");
+      const titleWrap = document.getElementById("sky-title");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function setOpen(next) {
+        body.classList.toggle("is-open", next);
+        openBtn.setAttribute("aria-expanded", String(next));
+        sheet.setAttribute("aria-hidden", String(!next));
+        if ("inert" in hero) {
+          hero.inert = next;
+          sheet.inert = !next;
+        }
+        if (next) {
+          requestAnimationFrame(() => {
+            for (let el = backBtn.parentElement; el; el = el.parentElement) el.scrollTop = 0;
+            backBtn.focus({ preventScroll: true });
+          });
+        } else {
+          openBtn.focus({ preventScroll: true });
+        }
+      }
+
+      if ("inert" in sheet) {
+        sheet.inert = true;
+      }
+
+      openBtn.addEventListener("click", () => setOpen(true));
+      backBtn.addEventListener("click", () => setOpen(false));
+      scrim.addEventListener("click", () => setOpen(false));
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && body.classList.contains("is-open")) {
+          e.preventDefault();
+          setOpen(false);
+        }
+      });
+
+      /* Subtle sky drift on desktop pointer move */
+      window.addEventListener("pointermove", (e) => {
+        if (reducedMotion.matches || body.classList.contains("is-open") || e.pointerType !== "mouse") return;
+        const nx = (e.clientX / window.innerWidth - 0.5) * -10;
+        const ny = (e.clientY / window.innerHeight - 0.5) * -8;
+        titleWrap.style.setProperty("--px", nx.toFixed(1) + "px");
+        titleWrap.style.setProperty("--py", ny.toFixed(1) + "px");
+      }, { passive: true });
+    })();
+  </script>
+  <script src="audio.js"></script>
+  <script src="sky.js"></script>
+</body>
+</html>

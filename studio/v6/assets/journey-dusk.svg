@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 472" fill="none">
+  <defs>
+    <linearGradient id="copper" x2=".86" y2=".48">
+      <stop stop-color="#ab5437"/><stop offset=".35" stop-color="#ffdc95"/>
+      <stop offset=".64" stop-color="#cb6931"/><stop offset=".92" stop-color="#ffc078"/><stop offset="1" stop-color="#a04422"/>
+    </linearGradient>
+    <radialGradient id="sunset" gradientUnits="userSpaceOnUse" cx="260" cy="216" r="244">
+      <stop stop-color="#ffd57f"/><stop offset=".17" stop-color="#ff9b4c"/>
+      <stop offset=".37" stop-color="#e84523"/><stop offset=".65" stop-color="#971a13"/>
+      <stop offset=".87" stop-color="#751612"/><stop offset="1" stop-color="#2a1116"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff4c7"/><stop offset=".62" stop-color="#ffcd83"/><stop offset="1" stop-color="#ffbd62" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".32" stop-color="#ffd879" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff923e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop offset=".64" stop-color="#341016" stop-opacity="0"/>
+      <stop offset=".9" stop-color="#211014" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#211014"/>
+    </linearGradient>
+    <pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+      <path d="M0 0V4" stroke="#ffe2a2" stroke-width=".92"/>
+    </pattern>
+    <pattern id="wash" width="5" height="3.6" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H5" stroke="#461519" stroke-width=".65"/>
+    </pattern>
+    <clipPath id="round"><circle cx="320" cy="238" r="208"/></clipPath>
+    <path id="fleck" d="M0-12C.8-1 1-1 7 0 1 1 .8 1 0 12-.8 1-1 1-7 0-1-1-.8-1 0-12Z"/>
+    <g id="grooves" stroke-width=".7">
+      <circle r="212"/><circle r="215" opacity=".62"/><circle r="218" opacity=".26"/>
+      <circle r="221" opacity=".48"/><circle r="224" opacity=".28"/>
+    </g>
+  </defs>
+  <!-- A sunset label cut into a dark record. -->
+  <g transform="translate(320 238)">
+    <circle r="226" fill="#1c0f13" stroke="url(#copper)" stroke-width="2"/>
+    <circle r="230" stroke="url(#copper)" stroke-width=".65"/>
+    <circle r="230" stroke="url(#copper)" stroke-width="9" stroke-dasharray="1 22.3"/>
+    <circle r="230" stroke="#e99b5a" stroke-width="4" stroke-dasharray=".6 4.06" opacity=".7"/>
+    <use href="#grooves" stroke="url(#copper)"/>
+  </g>
+  <g clip-path="url(#round)">
+    <circle cx="320" cy="238" r="208" fill="url(#sunset)"/>
+    <circle cx="320" cy="238" r="208" fill="url(#wash)" opacity=".38"/>
+    <circle cx="250" cy="185" r="147" fill="url(#halo)"/>
+    <circle cx="250" cy="185" r="76" fill="url(#sun)"/>
+    <circle cx="250" cy="185" r="82" stroke="#ffde86" opacity=".6"/>
+    <circle cx="250" cy="185" r="88" stroke="#ffde86" stroke-dasharray="1 4"/>
+    <circle cx="250" cy="185" r="96" stroke="#ffde86" stroke-width=".65" opacity=".64"/>
+    <circle cx="250" cy="185" r="76" fill="url(#wash)" opacity=".18"/>
+    <g fill="#ffdfa5">
+      <use href="#fleck" transform="translate(362 94) scale(.72)"/>
+      <use href="#fleck" transform="translate(275 71) scale(.43)"/>
+      <use href="#fleck" transform="translate(157 159) scale(.48)"/>
+      <use href="#fleck" transform="translate(345 171) scale(.5)"/>
+      <circle cx="339" cy="67" r="1.5"/><circle cx="226" cy="83" r="1.4"/>
+      <circle cx="318" cy="102" r=".85"/><circle cx="312" cy="67" r="1.2"/>
+      <circle cx="379" cy="126" r="1.5"/><circle cx="352" cy="153" r=".75"/>
+      <circle cx="351" cy="85" r=".88"/><circle cx="230" cy="91" r=".9"/>
+      <circle cx="196" cy="143" r="1.1"/><circle cx="381" cy="82" r="1"/>
+      <circle cx="315" cy="81" r="1.2"/><circle cx="194" cy="117" r=".7"/>
+    </g>
+    <g fill="#ffdda0" opacity=".63">
+      <path d="M84 169l77-7 23 3 34 1-48 2-12 3-59 4 28-5zm213-36 88-7-28 5 51-3-54 5-83 3zm42-24 54-5 17 1-54 3zm-16 73 50-7 18 2 39-3-71 9-78 4zM142 145l56-6-27 5 39-2-81 8z"/>
+      <path d="M174 157l49-4m45-8 71-5m-35 36 65-6m-206 9 26-2m97 20 125-13m-95 14 47-4m-143-68 18-2m-28 1 29-4m130-3 18-2m-38 10 76-7" stroke="#ffe4a8" stroke-width="1"/>
+    </g>
+    <path d="M70 284L131 204 147 228 174 221 245 270 286 256 322 268 351 238 376 233 423 172 532 234V354H70Z" fill="#9f2619"/>
+    <path d="M70 284L131 204 147 228 174 221 245 270 286 256 322 268 351 238 376 233 423 172 532 234V354H70Z" fill="url(#hatch)" opacity=".47"/>
+    <path d="M203 302l86-19 19 3 10-7 6 2 23-12 8 1 26-19 7 2 42-9v130H203Z" fill="#751a19" stroke="#f4a460"/>
+    <path d="M105 329Q214 283 279 323L318 315 339 318 425 254 571 257V478H97Z" fill="#4a181d"/>
+    <path d="M71 325H568V476H70Z" fill="#481113"/>
+    <path d="M90 346H551M105 354H498M169 363H477M270 372H395" stroke="#f29a58"/>
+    <circle cx="320" cy="238" r="208" fill="url(#shade)"/>
+  </g>
+  <circle cx="320" cy="238" r="208" stroke="url(#copper)" stroke-width="1.2"/>
+  <path d="M19 277C-35 153 308 60 512 93Q622 111 619 164" stroke="url(#copper)" stroke-width="1" stroke-dasharray="2 7" opacity=".72"/>
+  <g fill="#ffc881">
+    <use href="#fleck" transform="translate(69 167)"/><use href="#fleck" transform="translate(157 81) scale(.7)"/>
+    <use href="#fleck" transform="translate(586 133) scale(.75)"/>
+    <use href="#fleck" transform="translate(549 177) scale(.47)"/>
+  </g>
+</svg>

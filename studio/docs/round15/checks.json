@@ -1,0 +1,216 @@
+{
+  "study": 15,
+  "review": "Gemini Neon Medium, direction and contact-sheet review",
+  "release": {
+    "archive": "Nocturne-15-Public.zip",
+    "files": 84,
+    "bytes": 34428842,
+    "zipBytes": 26848290,
+    "sha256": "c4dad0a7aea1a242b724c0ff07f6181e21a737b4173f038d7e9919534afd8fef",
+    "checkedAt": "2026-12-22T05:16:50.556Z",
+    "HTTP": [
+      "1440x900",
+      "375x812 touch"
+    ]
+  },
+  "pet": [
+    "568x320-zh",
+    "568x320-en",
+    "768x1024-zh",
+    "768x1024-en",
+    "1440x900-en",
+    "1440x900-zh",
+    "320x568-zh",
+    "320x568-en",
+    "390x844-zh",
+    "390x844-en",
+    "1024x768-zh",
+    "1024x768-en"
+  ],
+  "journeys": {
+    "local": [
+      "zh-360",
+      "zh-1366",
+      "en-360",
+      "en-1366"
+    ],
+    "public": [
+      "zh-360",
+      "zh-1366",
+      "en-360",
+      "en-1366"
+    ]
+  },
+  "clips": {
+    "wave": {
+      "count": 47,
+      "bytes": 522621
+    },
+    "hop": {
+      "count": 45,
+      "bytes": 709240
+    },
+    "peek": {
+      "count": 55,
+      "bytes": 886690
+    },
+    "walk": {
+      "count": 66,
+      "bytes": 1107690
+    },
+    "groove": {
+      "count": 76,
+      "bytes": 1290331
+    },
+    "nap": {
+      "count": 130,
+      "bytes": 1375755
+    }
+  },
+  "motion": {
+    "desktop": {
+      "restTransforms": 84,
+      "musicalRest": [
+        "b0",
+        "low",
+        "shut"
+      ],
+      "initialStrip": [
+        "wave-0",
+        "wave-1",
+        "wave-2",
+        "wave-3",
+        "wave-4",
+        "wave-5"
+      ],
+      "firstVisibleVideoMs": 199,
+      "swing": [
+        26,
+        27,
+        29,
+        30,
+        13,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        22,
+        19,
+        16,
+        12,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        11
+      ],
+      "land": [
+        12,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "touch": {
+      "fallback": {
+        "groove": {
+          "frames": 76,
+          "seen": 74
+        },
+        "wave": {
+          "frames": 47,
+          "seen": 46
+        },
+        "hop": {
+          "frames": 45,
+          "seen": 45
+        },
+        "nap": {
+          "frames": 130,
+          "seen": 126
+        },
+        "walk": {
+          "frames": 66,
+          "seen": 65
+        },
+        "peek": {
+          "frames": 55,
+          "seen": 53
+        }
+      }
+    }
+  },
+  "playback": [
+    {
+      "scenario": "immediate",
+      "canvasPoses": 5,
+      "video": [
+        {
+          "shown": 44,
+          "first": 67,
+          "last": 1533,
+          "dropped": 6,
+          "largestInterval": 67
+        },
+        {
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 0,
+          "largestInterval": 34
+        },
+        {
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 0,
+          "largestInterval": 34
+        }
+      ]
+    },
+    {
+      "scenario": "normal",
+      "canvasPoses": 3,
+      "video": [
+        {
+          "shown": 46,
+          "first": 33,
+          "last": 1533,
+          "dropped": 6,
+          "largestInterval": 34
+        }
+      ]
+    },
+    {
+      "scenario": "rejected",
+      "canvasPoses": 17,
+      "video": []
+    },
+    {
+      "scenario": "stalled",
+      "canvasPoses": 19,
+      "video": []
+    }
+  ],
+  "limits": [
+    "Chrome desktop and emulated touch. No physical phone or Safari.",
+    "Cold start video counters include frames while the canvas covers the decoder.",
+    "Local mock journal. No server deployment."
+  ]
+}

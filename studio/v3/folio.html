@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>展册 · 周恩泽 ZNZSKYLARK</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body {
+      background-color: #f1eae0;
+    }
+
+    main.hero {
+      --paper: #f1eae0;
+      --paper-deep: #e8dfd1;
+      --ink: #0d1320;
+      --ink-soft: rgba(13, 19, 32, 0.74);
+      --ink-muted: rgba(13, 19, 32, 0.46);
+      --ink-rule: rgba(13, 19, 32, 0.14);
+      --crimson: #c21f26;
+      --gold: #c49442;
+      --accent-glow: rgba(196, 148, 66, 0.16);
+      --mx: 0;
+      --my: 0;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ink);
+      font-family: "Skylark Sans", sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(56% 58% at 72% 48%, var(--accent-glow) 0%, rgba(241, 234, 224, 0) 70%),
+        linear-gradient(155deg, #f5efe6 0%, #ede4d6 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      padding: clamp(14px, 2.2vh, 28px) clamp(20px, 3.6vw, 56px) clamp(12px, 1.8vh, 22px);
+      box-sizing: border-box;
+      transition: background-image 0.6s ease;
+    }
+
+    main.hero[data-active="1"] {
+      --accent-glow: rgba(194, 31, 38, 0.14);
+    }
+
+    main.hero[data-active="2"] {
+      --accent-glow: rgba(24, 68, 138, 0.14);
+    }
+
+    main.hero *,
+    main.hero *::before,
+    main.hero *::after {
+      box-sizing: border-box;
+    }
+
+    /* Subtle tactile archival paper grain */
+    main.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Kinetic Full-Handle Architectural Backdrop */
+    main.hero .folio-kinetic {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      width: 112%;
+      text-align: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(78px, 15.2vw, 240px);
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1.2px rgba(13, 19, 32, 0.11);
+      transform: translate3d(
+        calc(-50% + var(--mx) * -18px),
+        calc(-50% + var(--my) * -10px),
+        0
+      );
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), -webkit-text-stroke-color 0.5s ease;
+    }
+
+    main.hero[data-active="1"] .folio-kinetic {
+      -webkit-text-stroke-color: rgba(194, 31, 38, 0.11);
+    }
+
+    main.hero[data-active="2"] .folio-kinetic {
+      -webkit-text-stroke-color: rgba(20, 58, 122, 0.1);
+    }
+
+    /* Top Exhibition Header */
+    main.hero .folio-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 0 10px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    main.hero .folio-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    main.hero .folio-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--crimson);
+      flex: 0 0 auto;
+    }
+
+    main.hero .folio-handle {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(12.5px, 0.96vw, 14px);
+      letter-spacing: 0.22em;
+      color: var(--ink);
+    }
+
+    main.hero .folio-owner {
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      padding-left: 12px;
+      border-left: 1px solid var(--ink-rule);
+      white-space: nowrap;
+    }
+
+    main.hero .folio-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 28px);
+    }
+
+    main.hero .folio-nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 6px 2px;
+      color: var(--ink);
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.24s ease;
+    }
+
+    main.hero .folio-nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .folio-nav-btn:hover,
+    main.hero .folio-nav-btn:focus-visible {
+      color: var(--crimson);
+      outline: none;
+    }
+
+    main.hero .folio-nav-btn:hover::after,
+    main.hero .folio-nav-btn:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    main.hero .folio-sound-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    }
+
+    main.hero .folio-sound-btn::after {
+      display: none;
+    }
+
+    main.hero .folio-sound-btn:hover,
+    main.hero .folio-sound-btn:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    main.hero .folio-sound-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      opacity: 0.65;
+    }
+
+    main.hero .folio-sound-btn[aria-pressed="true"] {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--paper);
+    }
+
+    main.hero .folio-sound-btn[aria-pressed="true"] .folio-sound-dot {
+      background: var(--paper);
+      opacity: 1;
+      animation: folioPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes folioPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.45); }
+    }
+
+    /* Main Asymmetric Exhibition Stage */
+    main.hero .folio-main {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: minmax(0, 33%) minmax(0, 67%);
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 36px);
+      min-height: 0;
+      padding: clamp(8px, 1.5vh, 18px) 0;
+    }
+
+    /* Left Sculptural Identity Column */
+    main.hero .folio-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(10px, 1.7vh, 18px);
+    }
+
+    main.hero .folio-edu {
+      margin: 0;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 500;
+      font-size: clamp(11.5px, 0.9vw, 13px);
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+    }
+
+    main.hero .folio-edu .unbroken {
+      white-space: nowrap;
+    }
+
+    main.hero .folio-name-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    main.hero h1 {
+      margin: 0;
+      font-family: "Skylark Serif", serif;
+      font-weight: 800;
+      font-size: clamp(50px, 6.6vw, 104px);
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    main.hero .folio-latin-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    main.hero .folio-latin {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(20px, 2vw, 30px);
+      letter-spacing: 0.02em;
+      color: var(--crimson);
+    }
+
+    main.hero .folio-gold-bar {
+      width: clamp(32px, 4vw, 60px);
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    main.hero .folio-bio {
+      margin: 0;
+      max-width: 26em;
+      font-family: "Skylark Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(13.5px, 1.02vw, 15.5px);
+      line-height: 1.78;
+      text-wrap: pretty;
+      color: var(--ink-soft);
+    }
+
+    main.hero .folio-bio strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Bold Ink-and-Crimson Editorial CTA */
+    main.hero .folio-cta {
+      appearance: none;
+      margin-top: clamp(2px, 0.6vh, 8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding: clamp(11px, 1.5vh, 15px) clamp(20px, 2vw, 28px);
+      border: 0;
+      border-left: 4px solid var(--crimson);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(13.5px, 1.02vw, 15.5px);
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition:
+        background-color 0.26s ease,
+        border-color 0.26s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .folio-cta-arr {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .folio-cta:hover,
+    main.hero .folio-cta:focus-visible {
+      background: var(--crimson);
+      border-left-color: var(--ink);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    main.hero .folio-cta:hover .folio-cta-arr,
+    main.hero .folio-cta:focus-visible .folio-cta-arr {
+      transform: translate(3px, -3px);
+    }
+
+    /* Right Kinetic 3-Plate Collector Fan */
+    main.hero .folio-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 1.8vh, 22px);
+      padding-left: clamp(16px, 2.2vw, 34px);
+      border-left: 1px solid var(--ink-rule);
+      min-height: 0;
+    }
+
+    main.hero .folio-fan {
+      position: relative;
+      width: min(100%, 840px);
+      height: min(56dvh, 44vw, 470px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+
+    main.hero .folio-plate {
+      position: absolute;
+      width: min(48%, calc(50dvh), 380px);
+      aspect-ratio: 1 / 1;
+      background: #fbf7f0;
+      padding: 8px 8px 18px;
+      border: 1px solid rgba(13, 19, 32, 0.18);
+      box-shadow: 0 22px 48px rgba(13, 19, 32, 0.16);
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        filter 0.55s ease,
+        box-shadow 0.55s ease,
+        border-color 0.45s ease;
+    }
+
+    main.hero .folio-plate img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+    }
+
+    main.hero .folio-plate[data-layer="1"] img,
+    main.hero .folio-plate[data-layer="2"] img {
+      object-position: 50% 50%;
+    }
+
+    /* Kinetic Fan Choreography — Active Front, Next Right-Back, Prev Left-Back */
+    /* When data-active="0" */
+    main.hero[data-active="0"] .folio-plate[data-layer="0"],
+    main.hero[data-active="1"] .folio-plate[data-layer="1"],
+    main.hero[data-active="2"] .folio-plate[data-layer="2"] {
+      z-index: 4;
+      opacity: 1;
+      filter: saturate(1.04) brightness(1);
+      border-color: rgba(13, 19, 32, 0.26);
+      border-top: 3px solid var(--crimson);
+      box-shadow: 0 30px 64px rgba(13, 19, 32, 0.24);
+      transform: translate3d(
+        calc(var(--mx) * 8px),
+        calc(var(--my) * 6px),
+        0
+      ) rotate(0deg) scale(1);
+    }
+
+    main.hero[data-active="0"] .folio-plate[data-layer="1"],
+    main.hero[data-active="1"] .folio-plate[data-layer="2"],
+    main.hero[data-active="2"] .folio-plate[data-layer="0"] {
+      z-index: 2;
+      opacity: 0.94;
+      filter: saturate(0.84) brightness(0.97);
+      transform: translate3d(
+        calc(58% + var(--mx) * -7px),
+        calc(-5% + var(--my) * -5px),
+        0
+      ) rotate(5.5deg) scale(0.78);
+    }
+
+    main.hero[data-active="0"] .folio-plate[data-layer="2"],
+    main.hero[data-active="1"] .folio-plate[data-layer="0"],
+    main.hero[data-active="2"] .folio-plate[data-layer="1"] {
+      z-index: 1;
+      opacity: 0.92;
+      filter: saturate(0.82) brightness(0.96);
+      transform: translate3d(
+        calc(-58% + var(--mx) * -9px),
+        calc(7% + var(--my) * 4px),
+        0
+      ) rotate(-5.5deg) scale(0.78);
+    }
+
+    /* Plate Caption + Cycle Controls */
+    main.hero .folio-plate-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    main.hero .folio-cycle-btn {
+      appearance: none;
+      width: 30px;
+      height: 26px;
+      border: 1px solid var(--ink-rule);
+      background: rgba(241, 234, 224, 0.72);
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    main.hero .folio-cycle-btn:hover,
+    main.hero .folio-cycle-btn:focus-visible {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--paper);
+      outline: none;
+    }
+
+    main.hero .folio-current {
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(13px, 1vw, 15px);
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      min-width: 132px;
+      text-align: center;
+    }
+
+    /* Bottom 3-Chapter Exhibition Dock — Real <button data-pick="0|1|2"> */
+    main.hero .folio-dock {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--ink-rule);
+      border-bottom: 1px solid var(--ink-rule);
+    }
+
+    main.hero .folio-pick {
+      appearance: none;
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: clamp(9px, 1.3vh, 14px) clamp(10px, 1.4vw, 18px);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink-muted);
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    main.hero .folio-pick + .folio-pick {
+      border-left: 1px solid var(--ink-rule);
+    }
+
+    main.hero .folio-pick::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 2.5px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.hero .folio-pick .idx {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      opacity: 0.55;
+      flex: 0 0 auto;
+    }
+
+    main.hero .folio-pick .title {
+      font-family: "Skylark Serif", serif;
+      font-weight: 600;
+      font-size: clamp(12.5px, 1vw, 15px);
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.25s ease;
+    }
+
+    main.hero .folio-pick .kind {
+      margin-left: auto;
+      font-family: "Skylark Sans", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    main.hero .folio-pick:hover,
+    main.hero .folio-pick:focus-visible {
+      background: rgba(13, 19, 32, 0.035);
+      outline: none;
+    }
+
+    main.hero .folio-pick:hover .title,
+    main.hero .folio-pick:focus-visible .title {
+      color: var(--ink);
+    }
+
+    main.hero[data-active="0"] .folio-pick[data-pick="0"]::before,
+    main.hero[data-active="1"] .folio-pick[data-pick="1"]::before,
+    main.hero[data-active="2"] .folio-pick[data-pick="2"]::before {
+      transform: scaleX(1);
+    }
+
+    main.hero[data-active="0"] .folio-pick[data-pick="0"] .idx,
+    main.hero[data-active="1"] .folio-pick[data-pick="1"] .idx,
+    main.hero[data-active="2"] .folio-pick[data-pick="2"] .idx {
+      opacity: 1;
+    }
+
+    main.hero[data-active="0"] .folio-pick[data-pick="0"] .title,
+    main.hero[data-active="1"] .folio-pick[data-pick="1"] .title,
+    main.hero[data-active="2"] .folio-pick[data-pick="2"] .title {
+      color: var(--ink);
+    }
+
+    /* Footer */
+    main.hero .folio-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    main.hero .folio-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    main.hero .folio-cue-arr {
+      color: var(--crimson);
+      display: inline-block;
+      animation: folioNudge 2.2s ease-in-out infinite;
+    }
+
+    @keyframes folioNudge {
+      0%, 100% { transform: translateY(1px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* 1280x670 Compact Laptop */
+    @media (max-height: 740px) and (min-width: 961px) {
+      main.hero {
+        padding: 12px clamp(20px, 3vw, 44px) 10px;
+      }
+      main.hero h1 {
+        font-size: clamp(44px, 5.4vw, 74px);
+      }
+      main.hero .folio-identity {
+        gap: 9px;
+      }
+      main.hero .folio-bio {
+        font-size: 13.5px;
+        line-height: 1.62;
+      }
+      main.hero .folio-fan {
+        height: min(50dvh, 38vw, 370px);
+      }
+      main.hero .folio-plate {
+        width: min(68%, 48dvh, 330px);
+      }
+      main.hero .folio-pick {
+        padding: 8px 12px;
+      }
+    }
+
+    /* 960~1140px Compact Landscape */
+    @media (orientation: landscape) and (max-width: 1140px) and (min-width: 900px) {
+      main.hero .folio-main {
+        grid-template-columns: minmax(0, 36%) minmax(0, 64%);
+      }
+      main.hero .folio-plate {
+        width: min(46%, 44dvh, 300px);
+        padding: 6px 6px 14px;
+      }
+    }
+
+    /* 768x980 Tablet Portrait */
+    @media (max-width: 960px) and (orientation: portrait) {
+      main.hero {
+        padding: 18px 26px 16px;
+      }
+      main.hero .folio-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 18px;
+        align-content: space-between;
+      }
+      main.hero .folio-gallery {
+        order: -1;
+        padding-left: 0;
+        border-left: 0;
+      }
+      main.hero .folio-fan {
+        width: 100%;
+        height: min(35dvh, 320px);
+      }
+      main.hero .folio-plate {
+        width: min(42vw, 31dvh, 270px);
+        padding: 6px 6px 14px;
+      }
+      main.hero .folio-pick .kind {
+        display: none;
+      }
+    }
+
+    /* 390x802 Mobile Portrait */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero {
+        padding: 12px 16px 12px;
+      }
+      main.hero .folio-top {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-bottom: 8px;
+      }
+      main.hero .folio-owner {
+        display: none;
+      }
+      main.hero .folio-handle {
+        font-size: 11.5px;
+        letter-spacing: 0.2em;
+      }
+      main.hero .folio-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      main.hero .folio-nav-btn {
+        font-size: 12px;
+        padding: 3px 2px;
+      }
+      main.hero .folio-sound-btn {
+        padding: 3px 10px;
+      }
+      main.hero .folio-kinetic {
+        top: 32%;
+        font-size: 19vw;
+      }
+      main.hero .folio-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        align-content: space-evenly;
+        padding: 6px 0;
+      }
+      main.hero .folio-gallery {
+        order: -1;
+        gap: 8px;
+      }
+      main.hero .folio-fan {
+        width: 100%;
+        height: min(30dvh, 236px);
+      }
+      main.hero .folio-plate {
+        width: min(56vw, 28dvh, 218px);
+        padding: 4px;
+      }
+      main.hero .folio-identity {
+        gap: 6px;
+      }
+      main.hero .folio-edu {
+        font-size: 11px;
+        letter-spacing: 0.03em;
+      }
+      main.hero h1 {
+        font-size: clamp(38px, 11.4vw, 48px);
+      }
+      main.hero .folio-latin {
+        font-size: 17px;
+      }
+      main.hero .folio-bio {
+        font-size: 12.5px;
+        line-height: 1.56;
+      }
+      main.hero .folio-cta {
+        padding: 10px 18px;
+        font-size: 13.5px;
+        gap: 16px;
+      }
+      main.hero .folio-pick {
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px 6px;
+      }
+      main.hero .folio-pick .title {
+        font-size: 11.5px;
+      }
+      main.hero .folio-pick .kind {
+        display: none;
+      }
+      main.hero .folio-foot {
+        justify-content: center;
+        padding-top: 6px;
+      }
+      main.hero .folio-foot-owner {
+        display: none;
+      }
+    }
+
+    /* Mobile Unfolded 3-Plate Spread + 667px Height */
+    @media (max-width: 600px) and (orientation: portrait) {
+      main.hero .folio-gallery {
+        padding-left: 0;
+        border-left: 0;
+      }
+      main.hero .folio-fan {
+        height: min(29dvh, 224px);
+      }
+      main.hero .folio-plate {
+        width: min(45vw, 25dvh, 184px);
+        padding: 4px 4px 10px;
+      }
+      main.hero[data-active="0"] .folio-plate[data-layer="1"],
+      main.hero[data-active="1"] .folio-plate[data-layer="2"],
+      main.hero[data-active="2"] .folio-plate[data-layer="0"] {
+        transform: translate3d(52%, -4%, 0) rotate(6deg) scale(0.78);
+      }
+      main.hero[data-active="0"] .folio-plate[data-layer="2"],
+      main.hero[data-active="1"] .folio-plate[data-layer="0"],
+      main.hero[data-active="2"] .folio-plate[data-layer="1"] {
+        transform: translate3d(-52%, 6%, 0) rotate(-6deg) scale(0.78);
+      }
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) {
+      main.hero {
+        padding: 10px 14px 10px;
+      }
+      main.hero .folio-fan {
+        height: min(25dvh, 174px);
+      }
+      main.hero .folio-plate {
+        width: min(40vw, 22dvh, 152px);
+      }
+      main.hero h1 {
+        font-size: 36px;
+      }
+      main.hero .folio-bio {
+        font-size: 11.5px;
+        line-height: 1.48;
+      }
+    }
+
+    /* 320x530 Small Phone */
+    @media (max-width: 360px) and (max-height: 600px) {
+      main.hero {
+        padding: 8px 12px 8px;
+      }
+      main.hero .folio-top {
+        gap: 4px;
+        padding-bottom: 6px;
+      }
+      main.hero .folio-fan {
+        height: min(25dvh, 140px);
+      }
+      main.hero .folio-plate {
+        width: min(44vw, 23dvh, 132px);
+        padding: 3px;
+      }
+      main.hero .folio-plate-bar {
+        gap: 8px;
+      }
+      main.hero .folio-cycle-btn {
+        width: 24px;
+        height: 20px;
+        font-size: 11px;
+      }
+      main.hero .folio-current {
+        font-size: 11px;
+        min-width: 100px;
+      }
+      main.hero .folio-edu {
+        font-size: 9.8px;
+        letter-spacing: 0.01em;
+      }
+      main.hero h1 {
+        font-size: 31px;
+      }
+      main.hero .folio-latin {
+        font-size: 14px;
+      }
+      main.hero .folio-bio {
+        display: none;
+      }
+      main.hero .folio-cta {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+      main.hero .folio-pick {
+        padding: 5px 4px;
+      }
+      main.hero .folio-pick .idx {
+        font-size: 9.5px;
+      }
+      main.hero .folio-pick .title {
+        font-size: 10.5px;
+      }
+      main.hero .folio-foot {
+        font-size: 10.5px;
+        padding-top: 4px;
+      }
+    }
+
+    /* 844x350 Mobile Landscape */
+    @media (max-height: 440px) and (orientation: landscape) {
+      main.hero {
+        padding: 6px 18px 6px;
+      }
+      main.hero .folio-owner,
+      main.hero .folio-bio,
+      main.hero .folio-foot-owner,
+      main.hero .folio-plate-bar,
+      main.hero .folio-pick .kind {
+        display: none;
+      }
+      main.hero .folio-top {
+        padding-bottom: 5px;
+      }
+      main.hero .folio-nav {
+        gap: 14px;
+      }
+      main.hero .folio-nav-btn {
+        font-size: 11.5px;
+        padding: 2px;
+      }
+      main.hero .folio-sound-btn {
+        padding: 2px 8px;
+      }
+      main.hero .folio-main {
+        grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+        gap: 14px;
+        padding: 4px 0;
+      }
+      main.hero .folio-identity {
+        gap: 4px;
+      }
+      main.hero .folio-edu {
+        font-size: 10px;
+      }
+      main.hero h1 {
+        font-size: clamp(28px, 4.2vw, 38px);
+      }
+      main.hero .folio-latin {
+        font-size: 14px;
+      }
+      main.hero .folio-cta {
+        padding: 6px 14px;
+        font-size: 11.5px;
+        gap: 12px;
+      }
+      main.hero .folio-fan {
+        height: min(50dvh, 175px);
+      }
+      main.hero .folio-plate {
+        width: min(46dvh, 160px);
+        padding: 3px;
+      }
+      main.hero .folio-pick {
+        padding: 5px 8px;
+      }
+      main.hero .folio-pick .title {
+        font-size: 11px;
+      }
+      main.hero .folio-foot {
+        padding-top: 4px;
+        justify-content: center;
+        font-size: 10.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main.hero,
+      main.hero .folio-kinetic,
+      main.hero .folio-plate,
+      main.hero .folio-nav-btn,
+      main.hero .folio-nav-btn::after,
+      main.hero .folio-sound-btn,
+      main.hero .folio-sound-dot,
+      main.hero .folio-cta,
+      main.hero .folio-cta-arr,
+      main.hero .folio-pick,
+      main.hero .folio-pick::before,
+      main.hero .folio-cue-arr {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (orientation:landscape) and (max-height:440px) {
+      main.hero .folio-plate {width:min(46dvh,25.5vw,156px)}
+      main.hero .folio-gallery {padding-left:0}
+    }
+    @media (orientation:landscape) and (min-width:1141px) and (max-height:740px){
+      main.hero .folio-plate {width:min(47%,47dvh,330px)}
+    }
+    @media (orientation:landscape) and (max-width:899px){
+      main.hero .folio-plate {width:min(46%,44dvh,300px)}
+      main.hero .folio-pick .kind {display:none}
+    }
+  </style>
+</head>
+<body data-design="folio" data-scene="tape">
+  <main class="hero" data-active="0">
+    <div class="folio-kinetic" aria-hidden="true">ZNZSKYLARK</div>
+
+    <header class="folio-top">
+      <div class="folio-brand">
+        <span class="folio-mark" aria-hidden="true"></span>
+        <span class="folio-handle">ZNZSKYLARK</span>
+        <span class="folio-owner">周恩泽的个人主页</span>
+      </div>
+
+      <nav class="folio-nav" aria-label="主导航">
+        <button type="button" class="folio-nav-btn" data-go="work">作品</button>
+        <button type="button" class="folio-nav-btn" data-go="sound">录音室</button>
+        <button
+          type="button"
+          class="folio-nav-btn folio-sound-btn"
+          data-sound
+          data-on="暂停配乐"
+          data-off="播放配乐"
+          aria-pressed="false"
+        >
+          <span class="folio-sound-dot" aria-hidden="true"></span>
+          <span data-sound-label>播放配乐</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="folio-main">
+      <div class="folio-identity">
+        <p class="folio-edu">杜克大学电子与计算机工程<span class="unbroken">硕士在读</span> · <span class="unbroken">机器学习与人工智能</span></p>
+
+        <div class="folio-name-lockup">
+          <h1>周恩泽</h1>
+          <div class="folio-latin-line">
+            <span class="folio-latin">Enze Zhou</span>
+            <span class="folio-gold-bar" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <p class="folio-bio">
+          写代码，也喜欢配音和表演。<strong>这里收着我的毕业设计、一次 Game Jam 和一间本地绘图室。</strong>
+        </p>
+
+        <button type="button" class="folio-cta" data-go="bio">
+          <span>翻开自述</span>
+          <span class="folio-cta-arr" aria-hidden="true">&#8599;</span>
+        </button>
+      </div>
+
+      <div class="folio-gallery">
+        <div class="folio-fan">
+          <div class="folio-plate" data-layer="0">
+            <img src="assets/voice.webp" alt="语音驱动 3D 虚拟人">
+          </div>
+          <div class="folio-plate" data-layer="1">
+            <img src="../v2/posters/storm.svg" alt="Persona Storm">
+          </div>
+          <div class="folio-plate" data-layer="2">
+            <img src="assets/bench.webp" alt="Comfy Workbench">
+          </div>
+        </div>
+
+        <div class="folio-plate-bar" aria-label="切换展板">
+          <button type="button" class="folio-cycle-btn" data-cycle="-1" aria-label="上一件作品">&larr;</button>
+          <span class="folio-current" data-current-title>语音驱动 3D 虚拟人</span>
+          <button type="button" class="folio-cycle-btn" data-cycle="1" aria-label="下一件作品">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="folio-dock" aria-label="作品目录">
+      <button type="button" class="folio-pick" data-pick="0">
+        <span class="idx">01</span>
+        <span class="title">语音驱动 3D 虚拟人</span>
+        <span class="kind">毕业设计</span>
+      </button>
+      <button type="button" class="folio-pick" data-pick="1">
+        <span class="idx">02</span>
+        <span class="title">Persona Storm</span>
+        <span class="kind">游戏作品</span>
+      </button>
+      <button type="button" class="folio-pick" data-pick="2">
+        <span class="idx">03</span>
+        <span class="title">Comfy Workbench</span>
+        <span class="kind">本地绘图工具</span>
+      </button>
+    </nav>
+
+    <footer class="folio-foot">
+      <span class="folio-foot-owner">ZNZSKYLARK　/　个人展册</span>
+      <span class="folio-cue">
+        <span class="folio-cue-arr" aria-hidden="true">&uarr;</span>
+        <span>上滑或滚动，翻开内页</span>
+      </span>
+    </footer>
+  </main>
+
+  <div id="pages"></div>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var hero = document.querySelector("main.hero");
+      if (!hero) return;
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = hero.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hero.style.setProperty("--mx", x.toFixed(3));
+        hero.style.setProperty("--my", y.toFixed(3));
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--mx", "0");
+        hero.style.setProperty("--my", "0");
+      });
+    })();
+  </script>
+  <script src="cues.js"></script>
+  <script src="site.js"></script>
+  <script src="../v1/audio.js"></script>
+  <script src="../v1/tape.js"></script>
+</body>
+</html>

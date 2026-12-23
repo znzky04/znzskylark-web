@@ -1,0 +1,20 @@
+.pet-companion .hui-player { display: flex; align-items: center; gap: 4px; border-top: 1px solid #bfb6a2; }
+.hui-player .pet-companion__action { border: 0; flex: 1; min-width: 0; }
+.hui-player .pet-companion__action span { min-width: 0; }
+.hui-player small { display: block; font-size: 11px; font-weight: 500; color: #595459; overflow-wrap: anywhere; }
+.hui-player > button:last-child, .hui-guide__sync button { display: grid; place-items: center; min-width: 40px; min-height: 44px; }
+.hui-shortcuts, .hui-guide__questions { display: flex; gap: 3px 12px; flex-wrap: wrap; }
+.hui-shortcuts { border-top: 1px solid #bfb6a2; }
+.hui-shortcuts a, .hui-guide__questions button { display: inline-flex; align-items: center; min-height: 40px; color: #293784; font-size: 13px; }
+.hui-shortcuts a:hover, .hui-guide a:hover, .hui-guide button:hover { text-decoration: underline; }
+.hui-guide__input { display: flex; align-items: center; gap: 6px; color: #293784; }
+.hui-guide__input input { width: 100%; min-width: 0; min-height: 38px; padding: 4px 6px; border: 1px solid #a79d8d; background: #fffdf6; color: #15182e; font: inherit; }
+.hui-guide__results a { display: block; padding: 8px 0; color: #273981; border-bottom: 1px dotted #bfb6a2; }
+.hui-guide__results small { font-size: 11px; color: #685951; }
+.hui-guide__results p { margin: 8px 0; line-height: 1.65; }
+.hui-guide__sync { display: flex; align-items: center; justify-content: space-between; min-height: 30px; color: #635951; font-size: 11px; }
+@media (pointer: coarse) {
+  .hui-guide__input input { font-size: 16px; }
+  .hui-shortcuts a, .hui-guide__questions button { min-height: 44px; }
+}
+.pet-companion.hui-companion { width: min(294px, calc(100vw - 20px)); }

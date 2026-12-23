@@ -1,4 +1,4 @@
-import { noteCategories, type NoteCategoryId } from '../content/site'
+import { allNoteCategories, type NoteCategoryId } from '../content/site'
 
 type NoteMeta = {
   title: string
@@ -58,7 +58,7 @@ function readNotes(): Note[] {
       const parts = path.split('/')
       const filename = parts.at(-1) ?? 'note.md'
       const category = parts.at(-2) as NoteCategoryId
-      const categoryInfo = noteCategories.find((item) => item.id === category)
+      const categoryInfo = getCategory(category)
       const { meta, body } = parseFrontmatter(raw)
 
       return {
@@ -73,10 +73,14 @@ function readNotes(): Note[] {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-export const notes = readNotes()
+const allSeedNotes = readNotes()
+const exampleNoteKeys = new Set(['life/welcome', 'study/welcome', 'games/welcome', 'anime/welcome'])
+
+// Keep legacy examples available by URL, but out of the reading library.
+export const notes = allSeedNotes.filter((note) => !exampleNoteKeys.has(`${note.category}/${note.slug}`))
 
 export function getCategory(id: string) {
-  return noteCategories.find((category) => category.id === id)
+  return allNoteCategories.find((category) => category.id === id)
 }
 
 export function getNotesByCategory(category: string) {
@@ -84,7 +88,7 @@ export function getNotesByCategory(category: string) {
 }
 
 export function getNote(category: string, slug: string) {
-  return notes.find((note) => note.category === category && note.slug === slug)
+  return allSeedNotes.find((note) => note.category === category && note.slug === slug)
 }
 
 export function searchNotes(query: string, list = notes) {

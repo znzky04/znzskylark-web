@@ -1,0 +1,183 @@
+{
+  "round": 11,
+  "scope": "Offline development build. Chrome with mouse, keyboard and simulated touch. No physical phone or camera test.",
+  "browser": "159.0.8154.110",
+  "pet": {
+    "scenarios": [
+      "568x320-en",
+      "568x320-zh",
+      "768x1024-zh",
+      "768x1024-en",
+      "1440x900-en",
+      "1440x900-zh",
+      "320x568-zh",
+      "320x568-en",
+      "390x844-zh",
+      "1024x768-zh",
+      "390x844-en",
+      "1024x768-en"
+    ],
+    "completed": 12,
+    "automatic": {
+      "action": "nap",
+      "waitMs": 30752
+    },
+    "actions": [
+      "hop",
+      "star",
+      "groove",
+      "glide",
+      "peek",
+      "nap"
+    ],
+    "checks": [
+      "keyboard and touch",
+      "four edges",
+      "fast drag then navigate",
+      "return focus",
+      "restore across language and refresh",
+      "portrait B via pet",
+      "hide and recall",
+      "reset",
+      "reduced motion"
+    ]
+  },
+  "sprite": {
+    "parts": 16,
+    "reference": "hui-a.webp",
+    "poses": [
+      "neutral",
+      "left",
+      "right",
+      "blink",
+      "rest",
+      "land",
+      "wink",
+      "hop",
+      "music"
+    ],
+    "sweepFrames": 120,
+    "meanChannelError": 1.5801868386243387
+  },
+  "lyric": {
+    "original": "15ccb87f8f26b9c6002bca1073d9f787be3c3aa7b5d2fa17d45a93504816add9",
+    "rgba": "0462e7b76efd3f5f32f6ec7711dbce33e547aafe6ed9cb73ba3fefab1217cc74",
+    "webp": "11c912734e96a1c8b6b5652e090d467f50b5c48d93036d75ecc6b807d265644c",
+    "width": 1088,
+    "height": 1344,
+    "outside": 462147,
+    "openings": 28630,
+    "feather": 7233,
+    "alteredInterior": 0
+  },
+  "site": {
+    "zh": {
+      "passed": 10,
+      "sizes": [
+        "1440x900",
+        "390x844",
+        "1366x768",
+        "375x667",
+        "1024x768",
+        "667x375",
+        "768x1024",
+        "568x320",
+        "880x540",
+        "320x568"
+      ],
+      "projects": [
+        "character",
+        "storm",
+        "workbench",
+        "dialogue",
+        "surf",
+        "gametrace",
+        "skylark",
+        "panelroam"
+      ],
+      "tracks": 6
+    },
+    "en": {
+      "passed": 10,
+      "sizes": [
+        "1440x900",
+        "390x844",
+        "1366x768",
+        "375x667",
+        "1024x768",
+        "667x375",
+        "768x1024",
+        "568x320",
+        "880x540",
+        "320x568"
+      ],
+      "projects": [
+        "character",
+        "storm",
+        "workbench",
+        "dialogue",
+        "surf",
+        "gametrace",
+        "skylark",
+        "panelroam"
+      ],
+      "tracks": 6
+    }
+  },
+  "webgl": {
+    "zh": {
+      "sizes": [
+        "1440x900",
+        "390x844",
+        "568x320",
+        "320x568",
+        "768x1024",
+        "1024x768",
+        "880x540",
+        "375x667",
+        "667x375",
+        "1366x768",
+        "1280x580",
+        "800x600"
+      ],
+      "fallback": true
+    },
+    "en": {
+      "sizes": [
+        "1440x900",
+        "390x844",
+        "568x320",
+        "320x568",
+        "768x1024",
+        "1024x768",
+        "880x540",
+        "375x667",
+        "667x375",
+        "1366x768",
+        "1280x580",
+        "800x600"
+      ],
+      "fallback": true
+    }
+  },
+  "editions": {
+    "passed": 4
+  },
+  "favorites": {
+    "passed": 32
+  },
+  "panelroam": {
+    "passed": 10
+  },
+  "audio": {
+    "accentCounts": [
+      457,
+      336,
+      374,
+      215,
+      195,
+      390
+    ],
+    "tested": "Six tracks, native playback, skip, volume, seek, automatic advance, missing song and retry"
+  }
+}

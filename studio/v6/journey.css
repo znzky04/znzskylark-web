@@ -1,0 +1,73 @@
+/* Nocturne, side II. Two engravings share a single record label. */
+.story .chapter-art.journey{
+  position:relative;aspect-ratio:auto;width:min(100%,73vh);
+  touch-action:pan-y pinch-zoom;user-select:none;
+}
+.story .chapter-art.journey::before{display:none}
+.journey-print{position:relative;aspect-ratio:640/472}
+.journey-print img{display:block;position:absolute;height:auto;transition:transform .75s cubic-bezier(.21,.72,.2,1),opacity .5s,filter .6s}
+.journey-sky{width:100%;inset:0}
+.journey-west,.journey-east{cursor:pointer;transform-origin:50% 90%}
+.journey-west{width:56%;left:-1%;bottom:9%}
+.journey-east{width:48%;right:1%;bottom:12%}
+.journey[data-station="0"] .journey-west{transform:scale(1.05);z-index:1}
+.journey[data-station="0"] .journey-east,
+.journey[data-station="1"] .journey-west{transform:scale(.91);filter:brightness(.79) saturate(.87)}
+.journey[data-station="1"] .journey-east{transform:scale(1.045);z-index:1}
+.journey[data-station="1"]{--rail:75%}
+.journey-track{
+  position:relative;display:grid;grid-template-columns:repeat(2,1fr);margin:1.3cqw 2% 0;
+  color:var(--sub);font-size:clamp(12px,3.1cqw,16px);letter-spacing:.06em;
+}
+.journey-track::before{
+  content:"";position:absolute;inset:11px 5% auto;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent) 14%,#c87845 50%,var(--accent) 86%,transparent);
+}
+.journey-track button{position:relative;padding:26px 0 8px;white-space:nowrap}
+.journey-track button::before,.journey-track i{
+  position:absolute;top:11.5px;left:50%;transform:translate(-50%,-50%) rotate(45deg);
+  width:8px;height:8px;border:1px solid #f2aa60;background:#45171a;box-sizing:border-box;
+}
+.journey-track button::before{content:""}
+.journey-track i{
+  z-index:1;left:var(--rail,25%);width:10px;height:10px;transition:left .6s cubic-bezier(.21,.72,.2,1);
+  pointer-events:none;background:#fff6c9;box-shadow:0 0 0 3px #872919,0 0 0 4px #fdab57,0 0 20px 4px #f87733;
+}
+.journey-track button[aria-pressed="true"]{color:var(--accent)}
+.journey-title{
+  display:flex;align-items:center;justify-content:center;gap:.38em;
+  margin-top:2.4cqw;font:italic 440 7.7cqw/1.16 var(--serif);color:var(--accent);
+}
+.journey-title span{font-style:normal;font-size:.8em}
+.journey-description{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.journey-date button{min-height:24px}
+.journey-date+dd{cursor:pointer}
+.years .journey-date::before{transition:background .28s,box-shadow .28s}
+.years .journey-date:has([aria-pressed="true"])::before{
+  background:#fff2b3;box-shadow:0 0 0 2px #8f321d,0 0 0 3px #e2a35e,0 0 13px 3px #ff782c8f;
+}
+.journey-date [aria-pressed="true"],.journey-date:has([aria-pressed="true"])+dd b{color:#ffdb90}
+@media(max-width:800px) and (min-height:521px){
+  .story .chapter-art.journey{width:min(100%,44vh,380px)}
+  .journey-title{font-size:6.9cqw;margin-top:0}
+}
+@container (max-width:290px){
+  .journey-track{font-size:clamp(11px,4.7cqw,13px);letter-spacing:0}
+}
+@container (max-width:180px){
+  .journey-print{margin-bottom:12px}
+  .journey .journey-track{margin-inline:-6%;font-size:11px}
+  .journey-track button{letter-spacing:-.03em}
+}
+@media(max-height:520px){
+  .story .chapter-art.journey{width:min(100%,max(200px,62vh))}
+  .journey-track{font-size:clamp(11px,4cqw,14px);letter-spacing:0;margin:0}
+  .journey-track button{padding:22px 0 6px}
+  .journey-title{font-size:7cqw;margin:0}
+}
+@media(min-width:801px) and (max-height:740px){
+  .story .diary:has(.journey:not([hidden])){align-self:start;position:sticky;top:0}
+}
+@media(max-width:529px) and (max-height:520px){
+  .story .chapter-art.journey{width:min(100%,245px)}
+}

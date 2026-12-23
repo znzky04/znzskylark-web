@@ -1,0 +1,121 @@
+.audio-control {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.audio-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  color: var(--blue);
+  border: 0;
+  background: transparent;
+}
+
+.audio-control__trigger {
+  position: relative;
+  width: 44px;
+  border-radius: 50%;
+}
+
+.audio-control__trigger:hover,
+.audio-control__trigger[aria-expanded="true"],
+.audio-control__close:hover,
+.audio-control__next:hover {
+  background: var(--pale);
+}
+
+.audio-control__indicator {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.audio-control__panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px 18px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(23 27 22 / 10%);
+}
+
+.audio-control__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.audio-control__heading strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.audio-control__close {
+  width: 44px;
+  margin-right: -10px;
+  border-radius: 50%;
+}
+
+.audio-control__track {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.audio-control__status {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-control__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.audio-control__actions button {
+  flex: 1;
+  gap: 8px;
+  padding-inline: 12px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.audio-control__actions .audio-control__play {
+  color: white;
+  background: var(--blue);
+}
+
+.audio-control__actions .audio-control__play:hover {
+  background: var(--blue-deep);
+}
+
+.audio-control__error {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.audio-control button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}

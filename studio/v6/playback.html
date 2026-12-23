@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>惠的动作对照 · ZNZSKYLARK</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body{overflow:auto;height:auto;min-height:100%;color:#ffeace;background:#110c0f}
+body{font:15px/1.7 "Space Grotesk","Skylark Sans",sans-serif;background:radial-gradient(ellipse at 22% 42%,#632119,transparent 55%);min-height:100dvh}
+main{max-width:1240px;margin:auto;padding:28px clamp(18px,4vw,58px) 50px}
+header,.proof-controls,nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px 15px}
+header{justify-content:space-between;padding-bottom:13px;color:#e9bb79;border-bottom:1px solid #fcda9833}
+a{color:inherit;text-decoration:none}
+h1{font:500 clamp(31px,3.15vw,44px)/1.3 "Skylark Serif",serif;letter-spacing:.05em;margin-bottom:20px}
+h1 i{font-family:Fraunces,serif;color:#e6b876;letter-spacing:0}
+section{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:5%;align-items:center;margin:32px auto}
+.stage{background:radial-gradient(ellipse closest-side,#cd793d2b,transparent);text-align:center}
+canvas{width:min(100%,336px);height:auto;display:block;margin:auto}
+button{font:inherit;padding:.44em .18em;color:#efd3b7;cursor:pointer}
+button:hover,button:focus-visible,[aria-pressed=true]{color:#ffcd7f;box-shadow:inset 0 -2px #ef5836}
+nav{border-block:1px solid #edc98e49;padding:9px 0}
+.proof-controls{margin:17px 0}
+#toggle{background:#eab86b;color:#211317;min-width:76px;margin-right:5px;padding:.42em .8em}
+small,output{color:#e3b985;letter-spacing:.06em}
+#strip{display:flex;gap:5px;overflow:auto;padding:10px 0;scrollbar-width:thin;scrollbar-color:#e9bb79 transparent}
+#strip button{flex:1 0 74px;text-align:center;font-size:12px}
+#strip canvas{width:76px;max-width:100%}
+#strip [aria-pressed=true]{background:#bb44332c}
+@media(max-width:640px){section{grid-template-columns:1fr;margin:8px 0;gap:5px}canvas{width:min(216px,29vh)}h1{font-size:27px;margin-bottom:10px}main{padding:12px 16px}nav,.proof-controls{gap:3px 12px;font-size:14px}.proof-controls{margin:8px 0}#strip button{flex-basis:58px}#strip canvas{width:58px}button{padding:.35em 0}#strip{margin-top:8px}}
+.stage{display:flex;align-items:end;justify-content:center}
+.stage.solo figure:first-child{display:none}
+figure{position:relative;width:50%;max-width:312px;isolation:isolate}
+.solo figure{width:72%}
+figcaption{position:relative;display:inline-block;margin-top:9px;color:#e7bc80;letter-spacing:.18em;font-size:13px}
+figure:first-child figcaption{color:#d4bdae}
+figure:before{content:"";position:absolute;top:calc((100% - 32px)*.9);width:65%;height:6%;left:17.5%;border-radius:50%;background:radial-gradient(ellipse,#ed9d587d,transparent 70%);border-bottom:1px solid #ffddaa80;transform:scaleX(var(--shadow,1));opacity:var(--shadow,1);z-index:-1}
+.stage canvas{width:100%;transform:translateX(var(--sweep,0))}
+#strip{position:relative}
+#note{display:block;margin-top:12px;min-height:3.5em}
+@media(max-width:850px){section{grid-template-columns:1fr;gap:14px}.stage figure{max-width:min(210px,23vh)}.stage.solo figure{max-width:min(230px,25vh)}}
+</style>
+</head>
+<body>
+<main>
+<header><span>MEGUMI　 /　16</span><a href="nocturne.html">返回首页 ↗</a></header>
+<section>
+ <div class="stage">
+   <figure><canvas id="before" width="336" height="384" aria-label="第十四轮原画"></canvas><figcaption>第 14 轮 · 原画</figcaption></figure>
+   <figure><canvas id="main" width="336" height="384" aria-label="本轮动作"></canvas><figcaption id="caption">本轮</figcaption></figure>
+ </div>
+ <div>
+  <h1>动作对照 <i>Megumi</i></h1>
+  <nav aria-label="动作"></nav>
+  <div class="proof-controls">
+   <button id="toggle">暂停</button><button id="back">上一帧</button><button id="next">下一帧</button><button id="slow" aria-pressed="false">半速</button>
+  </div>
+  <output></output>
+ </div>
+</section>
+<div id="strip" aria-label="逐帧画面"></div>
+<small id="note"></small>
+</main>
+<script src="sprite.js"></script>
+<script src="performance.js"></script>
+<script>
+(async()=>{
+ const $=s=>document.querySelector(s),stage=$('.stage');
+ const [draw,drawBefore]=await Promise.all([createHuiSprite($('#main')),createHuiSprite($('#before'))]);
+ const names={hop:'蹦一下',wave:'打招呼',drag:'拎起',land:'落地',groove:'踩节拍',walk:'加油',peek:'小惊喜',nap:'打盹',idle:'眨眼'};
+ const {sequences,travel,cel,trails}=huiPerformance;
+ // In the review room, keep the decoded mobile fallback frames directly seekable.
+ const sheets={};
+ await Promise.all(['wave','hop','nap','peek','walk','groove','touch'].map(async name=>{
+   const img=new Image();img.src='assets/megumi/'+name+'.webp';
+   try{await img.decode();sheets[name]=img}catch{/* Show the key drawings instead. */}
+ }));
+ function sample(i){
+   if(sheets[mode])return {index:i,image:sheets[mode],key:mode+'-'+i};
+   if(sheets.touch&&(mode==='land'||mode==='drag')){
+     const tile=mode==='land'?i+36:i<25?i:48-i;
+     if(tile>=0&&tile<48)return {index:tile,image:sheets.touch,key:'touch-'+tile,touch:true};
+   }
+ }
+ const old={
+    hop:[["b0",67],["ready",33],["soft",33],["dip",34],["load",33],["crouch",33],["sink",67],["load",33],["soft",34],["rise",66],["pop",67],["b2",233],["pop",67],["rise",67],["ready",33],["soft",33],["dip",34],["load",66],["dip",34],["soft",33],["ready",33],["b0",167]],
+    wave:[["b0",67],["arc1",33],["mid1",33],["arc2",34],["mid2",33],["arc3",33],["salute4",34],["arc4",33],["mid6",33],["mid3",34],["arc5",33],["salute2",33],["mid4",34],["arc6",33],["salute3",67],["arc6",33],["mid4",33],["salute2",34],["arc5",33],["mid3",33],["mid6",34],["arc7",66],["mid6",34],["mid3W",33],["salute2W",33],["mid4W",100],["salute2W",34],["mid3W",33],["mid6",33],["arc4",34],["salute4",33],["arc3",33],["mid2",34],["arc2",33],["mid1",33],["arc1",34],["b0",166]],
+    drag:[["hang",167],["right1",66],["driftR",67],["right3",67],["trailingR",200],["right3",33],["driftR",33],["right1",34],["hang",66],["left1",34],["driftL",33],["left3",33],["trailingL",234],["left3",66],["driftL",67],["left1",67],["hang",466]],
+    land:[["hang",100],["ready",33],["soft",34],["dip",66],["soft",67],["ready",67],["b0",166]],
+    idle:[["b0",2433],["low",67],["shut",100],["low",33],["b0",3634],["low",33],["shut",67],["low",33],["b0",167],["shut",66],["low",34]],
+    groove:[["b0",67],["beat0",100],["rock",133],["tune",167],["rock",100],["beat0",133],["b4",100],["beat1",133],["beat2",200],["beat1",100],["b4",100],["beat0",134],["rock",100],["tune",133],["rock",133],["beat0",134],["b0",133]],
+    walk:[["b0",67],["wavea",100],["march",100],["step2",133],["step0",100],["step1",167],["step0",100],["march",133],["step2",133],["step0",100],["step1",167],["step0",100],["wavea",133],["b0",134]],
+    peek:[["b0",67],["lift",100],["peek0",100],["peek1",333],["peek0",67],["peek2",400],["peek0",100],["lift",66],["wink",200],["b0",134]],
+    nap:[["b0",100],["low",267],["tired",233],["lean",167],["seat",200],["b3",400],["snooze",633],["b3",433],["snooze",567],["b3",267],["seat",200],["cuddle",166],["lean",134],["tired",133],["low",133],["b0",167]]
+ };
+  const head={rise:42,pop:25,b2:15}; // Y of the headset in each registered cell
+  const span=list=>list.reduce((sum,[,ms])=>sum+ms,0);
+  const launch=span(old.hop.slice(0,9)),flight=span(old.hop.slice(9,14));
+
+  // Only the entire drawing travels. Keep the contact shadow on the floor.
+  function previousTravel(mode,at,name,sway=0,vertical=0){
+    if(mode==='hop'&&name in head){
+      const t=Math.max(0,Math.min(1,(at-launch)/flight)),height=4*t*(1-t);
+      return {x:0,y:54-49*height-head[name],ground:1-.64*height};
+    }
+    if(mode==='drag'){
+      const pickup=Math.max(0,1-at/105);
+      return {x:sway*11,y:11*pickup*pickup+vertical*9,ground:0};
+    }
+    if(mode==='land'){
+      const t=Math.min(1,at/old.land[0][1]);
+      return {x:sway*11*(1-t),y:vertical*9*(1-t)+(trails.includes(name)?13*t*t:0),ground:.5+.5*t};
+    }
+    if(mode==='groove'||mode==='walk'){
+     const t=at/span(old[mode]),s=Math.sin(Math.PI*t)**2;
+     const stride=mode==='walk'?Math.max(0,Math.sin(t*8*Math.PI)):0;
+     return {x:7*s*Math.sin(t*4*Math.PI),y:-s*(stride*13+2),ground:1-.26*s*stride};
+   }
+   return {x:0,y:0,ground:1};
+  }
+ const duration=list=>list.reduce((sum,[,ms])=>sum+ms,0);
+ let frames,mode,index=0,elapsed=0,rate=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,previous=0;
+ let start=0,total=0,oldTotal=0;
+ function render(){
+   const at=start+elapsed,pose=frames[index][0];
+   let sway=0;
+   if(mode==='drag'){
+     const from=trails.indexOf(frames[Math.max(0,index-1)][0]);
+     const to=trails.indexOf(pose);
+     sway=(from+(to-from)*Math.min(1,elapsed/45)-4)/4;
+   }
+   const {x,y,ground}=travel(mode,at,pose,sway);
+   draw(pose,x,y,sample(index));
+   $('#main').parentElement.style.setProperty('--shadow',ground);
+   if(!old[mode])return;
+   const prior=at>=oldTotal?(mode==='drag'?'hang':'b0'):cel(old[mode],at);
+   const prev=previousTravel(mode,at,prior,sway);
+   drawBefore(prior,prev.x,prev.y);
+   $('#before').parentElement.style.setProperty('--shadow',prev.ground);
+   // The proof plays a repeatable left/right sweep. The homepage reads the actual pointer.
+   const sweep=mode==='drag'?Math.min(1,Math.max(0,(at-120)/1030)):0;
+   stage.style.setProperty('--sweep',(-16*Math.sin(Math.PI*sweep)**2)+'%');
+ }
+ function paint(){
+   start=duration(frames.slice(0,index));
+   $('output').textContent='第 '+(index+1)+' / '+frames.length+' 格　 ·　 '+frames[index][1]+' ms';
+   const strip=$('#strip');
+   [...strip.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+   const b=strip.children[index];
+   if(b.offsetLeft<strip.scrollLeft||b.offsetLeft+b.offsetWidth>strip.scrollLeft+strip.clientWidth)
+     strip.scrollLeft=b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2;
+   render();
+ }
+ function pause(value){playing=!value;$('#toggle').textContent=value?'播放':'暂停'}
+ function seek(i){pause(true);index=(i+frames.length)%frames.length;elapsed=0;paint()}
+ function select(id){
+   mode=id;frames=sequences[id];index=0;elapsed=0;
+   if(sheets[id]||sheets.touch&&['drag','land'].includes(id)){
+     const length=id==='drag'?49:id==='land'?12:Math.round(duration(frames)*.03);
+     frames=Array.from({length},(_,i)=>{
+       const ms=Math.round(i*1000/30),name=id==='drag'?trails[Math.round((i<25?i:48-i)/3)]:cel(sequences[id],ms);
+       return [name,Math.round((i+1)*1000/30)-ms];
+     });
+   }
+   total=duration(frames);oldTotal=duration(old[id]||[]);
+   stage.classList.toggle('solo',!old[id]);stage.style.setProperty('--sweep','0%');
+   $('#caption').textContent='第 16 轮 · '+(sample(0)?'补间':'原画');
+   $('#note').textContent=id==='drag'?'这里按固定速度扫过摆腿姿势。回到首页试试突然反向和停手。':'左侧按第 14 轮原画计时，右侧可逐格检查。呼吸、跟随鼠标和音乐节拍请回首页体验。';
+   for(const b of $('nav').children)b.setAttribute('aria-pressed',String(id===b.dataset.id));
+   const strip=$('#strip');strip.replaceChildren();
+   frames.forEach(([pose,ms],i)=>{
+     draw(pose,0,0,sample(i));const b=document.createElement('button'),c=document.createElement('canvas');
+     c.width=168;c.height=192;c.getContext('2d').drawImage($('#main'),0,0,168,192);
+     b.append(c,ms+' ms');b.setAttribute('aria-label','第 '+(i+1)+' 格');b.onclick=()=>seek(i);strip.append(b);
+   });
+   strip.scrollLeft=0;paint();
+ }
+ for(const [id,title] of Object.entries(names)){
+   const b=document.createElement('button');b.dataset.id=id;b.textContent=title;
+   b.onclick=()=>{select(id);history.replaceState(null,'','#'+id)};$('nav').append(b);
+ }
+ $('#slow').onclick=e=>{rate=rate===1 ? .5 : 1;e.currentTarget.setAttribute('aria-pressed',String(rate===.5))};
+ $('#toggle').onclick=()=>pause(playing);
+ $('#back').onclick=()=>seek(index-1);$('#next').onclick=()=>seek(index+1);
+ const requested=location.hash.slice(1);
+ pause(!playing);select(Object.hasOwn(names,requested)?requested:'hop');
+ function step(now){
+   if(playing){
+     elapsed+=Math.min(now-previous,80)*rate;
+     const cycle=Math.max(total,oldTotal)+340;
+     if(start+elapsed>=cycle){index=0;elapsed=0;paint()}
+     else if(index<frames.length-1&&elapsed>=frames[index][1]){
+       do{elapsed-=frames[index++][1]}while(index<frames.length-1&&elapsed>=frames[index][1]);
+       paint();
+     }else render();
+   }
+   previous=now;requestAnimationFrame(step);
+ }
+ requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

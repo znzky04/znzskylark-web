@@ -1,0 +1,91 @@
+.syn-inner .notes-library.author-workspace {
+  --desk-ink: #151633;
+  --desk-paper: #fff9e9;
+  --desk-cobalt: #303dca;
+  --desk-lime: #e4f681;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--syn-side) clamp(3rem, 6vw, 6rem);
+  background: var(--desk-paper);
+}
+.syn-inner .author-workspace > .notes-back-link {
+  margin-block: .6rem;
+  color: var(--desk-ink);
+}
+.syn-inner .author-workspace .notebook-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  padding: clamp(1.6rem, 3.7vw, 4rem);
+  color: var(--desk-paper);
+  background: var(--desk-ink);
+  border-bottom: 5px solid var(--desk-ink);
+}
+.author-workspace .notebook-heading::before {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: 0 0 0 52%;
+  background: repeating-linear-gradient(102deg, transparent 0 8px, #828dff 8px 9px, transparent 9px 14px), var(--desk-cobalt);
+  clip-path: polygon(31% 0, 100% 0, 100% 100%, 0 100%);
+}
+.syn-inner .author-workspace .notebook-heading h1 {
+  font-family: var(--book-serif);
+  font-size: clamp(2.65rem, 6vw, 6rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+.author-workspace .notebook-heading h1 span { color: var(--desk-lime); }
+.syn-inner .author-workspace .notes-new-entry {
+  border: 1px solid var(--desk-ink);
+  background: var(--desk-lime);
+  color: var(--desk-ink);
+  padding: .75rem 1.2rem;
+  box-shadow: 4px 4px 0 var(--desk-ink);
+  font-size: 1rem;
+}
+.author-workspace .notes-new-entry:is(:focus-visible, :hover) { outline: 3px solid var(--desk-paper); outline-offset: 3px; }
+.syn-inner .author-workspace .author-workspace-layout {
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.author-workspace .notebook-search {
+  border-bottom: 3px solid var(--desk-ink);
+  padding-block-end: .8rem;
+}
+.syn-inner .author-workspace .notebook-search h2 { font: 750 clamp(1.4rem, 2.4vw, 2.1rem)/1.3 var(--book-serif); }
+.author-workspace .notebook-search h2 span { color: var(--desk-cobalt); font-size: .95rem; }
+.author-workspace .notes-search-input { width: min(100%, 17rem); background: transparent; border: 0; border-bottom: 1px solid var(--desk-ink); }
+.author-workspace .author-record-row { flex-wrap: wrap; gap: .55rem 1rem; border-color: #a6a0a2; }
+.author-workspace .author-record-row > div { flex: 1 1 12rem; }
+.author-workspace .author-record-title { font-family: var(--book-serif); font-weight: 700; }
+.author-workspace .author-record-row .notes-text-button { margin: 0; }
+.syn-inner .author-workspace .author-workspace-tools {
+  position: relative;
+  gap: 1.4rem;
+  padding: 1.5rem clamp(1rem, 2.2vw, 2rem);
+  border: 0;
+  border-top: 7px solid var(--desk-lime);
+  background: var(--desk-ink);
+  color: var(--desk-paper);
+}
+.author-workspace-tools .author-tool-section { border-color: #646479; padding-bottom: 1.4rem; }
+.syn-inner .author-workspace-tools .author-tool-section h2 { color: var(--desk-lime); font-family: var(--book-serif); font-size: 1.45rem; }
+.syn-inner .author-workspace-tools .author-tool-section p { color: #e5dfd6; }
+.author-workspace-tools .author-login-form input { border: 0; border-bottom: 2px solid #898aab; background: #272844; color: var(--desk-paper); }
+.author-workspace-tools :is(.notes-backup-button,.notes-cloud-button) { color: var(--desk-paper); border-color: #898aab; }
+.author-workspace-tools :is(.notes-backup-button,.notes-cloud-button):hover { color: var(--desk-ink); background: var(--desk-lime); }
+.syn-inner .author-workspace-tools :is(button,input):focus-visible { outline: 2px solid var(--desk-lime); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .syn-inner .author-workspace .notebook-heading { display: grid; justify-items: start; }
+  .author-workspace .notebook-heading::before { inset-inline-start: 67%; }
+  .author-workspace .notebook-search { align-items: start; gap: .5rem; }
+  .author-workspace .notes-search-input { width: 100%; }
+}
+.author-writing-links { display: grid; justify-items: start; gap: .65rem; }
+.author-writing-links a + a { font-size: .88rem; text-underline-offset: .22em; }
+.private-pair-code strong { display: block; margin: .4rem 0; color: var(--desk-lime); letter-spacing: .12em; overflow-wrap: anywhere; }
+.private-disconnect { padding: .5rem 0; margin-top: .5rem; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+.workspace-private-tools > summary { cursor: pointer; padding-block: .7rem; color: var(--desk-paper); }
+.workspace-private-tools > summary:focus-visible { outline: 2px solid var(--desk-lime); }

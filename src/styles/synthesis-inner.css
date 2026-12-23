@@ -1,0 +1,161 @@
+.syn-inner {
+  --surface: #f8f3e7;
+  --paper-shadow: #e8e0cd;
+  --pale: #eee7d6;
+  --ink: var(--syn-ink);
+  --muted: #615747;
+  --line: #bcb09c;
+  --accent: var(--syn-lime);
+  --blue: var(--syn-blue);
+  --book-serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+.syn-inner > [data-route-content] { flex: 1; min-width: 0; }
+.syn-inner .syn-header nav a[aria-current] { color: var(--syn-lime); text-decoration: underline; text-underline-offset: .46em; text-decoration-thickness: 2px; }
+.syn-inner .notes-library:not(.journal-index), .syn-inner .notes-writing-shell, .syn-inner .not-found { width: min(90%, 76rem); max-width: none; margin-inline: auto; }
+.syn-inner .notes-back-link, .syn-inner .notes-text-button { color: var(--syn-blue); font-weight: 650; }
+.syn-inner .notes-back-link:where(:hover, :focus-visible) { text-decoration: underline; }
+.syn-inner .notes-new-entry, .syn-inner .notes-save-button { background: var(--syn-blue); border-color: var(--syn-blue); color: #fff9e9; }
+.syn-inner .notes-new-entry:hover, .syn-inner .notes-save-button:hover { background: #151f82; }
+
+/* Journal cover and contents */
+.syn-inner .journal-index { padding: 0 0 clamp(4rem, 8vw, 8rem); }
+.journal-cover {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: clamp(13rem, 22vw, 20rem);
+  padding: clamp(2rem, 4.6vw, 4.5rem) var(--syn-side);
+  background: #2638b7;
+  color: #fff7e4;
+}
+.journal-cover h1 { margin: 0; font-size: clamp(3.25rem, 1.5rem + 5.5vw, 7rem); line-height: 1.06; font-weight: 830; letter-spacing: -.04em; }
+.journal-cover h1 span { color: var(--syn-lime); }
+.journal-cover p { margin-top: 1.1rem; font-size: clamp(.9rem, .8rem + .4vw, 1.15rem); line-height: 1.7; font-weight: 500; }
+.notebook-fold { width: min(100%, 35rem); height: auto; justify-self: end; }
+.journal-catalog { width: min(90%, 76rem); margin-inline: auto; }
+.journal-catalog .notebook-controls { gap: 1rem; padding-block: 1rem; border-bottom: 2px solid var(--syn-night); }
+.journal-catalog .notebook-tabs { gap: 0; }
+.journal-catalog .notebook-tabs a { position: relative; padding: .5rem .9rem; align-items: baseline; }
+.journal-catalog .notebook-tabs a[aria-current] { color: var(--syn-blue); font-weight: 800; background: none; }
+.journal-catalog .notebook-tabs a[aria-current]::after { content: ''; position: absolute; inset: auto .9rem 0; border-bottom: 3px solid currentColor; }
+.journal-catalog .notes-search-input { background: #fffaf0; }
+.journal-catalog .notebook-index-heading { padding-block: 1.6rem .75rem; }
+.journal-catalog .notebook-index-heading h2 { font-size: 1rem; color: var(--syn-ink); font-weight: 750; }
+.journal-catalog .notes-library-status { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; padding-block: .5rem; }
+.journal-catalog .notes-library-status > .notes-text-button { margin: 0; }
+.journal-results { border-top: 1px solid var(--line); }
+.syn-inner .note-index-row { gap: 1rem 1.6rem; }
+.syn-inner .note-index-meta span { font-weight: 720; color: var(--syn-blue); }
+.syn-inner .note-index-copy h3 { color: var(--syn-ink); font-weight: 700; text-wrap: balance; }
+.syn-inner .note-index-copy p { font-size: .9rem; }
+.syn-inner .note-index-row > svg { color: var(--syn-blue); }
+.journal-results[data-featured="true"] { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 6rem); border-top-color: var(--syn-ink); }
+.journal-results[data-featured="true"] .note-index-row { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: baseline; gap: .75rem 1rem; grid-column: 2; }
+.journal-results[data-featured="true"] .note-index-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; }
+.journal-results[data-featured="true"] .note-index-meta span { margin: 0; }
+.journal-results[data-featured="true"] .note-index-row:first-child { grid-column: 1; grid-row: 1 / span 2; }
+.journal-results[data-featured="true"] .note-index-row:first-child h3 { font: 650 clamp(2rem, 1.5rem + 1.9vw, 3.6rem)/1.23 var(--book-serif); letter-spacing: -.035em; }
+.journal-results[data-featured="true"] .note-index-row:first-child svg { width: 1.75rem; height: 1.75rem; }
+.journal-results[data-featured="true"] .note-index-row:nth-child(n+4) { grid-column: 1 / -1; grid-template-columns: 8rem minmax(0, 1fr) auto; }
+.journal-results[data-featured="true"] .note-index-row:nth-child(n+4) .note-index-meta { grid-column: auto; display: block; }
+
+/* Reading column */
+.syn-inner .notes-reading { padding-block: 1.5rem clamp(4rem, 8vw, 8rem); }
+.syn-inner .notes-article-navigation { margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+.syn-inner .notes-paper { max-width: 57rem; margin-inline: auto; }
+.syn-inner .notes-article-heading { padding-block: clamp(1.5rem, 4vw, 4rem) 2rem; border-color: var(--syn-ink); }
+.syn-inner .notes-eyebrow { color: var(--syn-blue); font-size: .85rem; font-weight: 750; text-decoration: underline; text-underline-offset: .28em; min-height: 44px; }
+.syn-inner .notes-paper .notes-article-heading h1 { max-width: 18em; margin-top: .2em; font: 660 clamp(2.1rem, 1.5rem + 2.6vw, 4.65rem)/1.19 var(--book-serif); letter-spacing: -.035em; text-wrap: balance; }
+.syn-inner .notes-article-date { margin-top: 1.1rem; }
+.syn-inner .notes-article-summary { margin-top: 1rem; max-width: 60ch; font-size: clamp(1rem, .9rem + .44vw, 1.3rem); color: #46384a; }
+.syn-inner .notes-article-body { max-width: 68ch; padding-top: 1.25rem; }
+.syn-inner .notes-article-body .content-prose { font-size: clamp(1rem, .94rem + .25vw, 1.15rem); line-height: 1.95; text-wrap: pretty; }
+.syn-inner .content-prose a { color: var(--syn-blue); }
+
+/* Author tools */
+.syn-inner .author-workspace { padding-top: 1.7rem; }
+.syn-inner .author-workspace > .notes-back-link { margin-bottom: .7rem; }
+.syn-inner .author-workspace .notebook-heading { padding: clamp(1.4rem, 3.4vw, 3.3rem); background: var(--syn-night); border: 0; color: #f9f1dc; }
+.syn-inner .author-workspace .notebook-heading h1 { color: inherit; font-size: clamp(2.25rem, 1.5rem + 2.8vw, 4.5rem); font-weight: 780; margin: 0; }
+.syn-inner .author-workspace .notebook-heading .notebook-intro { color: #e2deed; }
+.syn-inner .author-workspace .notes-new-entry { background: var(--syn-lime); color: var(--syn-ink); border: 0; padding-inline: 1.3rem; }
+.syn-inner .author-workspace-layout { grid-template-columns: minmax(0, 1.5fr) minmax(16rem, .8fr); gap: clamp(2rem, 5vw, 6rem); }
+.syn-inner .author-workspace-tools { background: var(--paper-shadow); padding: clamp(1rem, 2.4vw, 2rem); gap: 1.6rem; border-top: 3px solid var(--syn-blue); }
+.syn-inner .author-tool-section:last-child { border: 0; padding-bottom: 0; }
+.syn-inner .author-records h2, .syn-inner .author-tool-section h2 { font-size: 1.15rem; }
+.syn-inner .author-login-form input { background: #fffaf0; }
+.syn-inner .notes-writing-shell { max-width: 65rem; padding-top: clamp(1rem, 2.4vw, 2.5rem); }
+.syn-inner .notes-writing-toolbar { padding: .65rem 1rem; gap: .5rem 1rem; background: var(--syn-night); color: #f6f1de; border: 0; }
+.syn-inner .notes-writing-toolbar .notes-tool-button { color: inherit; }
+.syn-inner .notes-writing-toolbar .notes-tool-button:hover { color: var(--syn-night); }
+.syn-inner .notes-writing-toolbar .notes-save-status { color: #ddddf6; }
+.syn-inner .notes-writing-toolbar .notes-save-status.notes-error { color: #ffab93; }
+.syn-inner .notes-writing-toolbar .notes-save-button { background: var(--syn-lime); color: var(--syn-ink); border: 0; }
+.syn-inner .notes-writing-toolbar :focus-visible { outline-color: #f9f3dc; }
+.syn-inner .notes-writing-body { max-width: 50rem; }
+.writing-heading { color: var(--syn-blue); font-size: 1rem; line-height: 1.7; font-weight: 740; }
+.syn-inner .notes-title-input { margin-top: .5rem; font-family: var(--book-serif); font-weight: 650; font-size: clamp(1.95rem, 1.4rem + 1.7vw, 3.35rem); }
+.syn-inner .notes-editor-tools { border-top: 2px solid var(--syn-ink); }
+.syn-inner .notes-editor-tools button.is-active { background: var(--syn-blue); color: #fff9eb; }
+.syn-inner .notes-leave-dialog { border-top: 5px solid var(--syn-blue); }
+.syn-inner .not-found > p:first-child { color: var(--syn-blue); font: 800 clamp(5rem, 3rem + 9vw, 11rem)/.96 'Barlow Condensed',sans-serif; }
+.syn-inner .not-found .action-button { background: var(--syn-blue); color: #fff9e9; }
+
+/* Case spread */
+.syn-inner .studio-case { --case-paper: var(--surface); --case-ink: var(--syn-ink); --case-line: var(--line); --case-muted: var(--muted); }
+.syn-inner .studio-case__intro { padding: clamp(1.6rem, 4vw, 4.25rem); gap: clamp(1.5rem, 4vw, 4rem); background: var(--syn-night); color: #f9f3e2; }
+.syn-inner .studio-case__intro h1 { color: inherit; font-size: clamp(3.5rem, 2rem + 4vw, 7.8rem); }
+.syn-inner .studio-case__intro h1 span:last-child { color: var(--syn-lime); }
+.syn-inner .studio-case__intro-copy p { color: #dcdef1; }
+.syn-inner .studio-case__intro-copy .studio-case__lead { color: #fff6de; }
+.syn-inner .studio-case__intro-copy .studio-case__project-name { color: #bbc7ff; }
+.syn-inner .studio-case__back, .syn-inner .studio-case__read, .syn-inner .studio-case__snapshot-note a { color: var(--syn-blue); }
+.syn-inner .studio-case__snapshot { padding-inline: clamp(1rem, 3.8vw, 3.5rem); background: #dce5b6; }
+.syn-inner .studio-case__snapshot-note { margin-top: 1rem; }
+.syn-inner .studio-case__contents { border-color: var(--syn-blue); }
+.syn-inner .studio-case__section-heading h2 { color: #232f8b; }
+
+@media (min-width: 900px) {
+  .syn-inner .journal-catalog { width: auto; max-width: 76rem; margin-left: max(var(--syn-side), calc((100% - 76rem) / 2)); margin-right: max(164px, calc((100% - 76rem) / 2)); }
+  .syn-inner .notes-library.notes-reading.page-width { width: auto; margin-left: max(var(--syn-side), calc((100% - 68rem) / 2)); margin-right: max(164px, calc((100% - 68rem) / 2)); }
+}
+@media (max-width: 760px) {
+  .journal-cover { min-height: 10rem; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); gap: .2rem; padding-block: 1.65rem; }
+  .journal-cover h1 { font-size: clamp(2.35rem, 1.5rem + 3.5vw, 3.4rem); }
+  .journal-cover p { font-size: .85rem; }
+  .notebook-fold { transform: scale(1.24); transform-origin: right center; }
+  .journal-catalog { width: calc(100% - 2 * var(--syn-side)); }
+  .journal-catalog .notebook-controls { display: grid; gap: .7rem; }
+  .journal-catalog .notebook-tabs { flex-wrap: wrap; column-gap: .65rem; }
+  .journal-catalog .notebook-tabs a { padding-inline: .15rem; gap: .26rem; }
+  .journal-catalog .notebook-tabs a[aria-current]::after { inset-inline: .15rem; }
+  .journal-catalog .notes-search-input { width: 100%; }
+  .journal-catalog .notebook-index-heading { padding-block: 1.1rem .6rem; }
+  .journal-results[data-featured="true"] { display: block; }
+  .journal-results[data-featured="true"] .note-index-row:nth-child(n) { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .journal-results[data-featured="true"] .note-index-row:nth-child(n) .note-index-meta { grid-column: 1 / -1; display: flex; }
+  .journal-results[data-featured="true"] .note-index-row:first-child h3 { font-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.7rem); }
+  .syn-inner .note-index-row { padding-block: 1.35rem; }
+  .syn-inner .notes-library:not(.journal-index), .syn-inner .notes-writing-shell, .syn-inner .not-found { width: calc(100% - 2 * var(--syn-side)); }
+  .syn-inner .notes-reading { padding-block-start: .6rem; }
+  .syn-inner .notes-article-heading { padding-block: 1rem 1.7rem; }
+  .syn-inner .notes-paper .notes-article-heading h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  .syn-inner .author-workspace-layout { grid-template-columns: 1fr; }
+  .syn-inner .author-workspace .notebook-heading { gap: 1.25rem; }
+  .syn-inner .notes-writing-toolbar { gap: .35rem; padding-inline: .6rem; }
+  .syn-inner .studio-case__intro { grid-template-columns: 1fr; }
+  .syn-inner .studio-case__intro h1 { font-size: clamp(2.65rem, 1.4rem + 6vw, 5rem); }
+}
+@media (max-width: 370px) {
+  .syn-inner .syn-brand { font-size: .65rem; gap: 3px; }
+  .syn-inner .syn-header nav a { font-size: .8rem; }
+}
+@media (forced-colors: active) {
+  .syn-inner .notes-editor-tools button.is-active { outline: 2px solid Highlight; }
+}
