@@ -2,7 +2,7 @@
 
 **当前正式版　[v27.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v27.0.0)　·　第 27 轮　·　2026 年 12 月 23 日上线**
 
-[**进入网站 ↗**](https://znzskylark.150-109-198-209.sslip.io/)　[English](https://znzskylark.150-109-198-209.sslip.io/?lang=en)　[作品选集](https://znzskylark.150-109-198-209.sslip.io/#work)　[简历](https://znzskylark.150-109-198-209.sslip.io/#resume)　[记录空间](https://znzskylark.150-109-198-209.sslip.io/#notes)　[重播开屏](https://znzskylark.150-109-198-209.sslip.io/?splash=1)
+[**进入网站 ↗**](https://znzskylark.150-109-198-209.sslip.io/)　[English](https://znzskylark.150-109-198-209.sslip.io/?lang=en)　[作品选集](https://znzskylark.150-109-198-209.sslip.io/#work)　[简历](https://znzskylark.150-109-198-209.sslip.io/#resume)　[记录空间](https://znzskylark.150-109-198-209.sslip.io/#notes)　[重播开屏](https://znzskylark.150-109-198-209.sslip.io/?splash=1)　[历代个人网站](#历代个人网站)
 
 [![周恩泽的个人网站，黑胶唱片、惠的立绘封套和自述目录](studio/docs/round27/home.jpg)](https://znzskylark.150-109-198-209.sslip.io/)
 
@@ -26,6 +26,18 @@
 | ![手机首页与 Q 版惠](studio/docs/round27/mobile.jpg) | ![游戏收藏](studio/docs/round27/collection.jpg) | ![六首选曲与我的短评](studio/docs/round27/sound.jpg) |
 
 </details>
+
+## 历代个人网站
+
+从四个笔记栏目，到一张能翻开的唱片，我一直想把喜欢的东西和日常记录放在一起。点版本名可以看源码，上一版的几个页面也还能直接逛。
+
+| 时间 | 版本与源码 | 这一版的变化 |
+| --- | --- | --- |
+| 2026.12 | [ZNZSKYLARK · 黑胶首页](https://github.com/znzky04/znzskylark-web/tree/v27.0.0/studio/v6)　**当前版** | 让惠出现在唱片封套上，把自述、音乐和作品放进同一个开场。 |
+| 2026.11 | [合奏 · 上一版首页](https://github.com/znzky04/znzskylark-web/tree/v27.0.0/src/components/synthesis) | 把不同的首页实验合在一起。还可以打开[旧首页](https://znzskylark.150-109-198-209.sslip.io/?legacy=1)，去[私人电台](https://znzskylark.150-109-198-209.sslip.io/worlds/radio)听歌，或沿着[兴趣地图](https://znzskylark.150-109-198-209.sslip.io/worlds/atlas)找作品。 |
+| 2026.09 | [LARKHESIA · 视觉重做](https://github.com/znzky04/znzskylark-web/tree/bb3eff09bd493d564e8cc6977b6e2a10a2b16ff2) | 用几何字标和 WebGL 星空开场，让访客自己翻看画廊。 |
+| 2026.07–08 | [znzskylark-web · 早期版本](https://github.com/znzky04/znzskylark-web/tree/pre-larkhesia-redesign-2026-09-13) | 用 React 重做首页，加入开机动画、背景音乐和富文本写作。 |
+| 2026.05 | [MyWeb · 独立仓库](https://github.com/znzky04/MyWeb) | 用 Next.js 搭起双语主页，把生活、学习、游戏和动画写进四个 Markdown 栏目。 |
 
 ## 这版是怎么做出来的
 
