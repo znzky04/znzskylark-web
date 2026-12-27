@@ -3,7 +3,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {root,dep,hash}=require('./package14.cjs');
-const work=path.join(root,'local/r27'),meta=JSON.parse(fs.readFileSync(path.join(work,'candidate.json')));
+const {stage:work}=require('./writer21.cjs'),meta=JSON.parse(fs.readFileSync(path.join(work,'candidate.json')));
 const site=path.join(work,meta.directory,'www'),prefix=meta.prefix;
 const output=path.join(work,meta.directory,'qa');
 const types={...require('./mime.cjs').types,mp3:'audio/mpeg',ogg:'audio/ogg',webmanifest:'application/manifest+json',ttf:'font/ttf',png:'image/png',jpg:'image/jpeg'};
@@ -118,9 +118,13 @@ async function run(width,height){
       await go('/'+(en?'?lang=en':'')+'#resume','.cv-main',en?'cv-en':'cv-zh');
       await contacts('.cv-heading address',1);
       assert.match(await one('.cv-main').innerText(),/CelFrame/);
-      assert.equal(await p.locator('.cv-main [data-resume-work]').count(),7);
+      assert.equal(await p.locator('.cv-sheet [data-resume-work]').count(),7);
+      assert.equal(await p.locator('.cv-main .cv-case').count(),7);
+      const cv=await one('.cv-main').innerText();
+      for(const label of ['MyTalkingAvatar','2026.05','Dify','MCP','2.35','167','SURF 2025','Persona Storm','Skylark','VoiceLetters','VoxCPM2','30','16',en?'Suzhou Baizhitong':'苏州百智通'])assert(cv.includes(label),label);
+      assert(!/GameTrace|24\.86|2026\.04/.test(cv));
       if(!phone){
-        const pdf=await p.pdf({format:'A4',preferCSSPageSize:true});
+        const pdf=await p.pdf({format:'A4',preferCSSPageSize:true,path:path.join(output,'resume-'+(en?'en':'zh')+'.pdf')});
         const pages=pdf.toString('latin1').match(/\/Type\s*\/Page\b/g);
         assert.equal(pages?.length,1,'Check printable CV pagination');
         checks.push([width,en?'single-page English CV':'single-page Chinese CV']);
@@ -144,7 +148,7 @@ async function run(width,height){
     await one('.studio-case__back').click();await check('case to current',details);
     assert(new URL(p.url()).hash==='#work/workbench/1');
     await go('/notes','.journal-index','legacy-notes',true);
-    await contacts('.syn-footer',3);
+    await contacts('.syn-footer',1);
     await one('.syn-header nav a[href="/#work"]').click();await check('notes to current work',list);
     await go('/notes','.journal-index');
     await one('.syn-header nav a[href="/#bio"]').click();await check('notes to current bio','[data-view=bio]:visible');

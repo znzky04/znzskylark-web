@@ -8,7 +8,7 @@ const {root,dep,hash}=require('./package14.cjs');
 const {types}=require('./mime.cjs');
 const legacy=process.argv.includes('--legacy-only');
 assert.deepEqual(process.argv.slice(2),legacy?['--legacy-only']:[]);
-const work=path.join(root,'local/r27');
+const {stage:work}=require('./writer21.cjs');
 const info=JSON.parse(fs.readFileSync(path.join(work,'candidate.json')));
 const overlay=path.join(work,info.directory,'www');
 const backend=path.resolve(process.env.SKYLARK_V2_SERVICE||path.join(info.v2,'deploy/private-notes'));

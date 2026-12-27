@@ -27,12 +27,16 @@
       <canvas width="420" height="480" aria-hidden="true"></canvas>
     </button>
     <span class="pet-hint" aria-hidden="true">${t('点我试镜 · 拖动换位置','Click for studio · Drag to move')}</span>
-    <button id="pet-cues" aria-controls="pet-actions" aria-expanded="false" title="${t('惠的动作','Megumi’s moves')}" aria-label="${t('惠的动作','Megumi’s moves')}">
+    <button id="pet-cues" aria-controls="pet-actions" aria-expanded="false" title="${t('问问惠 · 动作与设置','Ask Megumi · Moves and settings')}" aria-label="${t('问问惠 · 动作与设置','Ask Megumi · Moves and settings')}">
       <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>
     </button>
     <section hidden id="pet-actions" aria-label="${t('动作与设置','Moves and settings')}">
       <header><i>Megumi</i><span>${t('惠的动作','ON THE RECORD')}</span><button id="pet-close" aria-label="${t('关闭','Close')}">×</button></header>
       <p>${t('点惠进入试镜间 · 拖动或用方向键移动','Click Megumi for the studio. Drag or use arrow keys to move her.')}</p>
+      <button id="pet-ask" hidden aria-haspopup="dialog" aria-controls="hui-guide" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>
+        <span>${t('问问惠','Ask Megumi')}</span><small>${t('关于他和这个网站','About Enze & the site')}</small><b aria-hidden="true">↗</b>
+      </button>
       <div class="pet-steps">${actions.map(([name,title,path])=>`<button data-act="${name}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${title}</button>`).join('')}</div>
       <footer><button id="pet-random" aria-pressed="${prefs.random!==false}">${t('偶尔动一动','Auto play')}</button><button id="pet-reset">${t('归位','Reset')}</button><button id="pet-hide">${t('收起','Hide')}</button></footer>
     </section>
@@ -49,7 +53,7 @@
   const projector=sprite&&window.megumiProjector?.(root,face,reduce);
   const stage=window.huiPerformance(sprite,root,reduce,projector);
   const env={x:0,y:0,w:0,h:0,hover:false,look:0};
-  let drag,settling,blocked=false,raf,last=0,next=20,layoutTimer,paused=false;
+  let drag,settling,blocked=false,raf,last=0,next=20,layoutTimer,paused=false,guide;
   function anchor(x,y){
     env.x=clamp(Math.round(x),4,innerWidth-env.w-4);
     env.y=clamp(Math.round(y),4,innerHeight-env.h-4);
@@ -57,6 +61,7 @@
     const mid=env.x+env.w/2;
     root.style.setProperty('--hint-x',(clamp(mid,122,innerWidth-122)-env.x)+'px');
     root.style.left=env.x+'px';root.style.top=env.y+'px';
+    guide?.position();
   }
   function remember(){
     prefs.x=env.x/Math.max(1,innerWidth-env.w);
@@ -167,7 +172,7 @@
     // Continuous travel follows the display refresh rate, including takeoff and landing.
     if(elapsed>0){
       const dt=Math.min(.09,elapsed/1000);last=now;
-      if(!reduce.matches&&stage.motion==='idle'&&!drag&&!env.hover&&menu.hidden&&prefs.random!==false){
+      if(!reduce.matches&&stage.motion==='idle'&&!drag&&!env.hover&&menu.hidden&&prefs.random!==false&&!guide?.visible()){
         next-=dt;
         if(next<0){
           const pool=window.skylarkAudio.playing?['groove','peek','groove','hop']:['nap','peek','hop','wave','walk'];
@@ -192,10 +197,19 @@
     if(action)projector?.warm(action.dataset.act);
   }
   for(const kind of ['pointerover','pointerdown','focusin'])menu.addEventListener(kind,anticipate);
+  if(window.createHuiGuide){
+    const ask=$('#pet-ask');
+    guide=window.createHuiGuide({root,cues,ask,react(name){
+      if(!reduce.matches&&!paused&&!drag&&sprite&&!prefs.hide&&actions.some(([id])=>id===name))play(name);
+    }});
+    ask.hidden=false;
+    ask.onclick=()=>{close(false);guide.open()};
+  }
   cues.onclick=()=>{
+    guide?.close(false);
     if(!menu.hidden)return close();
     menu.hidden=false;cues.setAttribute('aria-expanded','true');placeMenu();roll();
-    menu.querySelector('[data-act]').focus({preventScroll:true});
+    menu.querySelector(guide?'#pet-ask':sprite?'[data-act]':'#pet-close').focus({preventScroll:true});
   };
   menu.onclick=e=>{
     const b=e.target.closest('button');
@@ -220,7 +234,7 @@
     if(!dir)return;
     e.preventDefault();
     if(!menu.hidden){
-      const choices=[...menu.querySelectorAll('button')];
+      const choices=[...menu.querySelectorAll('button')].filter(button=>!button.closest('[hidden]'));
       choices[(choices.indexOf(e.target)+(dir[0]||dir[1]*3)+choices.length)%choices.length].focus();
     }else{
       const step=e.shiftKey?48:14;
@@ -305,6 +319,7 @@
   }
   function sync(){
     paused=document.hidden||!!$('dialog[open]');
+    if($('dialog[open]'))guide?.close(false);
     if(paused){projector?.stop();cancelAnimationFrame(raf);raf=0;close(false)}
     else {dock();wake();layout()}
   }

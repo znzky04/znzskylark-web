@@ -24,8 +24,16 @@
 .cv-side p+h4{margin-top:1.1em}
 .cv-case+.cv-case{border-top:1px solid var(--rule);padding-top:.91em;margin-top:.92em}
 .cv-case>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
-.cv-case button{text-align:left;font:620 1.23em/1.32 var(--serif)}
-.cv-case button span{color:var(--red)}
+.cv-main h3:not(:first-child){margin-top:1.05em}
+.cv-case h4{margin:0;font:620 1.19em/1.32 var(--serif)}
+.cv-case button,.cv-more button{font:inherit;text-align:left}
+.cv-case button span,.cv-more button{color:var(--red)}
+.cv-case button:hover,.cv-more button:hover,.cv-footer a:hover{text-decoration:underline;text-underline-offset:.18em}
+.cv-more{display:grid;gap:.85em;grid-column:1/-1;margin-top:1.6em;padding-top:1.5em;border-top:1px solid var(--rule)}
+.cv-more h3{margin:0}
+.cv-more button{line-height:1.45;font-size:.93em}
+.cv-footer{margin-top:1.6em;border-top:1px solid var(--rule);padding-top:.8em;text-align:right}
+.cv-footer a{font:.85em/1.3 "Space Grotesk",sans-serif;color:var(--red);text-decoration:none;overflow-wrap:anywhere}
 .cv-case small{display:block;margin:.13em 0 .26em}
 .cv-case time{white-space:nowrap}
 @media screen and (max-width:890px){
@@ -39,15 +47,18 @@
   .cv-heading,.cv-columns{display:block}
   .cv-heading address{display:flex;flex-wrap:wrap;text-align:left;gap:.2em 1em;margin-top:.65em;font-size:12px}
   #pages .cv-sheet h2{font-size:2.4em}
-  .cv-side{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+  .cv-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;align-items:baseline;overflow-wrap:anywhere}
   .cv-side h3{grid-column:span 2;margin:0}
   .cv-side section{margin-bottom:.3em}
-  .cv-side>h4{margin:0;font-size:1em}
+  .cv-side>h4,.cv-side p+h4{margin:0;font-size:1em}
   .cv-side>p{font-size:.86em!important}
   .cv-side h3:not(:first-child){padding-top:.7em}
   .cv-side h4+ p br{display:block}
   .cv-main{margin-top:1.35em;padding-top:1em;border-top:1px solid var(--rule)}
   .cv-side time{font-size:11px}
+  .cv-more{margin-top:.3em;padding-top:.8em;display:flex;flex-wrap:wrap;align-items:center;gap:.55em 1.1em}
+  .cv-more h3{flex-basis:100%;font-size:1.13em}
+  .cv-case>div{flex-wrap:wrap;gap:.1em .6em}
 }
 @page{size:A4;margin:11mm 13mm}
 @media print{
@@ -57,16 +68,24 @@
   }
   [data-page=resume] :is(.hero,.bar,.seam,.cv-rail,dialog,.cv-case button span),[data-page=resume] #pages::before{display:none!important}
   .cv-wrap{margin:0;width:100%}
-  .cv-sheet{padding:0;background:white;box-shadow:none;font-size:10.15pt;--rule:#bbaba3}
+  .cv-sheet{padding:0;background:white;box-shadow:none;font-size:10pt;--rule:#bbaba3}
+  .cv-more{display:none}
+  .cv-heading{padding-bottom:1em}
+  .cv-heading address{line-height:1.4}
+  .cv-main h3{font-size:1.35em;margin-bottom:.4em}
+  .cv-main h3:not(:first-child){margin-top:.65em}
+  .cv-footer{margin-top:.9em;padding-top:.5em}
   .cv-columns{grid-template-columns:28% 1fr;gap:4%;margin-top:1.35em}
-  .cv-case+.cv-case{margin-top:.69em;padding-top:.67em}
+  .cv-case+.cv-case{margin-top:.52em;padding-top:.52em}
   .cv-case{break-inside:avoid}
   .cv-side section{margin-bottom:2.25em}
   .cv-side h3:not(:first-child){padding-top:1.4em}
   .cv-side p+h4{margin-top:1.7em}
   .cv-side h4{margin-block:.36em}
   .cv-side h3{margin-bottom:1em}
-  #pages .cv-sheet p{font-size:1em;line-height:1.47}
-  .cv-case button{font-size:1.16em}
+  #pages .cv-sheet p{font-size:1em;line-height:1.36}
+  .cv-case h4{font-size:1.11em}
+  html[lang=zh-CN] .cv-case+.cv-case{margin-top:.78em;padding-top:.78em}
+  html[lang=zh-CN] #pages .cv-sheet p{line-height:1.49}
   .cv-sheet time,.cv-case small{font-size:.86em}
 }

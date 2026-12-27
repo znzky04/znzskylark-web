@@ -4,10 +4,10 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {root,inventory,hash}=require('./package14.cjs');
-const work=path.join(root,'local/r27');
+const {stage:work}=require('./writer21.cjs');
 const v2=path.resolve(process.env.SKYLARK_WRITER_ROOT||
   path.join(root,'..'));
-const previous=['09e2092572a1','2cab3cda3dd7','32adae171baf','600766b4b211','711b2ef01cae'];
+const previous=['09e2092572a1','2cab3cda3dd7','32adae171baf','600766b4b211','711b2ef01cae','405a6fea83c1'];
 
 function publicFile(name,bytes){
   assert(!path.isAbsolute(name)&&!name.includes('..')&&!name.includes('\\'));

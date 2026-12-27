@@ -17,6 +17,8 @@ coverage/
 *.pem
 *.key
 *.pfx
+*.dpapi
+*.cred
 *.db*
 *.sqlite*
 *.sql

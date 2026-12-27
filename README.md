@@ -1,14 +1,22 @@
 # ZNZSKYLARK · 周恩泽的个人网站
 
-**当前正式版　[v27.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v27.0.0)　·　第 27 轮　·　2026 年 12 月 23 日上线**
+**当前正式版　[v33.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v33.0.0)　·　第 33 轮　·　2026 年 12 月 27 日上线**
 
 [**进入网站 ↗**](https://znzskylark.150-109-198-209.sslip.io/)　[English](https://znzskylark.150-109-198-209.sslip.io/?lang=en)　[作品选集](https://znzskylark.150-109-198-209.sslip.io/#work)　[简历](https://znzskylark.150-109-198-209.sslip.io/#resume)　[记录空间](https://znzskylark.150-109-198-209.sslip.io/#notes)　[重播开屏](https://znzskylark.150-109-198-209.sslip.io/?splash=1)　[历代个人网站](#历代个人网站)
 
-[![周恩泽的个人网站，黑胶唱片、惠的立绘封套和自述目录](studio/docs/round27/home.jpg)](https://znzskylark.150-109-198-209.sslip.io/)
+[![黑胶首页上的站宠惠正在回复访客，左侧为个人简介，右侧是对话折卡](studio/docs/round33/ask-megumi.jpg)](https://znzskylark.150-109-198-209.sslip.io/)
 
 我喜欢游戏、动画，以及各种好听的声音。做这个网站，最开始是想试试自己喜欢的美术设计，后来发现，它也给了我一个慢慢表达自己的地方。
 
 点一下唱片封套，可以读到我的自述。点露在外面的黑胶，就能听一首我喜欢的歌。封套右下角的小按钮，能把惠切换成另一种模样。
+
+## 问问惠
+
+点惠旁边的「…」，选「问问惠」。她平时叫我小云雀。想认识我，可以问「你的主人是谁？」「他实习时做了什么？」。想认识她，可以问「如果月亮是奶酪，你会吃一口吗？」。
+
+她会记得这次聊天里刚聊过的作品和刚选过的歌。试试从「给我挑一首歌」接着问「为什么选这首？」。要不要播放，由你来点。
+
+默认用站内公开资料回答。正式站可以勾选让 DeepSeek 参与本次对话，清空后恢复默认设置。惠读不到记录空间里的文章、私稿和留言。[看看她怎么接话](studio/docs/round33/33-development.md) · [打开英文简历](https://znzskylark.150-109-198-209.sslip.io/?lang=en#resume)
 
 ## 从一张唱片开始
 
@@ -33,7 +41,7 @@
 
 | 时间 | 版本与源码 | 这一版的变化 |
 | --- | --- | --- |
-| 2026.12 | [ZNZSKYLARK · 黑胶首页](https://github.com/znzky04/znzskylark-web/tree/v27.0.0/studio/v6)　**当前版** | 让惠出现在唱片封套上，把自述、音乐和作品放进同一个开场。 |
+| 2026.12 | [ZNZSKYLARK · 黑胶首页](https://github.com/znzky04/znzskylark-web/tree/v33.0.0/studio/v6)　**当前版** | 唱片封面连着自述、音乐和作品。现在还可以直接和惠聊天。 |
 | 2026.11 | [合奏 · 上一版首页](https://github.com/znzky04/znzskylark-web/tree/v27.0.0/src/components/synthesis) | 把不同的首页实验合在一起。还可以打开[旧首页](https://znzskylark.150-109-198-209.sslip.io/?legacy=1)，去[私人电台](https://znzskylark.150-109-198-209.sslip.io/worlds/radio)听歌，或沿着[兴趣地图](https://znzskylark.150-109-198-209.sslip.io/worlds/atlas)找作品。 |
 | 2026.09 | [LARKHESIA · 视觉重做](https://github.com/znzky04/znzskylark-web/tree/bb3eff09bd493d564e8cc6977b6e2a10a2b16ff2) | 用几何字标和 WebGL 星空开场，让访客自己翻看画廊。 |
 | 2026.07–08 | [znzskylark-web · 早期版本](https://github.com/znzky04/znzskylark-web/tree/pre-larkhesia-redesign-2026-09-13) | 用 React 重做首页，加入开机动画、背景音乐和富文本写作。 |
@@ -49,6 +57,7 @@
 | --- | --- |
 | [当前首页](studio/v6/nocturne.html) · [开屏](studio/v6/splash.js) · [唱片](studio/v6/record.js) | 原生 HTML、CSS、JavaScript 与 Canvas 如何衔接开屏、黑胶视差和封套 |
 | [站宠惠](studio/v6/megumi-video.js) · [动作对照](studio/docs/round16/16-development.md) | 六组动作、透明视频与逐帧图集的切换 |
+| [问问惠](studio/v6/ask-hui.js) · [公开资料](studio/hui/cards.py) · [对话逻辑](studio/hui/guide.py) · [服务说明](studio/docs/round29/server-api.md) | 角色如何衔接追问、核对事实，模型不可用时怎样继续回答 |
 | [作品](studio/v6/catalogue.js) · [互动图版](studio/v6/exhibits.js) · [简历](studio/v6/resume.js) | 同一组项目如何在中文、英文和打印版之间复用 |
 | [写作台](studio/writer/) · [记录服务](deploy/private-notes/) | React、TypeScript、Tiptap 编辑器，浏览器本地草稿与 Python、SQLite 同步 |
 | [兼容路由](src/App.tsx) · [联合构建](studio/tools/prepare26.cjs) | 根路径默认打开新版，旧书签仍能进入对应的记录和项目页 |
@@ -64,7 +73,7 @@ npm run dev
 
 打开 [127.0.0.1:4173](http://127.0.0.1:4173/)。修改源码后重新运行 `npm run dev`。只想重新启动上一次构建，可用 `npm run preview`。
 
-**公开源码与正式站的区别**　上面的图片来自正式站。仓库预览使用示例联系方式和三首 Web Audio 合成配乐，旧版播放器停用。预览服务只监听本机，使用临时空数据库，退出后服务端的测试留言不保留。浏览器可能保留本地草稿，建议用测试文字。正式站的六首录音、在线记录、私稿、配对数据和部署凭据均未打入本版。
+**公开源码与正式站的区别**　上面的图片来自正式站。仓库预览中的惠直接读取随代码提供的公开资料，无需模型、账号或 API 密钥。仓库预览使用示例联系方式和三首 Web Audio 合成配乐，旧版播放器停用。预览服务只监听本机，使用临时空数据库，退出后服务端的测试留言不保留。浏览器可能保留本地草稿，建议用测试文字。正式站的六首录音、在线记录、私稿、配对数据和部署凭据均未打入本版。
 
 <details>
 <summary><b>运行检查</b>　需要安装 Google Chrome</summary>
@@ -81,6 +90,8 @@ npm run test:legacy
 
 `test:ui` 检查桌面和手机布局、双语、打印、开屏与旧链接。后两项启动临时服务，在隔离的浏览器中验证留言、配对、草稿同步、发布、置顶和删除。服务端单测可在 [deploy/private-notes](deploy/private-notes/) 目录运行 `python3 -B -m unittest test_server`，Windows 使用 `py -3 -B -m unittest test_server`。
 
+保持 `npm run dev` 的预览运行，在另一个终端执行 `npm run test:hui`，可在四种视口下验证中英文问答、身份边界和清空对话。问答服务的单元测试不需要浏览器，在仓库根目录运行 `python3 -B -m unittest discover -s studio/hui`，Windows 使用 `py -3 -B -m unittest discover -s studio/hui`。模拟接口不会产生真实调用。
+
 </details>
 
-[本版更新](CHANGELOG.md) · [第 27 轮开发记录](studio/docs/round27/27-development.md) · [素材与许可](studio/README.md#素材与许可) · [模型工具说明](studio/tools/rig6/LICENSE-NOTICES.md)
+[本版更新](CHANGELOG.md) · [第 33 轮开发记录](studio/docs/round33/33-development.md) · [素材与许可](studio/README.md#素材与许可) · [模型工具说明](studio/tools/rig6/LICENSE-NOTICES.md)

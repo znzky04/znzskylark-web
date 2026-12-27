@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {createRequire}=require('node:module'),{createHash}=require('node:crypto');
-const root=path.resolve(__dirname,'..'),source=path.join(root,'writer'),dest=path.join(root,'local/r27/writer');
+const root=path.resolve(__dirname,'..'),source=path.join(root,'writer'),stage=path.join(root,'local/r33'),dest=path.join(stage,'writer');
 const config=require('../writer/package.json');
 const dependencies={...config.dependencies,...config.devDependencies};
 const hash=v=>createHash('sha256').update(v).digest('hex');
@@ -60,5 +60,5 @@ async function build(){
   fs.writeFileSync(path.join(dest,'build.json'),JSON.stringify(manifest,null,2)+'\n');
   compiled();
 }
-module.exports={build,compiled};
+module.exports={build,compiled,stage};
 if(require.main===module)build().catch(e=>{console.error(e.message);process.exitCode=1});

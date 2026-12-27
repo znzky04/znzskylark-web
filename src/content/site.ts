@@ -1,5 +1,5 @@
 // Demo contacts for the public source distribution.
-export const contactEmails = ['hello@example.invalid', 'studio@example.invalid', 'notes@example.invalid'] as const
+export const contactEmails = ['hello@example.invalid'] as const
 export const contactPhone = '00000000000'
 export const contactWechat = 'demo_only'
 

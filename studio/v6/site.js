@@ -367,7 +367,7 @@
     }
   }
   window.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||dialogOpen()||e.target.closest('dialog')||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input')&&e.key!=='Escape')return;
+    if(e.defaultPrevented||dialogOpen()||e.target.closest('dialog,#hui-guide')||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input')&&e.key!=='Escape')return;
     if(e.key==='Escape'){
       if(current()==='detail')enter('work');
       else leave();
