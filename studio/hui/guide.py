@@ -196,8 +196,9 @@ SUGGESTIONS = {
     "why": [("他平时喜欢什么？", "What are his hobbies?"), ("惠是谁？", "Who are you?")],
     "home": [("讲讲他本人", "Who is Enze?"), ("先推荐两件作品", "Suggest two projects")],
     "study": [("他做过哪些研究？", "What research did he do?"), ("他的技术栈呢？", "What tools does he use?")],
+    "scores": [("他的求学经历", "Where did he study?"), ("看看简历", "Show me his CV")],
     "cv": [("实习时做了什么？", "What did he do as an intern?"), ("怎么联系他？", "How do I contact him?")],
-    "intern": [("他的求学经历", "Where did he study?"), ("讲讲小汐 FM", "Tell me about VoiceLetters")],
+    "intern": [("他的求学经历", "Where did he study?"), ("讲讲惠 · 唱片背面", "Tell me about VoiceLetters")],
     "voiceletters": [("讲讲虚拟人毕设", "Tell me about the avatar"), ("看看简历", "Show me his CV")],
     "contact": [("我能在哪里留言？", "Where can I leave a message?"), ("看看简历", "Show me his CV")],
     "hui": [("你的主人是谁？", "Who’s your creator?"), ("聊聊你自己", "Tell me about yourself"), ("你会跳舞吗？", "Can you dance?")],
@@ -479,6 +480,16 @@ def classify(q, page, context, search, voice=None):
         return "unknown"
     if owner == "aside:owner_distance":
         return owner
+    # Only the two figures printed on the public résumé. Keep unrelated grades,
+    # graduate records and a visitor's own scores out of lookup and generation.
+    if re.search(r"雅思|绩点|成绩单|(?<![a-z])(?:gpa|ielts|transcripts?)(?![a-z])", q):
+        if re.fullmatch(
+                r"(?:请问|告诉我|那)?(?:小云雀(?:ky)?|周恩泽|站主|作者|他)?的?\s*(?:西浦|西交利物浦大学)?(?:本科)?的?\s*"
+                r"(?:gpa|绩点|雅思(?:成绩)?|ielts(?:成绩)?)\s*(?:是|考了|有)?(?:多少分?|几分|呢)?[?。! ]*|"
+                r"(?:(?:what(?:'s| is| was)|tell me) )?(?:(?:his|enze(?: zhou)?'s) )?"
+                r"(?:(?:undergrad(?:uate)?|xjtlu|college) )?(?:gpa|ielts(?: score)?)(?: at xjtlu)?[?!. ]*", q):
+            return "scores"
+        return "unknown"
     if re.search(UNLISTED, q) or (OWNER.search(q) and re.search(
             r"多大了|现在在哪|最近在哪|私下聊|真实经历|what.+\bage\b|where .{0,15}lives?\b", q)):
         if not OWNER.search(q) and react(q, context) == "unknown_me":
@@ -486,7 +497,7 @@ def classify(q, page, context, search, voice=None):
         return "unknown"
     # Only the published work history belongs to Enze. Personal details, visitor
     # experiences and current job searches are outside the internship entry.
-    if re.search(r"小汐\s*(?:fm)?|voice[\s-]*letters|vox(?:cpm\s*2)|声线选型", q):
+    if re.search(r"唱片背面|桌面语音伙伴|桌面版的?惠|(?:小汐|汐西)\s*(?:fm)?|xixi\s*fm|voice[\s-]*letters|vox(?:cpm\s*2)|desktop voice companion", q):
         return "voiceletters"
     if re.search(r"实习|百智通|教育视频|工作经历|baizhitong|\b(?:intern(?:ship|ed|ships)?|dify|work experience)\b", q) and not re.search(
             r"建站|网站|找实习|投简历|我(?:也|的|正在|刚|要|想|在){0,3}实习|你的实习|实习建议|website|(?:my|your) internship|\bi (?:am|was|interned)\b", q):
@@ -1145,7 +1156,7 @@ class Guide:
                 take = self.voice.perform(question, answer, en, creative)
                 # Echoing “你真好看” as the first sentence reverses the compliment.
                 if (isinstance(take, str)
-                        and re.split(r"[。！？.!?，,]", take.strip().casefold(), 1)[0].strip() != q.strip(" ?!~.。")
+                        and re.split(r"[。！？.!?，,]", take.strip().casefold(), maxsplit=1)[0].strip() != q.strip(" ?!~.。")
                         and not performance_issue(creative, take, answer, en, self.search)):
                     answer, mode = take, "generated"
             except (ValueError, OSError, RuntimeError):

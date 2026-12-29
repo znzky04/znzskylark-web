@@ -20,7 +20,7 @@ class Preview(ThreadingHTTPServer):
     request_queue_size = 64
 
     def __init__(self, args):
-        stage = os.environ.get("SKYLARK_STAGE", "r33")
+        stage = os.environ.get("SKYLARK_STAGE", "r34")
         if not re.fullmatch(r"r[0-9]+", stage):
             raise ValueError("Invalid preview stage")
         self.stage = Path(__file__).resolve().parents[1] / "local" / stage

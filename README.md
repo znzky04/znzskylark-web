@@ -1,6 +1,6 @@
 # ZNZSKYLARK · 周恩泽的个人网站
 
-**当前正式版　[v33.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v33.0.0)　·　第 33 轮　·　2026 年 12 月 27 日上线**
+**当前正式版　[v34.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v34.0.0)　·　第 34 轮　·　2026 年 12 月 29 日上线**
 
 [**进入网站 ↗**](https://znzskylark.150-109-198-209.sslip.io/)　[English](https://znzskylark.150-109-198-209.sslip.io/?lang=en)　[作品选集](https://znzskylark.150-109-198-209.sslip.io/#work)　[简历](https://znzskylark.150-109-198-209.sslip.io/#resume)　[记录空间](https://znzskylark.150-109-198-209.sslip.io/#notes)　[重播开屏](https://znzskylark.150-109-198-209.sslip.io/?splash=1)　[历代个人网站](#历代个人网站)
 
@@ -9,6 +9,8 @@
 我喜欢游戏、动画，以及各种好听的声音。做这个网站，最开始是想试试自己喜欢的美术设计，后来发现，它也给了我一个慢慢表达自己的地方。
 
 点一下唱片封套，可以读到我的自述。点露在外面的黑胶，就能听一首我喜欢的歌。封套右下角的小按钮，能把惠切换成另一种模样。
+
+想快速了解我的经历，可以从[一页简历](https://znzskylark.150-109-198-209.sslip.io/#resume)开始。点项目标题能继续看作品，切换到 [English](https://znzskylark.150-109-198-209.sslip.io/?lang=en#resume) 后仍停在简历页。两种语言都可以打印或存为一页 A4。
 
 ## 问问惠
 
@@ -41,7 +43,7 @@
 
 | 时间 | 版本与源码 | 这一版的变化 |
 | --- | --- | --- |
-| 2026.12 | [ZNZSKYLARK · 黑胶首页](https://github.com/znzky04/znzskylark-web/tree/v33.0.0/studio/v6)　**当前版** | 唱片封面连着自述、音乐和作品。现在还可以直接和惠聊天。 |
+| 2026.12 | [ZNZSKYLARK · 黑胶首页](https://github.com/znzky04/znzskylark-web/tree/v34.0.0/studio/v6)　**当前版** | 唱片封面连着自述、音乐和作品。可以和惠聊天，也能从简历直接走进作品。 |
 | 2026.11 | [合奏 · 上一版首页](https://github.com/znzky04/znzskylark-web/tree/v27.0.0/src/components/synthesis) | 把不同的首页实验合在一起。还可以打开[旧首页](https://znzskylark.150-109-198-209.sslip.io/?legacy=1)，去[私人电台](https://znzskylark.150-109-198-209.sslip.io/worlds/radio)听歌，或沿着[兴趣地图](https://znzskylark.150-109-198-209.sslip.io/worlds/atlas)找作品。 |
 | 2026.09 | [LARKHESIA · 视觉重做](https://github.com/znzky04/znzskylark-web/tree/bb3eff09bd493d564e8cc6977b6e2a10a2b16ff2) | 用几何字标和 WebGL 星空开场，让访客自己翻看画廊。 |
 | 2026.07–08 | [znzskylark-web · 早期版本](https://github.com/znzky04/znzskylark-web/tree/pre-larkhesia-redesign-2026-09-13) | 用 React 重做首页，加入开机动画、背景音乐和富文本写作。 |
@@ -94,4 +96,4 @@ npm run test:legacy
 
 </details>
 
-[本版更新](CHANGELOG.md) · [第 33 轮开发记录](studio/docs/round33/33-development.md) · [素材与许可](studio/README.md#素材与许可) · [模型工具说明](studio/tools/rig6/LICENSE-NOTICES.md)
+[本版更新](CHANGELOG.md) · [第 34 轮开发记录](studio/docs/round34/34-development.md) · [素材与许可](studio/README.md#素材与许可) · [模型工具说明](studio/tools/rig6/LICENSE-NOTICES.md)

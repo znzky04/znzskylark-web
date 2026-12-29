@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    workspace = root / "local" / "r27" / "sync"
+    workspace = root / "local" / "r34" / "sync"
     if workspace.resolve() != workspace:
         raise RuntimeError("Unexpected fixture directory")
     sys.path.insert(0, str(Path(sys.argv[1]).resolve(strict=True)))

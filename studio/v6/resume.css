@@ -15,77 +15,106 @@
 .bio-contact a,[data-wechat],.cv-heading a{white-space:nowrap}
 [data-wechat]:hover{text-decoration:underline;text-underline-offset:.24em}
 .cv-heading a:hover{text-decoration:underline}
-.cv-columns{display:grid;grid-template-columns:28% 1fr;gap:6%;margin-top:1.65em}
-.cv-sheet h3{font:600 1.55em/1.35 var(--serif);color:var(--red);margin:0 0 .68em}
-.cv-sheet h4{font:650 1.1em/1.4 var(--serif);margin:.14em 0 .22em}
+.cv-columns{display:grid;grid-template-columns:26% minmax(0,1fr);gap:5%;margin-top:1.65em}
+.cv-sheet h3{font:510 1.55em/1.35 var(--serif);color:var(--red);margin:0 0 .68em}
+.cv-sheet h4{font:500 1.1em/1.4 var(--serif);margin:.14em 0 .22em}
 .cv-sheet time,.cv-case small{font-size:.81em;color:#785240}
-.cv-side section{margin-bottom:1.75em}
-.cv-side h3:not(:first-child){border-top:1px solid var(--rule);padding-top:1em}
-.cv-side p+h4{margin-top:1.1em}
-.cv-case+.cv-case{border-top:1px solid var(--rule);padding-top:.91em;margin-top:.92em}
-.cv-case>div{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}
-.cv-main h3:not(:first-child){margin-top:1.05em}
-.cv-case h4{margin:0;font:620 1.19em/1.32 var(--serif)}
+.cv-side section+section{margin-top:1.3em}
+.cv-skills,.cv-more{margin-top:1.6em;padding-top:1.5em;border-top:1px solid var(--rule)}
+.cv-case+.cv-case{border-top:1px solid var(--rule);padding-top:1.1em;margin-top:1.1em}
+.cv-title,.cv-meta,.cv-meta span{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em .95em}
+.cv-meta{margin:.3em 0 .45em}
+.cv-meta span{font-size:.82em}
+.cv-title{justify-content:space-between}
+#pages .cv-meta a,#pages .cv-heading a,#pages .cv-footer a{color:var(--red)}
+#pages .cv-meta a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--rule)}
+#pages .cv-meta a:hover{text-decoration-color:currentColor}
+.cv-main h3:not(:first-child){margin-top:1.25em}
+.cv-case h4{margin:0;font:520 1.19em/1.32 var(--serif)}
 .cv-case button,.cv-more button{font:inherit;text-align:left}
 .cv-case button span,.cv-more button{color:var(--red)}
 .cv-case button:hover,.cv-more button:hover,.cv-footer a:hover{text-decoration:underline;text-underline-offset:.18em}
-.cv-more{display:grid;gap:.85em;grid-column:1/-1;margin-top:1.6em;padding-top:1.5em;border-top:1px solid var(--rule)}
+#pages .cv-case p+p{margin-top:.28em}
+.cv-more{display:grid;gap:.85em}
 .cv-more h3{margin:0}
 .cv-more button{line-height:1.45;font-size:.93em}
 .cv-footer{margin-top:1.6em;border-top:1px solid var(--rule);padding-top:.8em;text-align:right}
-.cv-footer a{font:.85em/1.3 "Space Grotesk",sans-serif;color:var(--red);text-decoration:none;overflow-wrap:anywhere}
-.cv-case small{display:block;margin:.13em 0 .26em}
-.cv-case time{white-space:nowrap}
+.cv-footer a{font:.85em/1.3 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.cv-case time,.cv-education section:last-child span{white-space:nowrap}
 @media screen and (max-width:890px){
   .cv-sheet{font-size:14px}
-  .cv-columns{grid-template-columns:31% 1fr;gap:5%}
+  .cv-columns{grid-template-columns:29% minmax(0,1fr);gap:5%}
 }
 @media screen and (max-width:680px){
   #pages [data-view=resume]{padding:12px 3.6vw 32px}
-  .cv-rail{margin:0 .4em .7em}
-  .cv-sheet{padding:7% 6%}
-  .cv-heading,.cv-columns{display:block}
+  .cv-wrap{min-width:0}
+  .cv-rail{margin:0 .4em .7em;font-size:clamp(12px,3.45vw,14px);letter-spacing:0}
+  .cv-sheet{padding:7% 6%;overflow-wrap:anywhere}
+  .cv-heading{display:block;padding-bottom:1.1em}
   .cv-heading address{display:flex;flex-wrap:wrap;text-align:left;gap:.2em 1em;margin-top:.65em;font-size:12px}
   #pages .cv-sheet h2{font-size:2.4em}
-  .cv-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;align-items:baseline;overflow-wrap:anywhere}
-  .cv-side h3{grid-column:span 2;margin:0}
-  .cv-side section{margin-bottom:.3em}
-  .cv-side>h4,.cv-side p+h4{margin:0;font-size:1em}
-  .cv-side>p{font-size:.86em!important}
-  .cv-side h3:not(:first-child){padding-top:.7em}
-  .cv-side h4+ p br{display:block}
-  .cv-main{margin-top:1.35em;padding-top:1em;border-top:1px solid var(--rule)}
+  .cv-columns{grid-template-columns:minmax(0,1fr);gap:1.4em;margin-top:1.25em}
+  .cv-side{display:contents}
+  .cv-education{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em .9em;align-items:baseline}
+  .cv-education h3{grid-column:1/-1;margin:0}
+  .cv-education section+section{margin:0}
+  .cv-education h4{font-size:1.02em}
   .cv-side time{font-size:11px}
-  .cv-more{margin-top:.3em;padding-top:.8em;display:flex;flex-wrap:wrap;align-items:center;gap:.55em 1.1em}
-  .cv-more h3{flex-basis:100%;font-size:1.13em}
-  .cv-case>div{flex-wrap:wrap;gap:.1em .6em}
+  .cv-skills,.cv-more{margin:0;padding-top:1.1em}
+  .cv-main{order:1;border-top:1px solid var(--rule);padding-top:1em}
+  .cv-skills{order:2}
+  .cv-more{order:3;display:flex;flex-wrap:wrap;align-items:center;gap:.55em 1.1em}
+  .cv-more h3{flex-basis:100%}
+  .cv-meta span{font-size:.91em}
+  .cv-meta a{padding-block:.3em}
+  .cv-title{gap:.1em .6em}
+  #pages .cv-case p{font-size:1.03em}
 }
-@page{size:A4;margin:11mm 13mm}
+@media screen and (max-width:375px){
+  .cv-education{display:block}
+  .cv-education section{margin-top:.6em!important}
+}
+@page{size:A4;margin:10mm 12mm}
 @media print{
   html:has([data-page=resume]),body[data-page=resume],body[data-page=resume] #pages,#pages [data-view=resume]:not([hidden]){
     position:static;display:block!important;width:100%;height:auto;overflow:visible;padding:0;margin:0;
     color:black;background:white;clip-path:none!important;opacity:1;filter:none;animation:none
   }
-  [data-page=resume] :is(.hero,.bar,.seam,.cv-rail,dialog,.cv-case button span),[data-page=resume] #pages::before{display:none!important}
+  [data-page=resume] :is(.hero,.bar,.seam,.cv-rail,dialog,.cv-case button span,.cv-heading div p,.cv-more),[data-page=resume] #pages::before{display:none!important}
   .cv-wrap{margin:0;width:100%}
-  .cv-sheet{padding:0;background:white;box-shadow:none;font-size:10pt;--rule:#bbaba3}
-  .cv-more{display:none}
-  .cv-heading{padding-bottom:1em}
-  .cv-heading address{line-height:1.4}
-  .cv-main h3{font-size:1.35em;margin-bottom:.4em}
-  .cv-main h3:not(:first-child){margin-top:.65em}
-  .cv-footer{margin-top:.9em;padding-top:.5em}
-  .cv-columns{grid-template-columns:28% 1fr;gap:4%;margin-top:1.35em}
+  .cv-sheet{padding:0;background:white;box-shadow:none;font-size:9.8pt;line-height:1.23;--rule:#bbaba3;color:#251b19}
+  html[lang=zh-CN] .cv-sheet{font-size:10.15pt}
+  .cv-heading{padding-bottom:.85em}
+  #pages .cv-sheet h2{margin:0;font-size:2.25em}
+  .cv-heading address{grid-template-columns:auto auto;gap:.12em 1.3em;line-height:1.32}
+  .cv-columns{display:flex;flex-direction:column;gap:0;margin-top:0}
+  .cv-side,.cv-main{display:contents}
+  .cv-education{order:-1}
+  .cv-skills{order:1;border:0;padding:0;margin:0}
+  .cv-sheet h3,.cv-main h3:not(:first-child){font-size:1.19em;line-height:1.2;margin:.62em 0 .3em;letter-spacing:.025em}
+  .cv-side section{display:flex;align-items:baseline;gap:.8em}
+  .cv-side section+section{margin-top:.21em}
+  .cv-side h4,.cv-case h4{font-size:1.06em;font-weight:500;margin:0;line-height:1.24}
+  .cv-side h4{min-width:8em}
+  .cv-skills h4{min-width:6.5em}
+  .cv-education time{order:1;margin-left:auto;white-space:nowrap}
+  .cv-education br{display:none}
+  .cv-education p br+span::before{content:" · "}
+  html[lang=en] .cv-education section{display:grid;grid-template-columns:15.8em 1fr auto}
+  html[lang=en] .cv-education br{display:block}
+  html[lang=en] .cv-education p br+span::before{content:none}
+  html[lang=en] .cv-skills h4{flex:0 0 10.4em}
+  .cv-case{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .75em;break-inside:avoid}
+  .cv-title{display:contents}
+  .cv-case time{order:1;margin-left:auto}
+  .cv-meta{margin:0;gap:.18em .85em}
+  .cv-meta span{gap:.75em}
+  .cv-sheet time,.cv-case small,.cv-meta span{font-size:.88em}
   .cv-case+.cv-case{margin-top:.52em;padding-top:.52em}
-  .cv-case{break-inside:avoid}
-  .cv-side section{margin-bottom:2.25em}
-  .cv-side h3:not(:first-child){padding-top:1.4em}
-  .cv-side p+h4{margin-top:1.7em}
-  .cv-side h4{margin-block:.36em}
-  .cv-side h3{margin-bottom:1em}
-  #pages .cv-sheet p{font-size:1em;line-height:1.36}
-  .cv-case h4{font-size:1.11em}
-  html[lang=zh-CN] .cv-case+.cv-case{margin-top:.78em;padding-top:.78em}
-  html[lang=zh-CN] #pages .cv-sheet p{line-height:1.49}
-  .cv-sheet time,.cv-case small{font-size:.86em}
+  html[lang=zh-CN] .cv-case+.cv-case{margin-top:.6em;padding-top:.6em}
+  #pages .cv-sheet p{font-size:1em;line-height:1.36;letter-spacing:0;text-wrap:wrap}
+  #pages .cv-case p{order:2;flex:0 0 100%;margin:.13em 0 0}
+  html[lang=zh-CN] #pages .cv-sheet p{line-height:1.42}
+  .cv-footer{margin-top:.65em;padding-top:.4em}
+  .cv-footer a{font-size:.91em}
 }

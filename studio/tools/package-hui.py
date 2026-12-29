@@ -42,7 +42,7 @@ def build():
             package.writestr(ZipInfo(name), code, compress_type=ZIP_DEFLATED, compresslevel=9)
     data = buffer.getvalue()
     digest = sha256(data).hexdigest()
-    folder = ROOT / "local" / "r33" / "server"
+    folder = ROOT / "local" / "r34" / "server"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / ("hui-" + digest[:12] + ".pyz")
     if not path.exists():

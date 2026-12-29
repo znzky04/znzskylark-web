@@ -121,7 +121,7 @@ async function run(width,height){
       assert.equal(await p.locator('.cv-sheet [data-resume-work]').count(),7);
       assert.equal(await p.locator('.cv-main .cv-case').count(),7);
       const cv=await one('.cv-main').innerText();
-      for(const label of ['MyTalkingAvatar','2026.05','Dify','MCP','2.35','167','SURF 2025','Persona Storm','Skylark','VoiceLetters','VoxCPM2','30','16',en?'Suzhou Baizhitong':'苏州百智通'])assert(cv.includes(label),label);
+      for(const label of ['MyTalkingAvatar','2026.05','Dify','MCP','2.35','167','SURF 2025','Persona Storm','Skylark','VoiceLetters','VoxCPM2','Windows','16',en?'Suzhou Baizhitong':'苏州百智通'])assert(cv.includes(label),label);
       assert(!/GameTrace|24\.86|2026\.04/.test(cv));
       if(!phone){
         const pdf=await p.pdf({format:'A4',preferCSSPageSize:true,path:path.join(output,'resume-'+(en?'en':'zh')+'.pdf')});
@@ -129,6 +129,14 @@ async function run(width,height){
         assert.equal(pages?.length,1,'Check printable CV pagination');
         checks.push([width,en?'single-page English CV':'single-page Chinese CV']);
       }
+      for(const label of ['GPA 3.5/4.0','IELTS 7.0','FastAPI','SQLAlchemy','librosa','OVRLipSync','Git'])assert((await one('.cv-side').innerText()).includes(label),label);
+      for(const label of [en?'Hui · VoiceLetters':'惠 · 唱片背面','0.16','Qwen3.5-9B','21','DeepSeek'])assert(cv.includes(label),label);
+      assert.equal(await p.locator('.cv-sheet').count(),1);
+      assert.equal(await p.locator('.cv-rail [data-print-resume]').count(),1);
+      assert.equal(await p.locator('.cv-rail a,.cv-rail nav').count(),0);
+      assert.equal(await one('.cv-rail span').innerText(),en?'One-page résumé':'一页简历');
+      const overflow=await p.locator('.cv-wrap,.cv-rail,.cv-sheet,.cv-columns,.cv-case,.cv-heading').evaluateAll(els=>els.some(e=>e.scrollWidth>e.clientWidth+2));
+      assert(!overflow,'Overflow in résumé');
       await one('[data-resume-work=workbench]').click();
       await check('CV to CelFrame',details);
       assert.equal(await one('.case-copy h2').textContent(),'CelFrame');

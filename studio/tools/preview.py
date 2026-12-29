@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / "studio/local/r33"
+WORK = ROOT / "studio/local/r34"
 sys.path.insert(0, str(ROOT / "deploy/private-notes"))
 sys.path.insert(0, str(ROOT / "studio/hui"))
 import server

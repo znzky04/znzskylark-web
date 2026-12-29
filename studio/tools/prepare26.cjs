@@ -7,7 +7,7 @@ const {root,inventory,hash}=require('./package14.cjs');
 const {stage:work}=require('./writer21.cjs');
 const v2=path.resolve(process.env.SKYLARK_WRITER_ROOT||
   path.join(root,'..'));
-const previous=['09e2092572a1','2cab3cda3dd7','32adae171baf','600766b4b211','711b2ef01cae','405a6fea83c1'];
+const previous=['09e2092572a1','2cab3cda3dd7','32adae171baf','600766b4b211','711b2ef01cae','405a6fea83c1','f0caf6ad61d9','aab4b4cf5888'];
 
 function publicFile(name,bytes){
   assert(!path.isAbsolute(name)&&!name.includes('..')&&!name.includes('\\'));

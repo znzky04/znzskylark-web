@@ -1,5 +1,11 @@
 # 版本记录
 
+## [v34.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v34.0.0) · 2026-12-29
+
+- [综合简历](https://znzskylark.150-109-198-209.sslip.io/#resume)更新教育、实习、六个项目和技术栈。中英文共用一个入口，打印时各占一页 A4。
+- 更新「惠 · 唱片背面」的记忆与回访设计，标明个人、团队和 AI 各自完成的工作。同步惠的站内回答。
+- 保留旧书签、作品跳转和打印功能。详见[第 34 轮开发记录](studio/docs/round34/34-development.md)。
+
 ## [v33.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v33.0.0) · 2026-12-27
 
 站宠惠可以和访客聊起作者、作品、音乐和她自己的偏好。站内资料足以支持基础对话，正式站另提供可选的 DeepSeek 回复。中英文简历补齐实习和项目分工，并与惠的回答同步。

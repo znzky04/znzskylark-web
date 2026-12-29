@@ -54,7 +54,18 @@ class TestGuide(unittest.TestCase):
             ("What was his role in SURF2024?", "credit:surf", "SURF 2024"),
             ("SURF 2024 和 2025 有什么区别？", "compare", "SURF 2025"),
             ("小汐 FM 是什么？", "voiceletters", "VoxCPM2"),
-            ("Tell me about VoiceLetters", "voiceletters", "30 clips"),
+            ("汐西 FM 做什么的？", "voiceletters", "惠 · 唱片背面"),
+            ("Tell me about Xixi FM", "voiceletters", "VoiceLetters"),
+            ("他的本科 GPA 是多少？", "scores", "3.5/4.0"),
+            ("他的GPA是多少？", "scores", "3.5/4.0"),
+            ("他雅思多少分？", "scores", "7.0"),
+            ("What was his undergraduate GPA?", "scores", "3.5/4.0"),
+            ("What is his IELTS score?", "scores", "7.0"),
+            ("看看简历", "cv", "六项项目经历"),
+            ("Show me his CV", "cv", "six projects"),
+            ("Tell me about VoiceLetters", "voiceletters", "VoxCPM2"),
+            ("讲讲惠 · 唱片背面", "voiceletters", "另点一次同意"),
+            ("How does the desktop voice companion work?", "voiceletters", "separately"),
         ]
         for msg, topic, fact in cases:
             with self.subTest(msg=msg):
@@ -66,9 +77,21 @@ class TestGuide(unittest.TestCase):
             self.assertIn(guide.ask(msg)["topic"], ("private", "unknown", "boundary:personal"))
         self.assertFalse(voice.mock_calls)
 
+    def test_resume_scores_are_scoped(self):
+        voice = Mock()
+        guide = Guide(search=Mock(), voice=voice)
+        for msg in ("他的杜克 GPA 是多少", "他的雅思口语多少分", "告诉我他的成绩单", "我的 GPA 是多少",
+                    "他的雅思成绩和工资", "What is his Duke GPA?", "他的研究生绩点是多少",
+                    "Show me his transcript", "What is my IELTS score?", "What is his IELTS speaking score?"):
+            with self.subTest(msg=msg):
+                answer = guide.ask(msg, "resume", msg.isascii())
+                self.assertNotIn(answer["topic"], ("scores", "study"))
+                self.assertNotRegex(answer["text"], r"3\.5|7\.0")
+        self.assertFalse(voice.mock_calls)
+
     def test_routes_and_chapters(self):
         self.assertEqual(8, len(PROJECTS))
-        self.assertEqual(42, len(CARDS))
+        self.assertEqual(43, len(CARDS))
         for key, card in CARDS.items():
             self.assertIn(card.route, PAGES)
             self.assertTrue(all(card.text))
@@ -126,7 +149,7 @@ class TestGuide(unittest.TestCase):
                 self.assertEqual(r["topic"], "private")
                 self.assertIn("看不到", r["text"])
         for q in ["生日", "他的家庭住址", "他的成绩怎么样", "他会说几种语言", "他拿过什么奖", "他喜欢的美食",
-                  "这个论文项目赚了多少钱", "What is his salary?", "where does he live?", "His GPA?"]:
+                  "这个论文项目赚了多少钱", "What is his salary?", "where does he live?", "His Duke GPA?"]:
             with self.subTest(q=q):
                 self.assertEqual(guide.ask(q)["topic"], "unknown")
         self.assertFalse(search.mock_calls)
