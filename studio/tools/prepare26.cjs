@@ -7,7 +7,8 @@ const {root,inventory,hash}=require('./package14.cjs');
 const {stage:work}=require('./writer21.cjs');
 const v2=path.resolve(process.env.SKYLARK_WRITER_ROOT||
   path.join(root,'..'));
-const previous=['09e2092572a1','2cab3cda3dd7','32adae171baf','600766b4b211','711b2ef01cae','405a6fea83c1','f0caf6ad61d9','aab4b4cf5888'];
+const released=['09e2092572a1','2cab3cda3dd7','32adae171baf','600766b4b211','711b2ef01cae','405a6fea83c1','f0caf6ad61d9','aab4b4cf5888',
+  '249c879ece4a','af0414d95fe1']; // v34 production and public preview
 
 function publicFile(name,bytes){
   assert(!path.isAbsolute(name)&&!name.includes('..')&&!name.includes('\\'));
@@ -46,7 +47,9 @@ async function prepare(){
   await require('./writer21.cjs').build();
   const modern=inventory();
   const digest=hash(JSON.stringify([...modern].map(([name,data])=>[name,hash(data)])));
-  const prefix='/assets/nocturne-'+digest.slice(0,12)+'/';
+  const current=digest.slice(0,12),prefix='/assets/nocturne-'+current+'/';
+  // A rebuild of a released version must never redirect its own HTML.
+  const previous=released.filter(id=>id!==current);
   assert(!process.env.VITE_SUPABASE_URL&&!process.env.VITE_SUPABASE_PUBLISHABLE_KEY,'Unexpected alternate backend');
   process.chdir(v2);
   const {build}=await import(pathToFileURL(path.join(v2,'node_modules/vite/dist/node/index.js')).href);

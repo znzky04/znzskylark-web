@@ -10,6 +10,7 @@
     "test": "node studio/tools/check-sync21.cjs",
     "lint": "oxlint src",
     "test:ui": "node studio/tools/check26.cjs",
+    "test:navigation": "node studio/tools/check-navigation35.cjs",
     "test:hui": "node studio/tools/check-hui29.cjs --visitors",
     "test:legacy": "node studio/tools/check-sync21.cjs --legacy-only"
   },

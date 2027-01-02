@@ -2,6 +2,8 @@
 
 **当前正式版　[v34.0.0](https://github.com/znzky04/znzskylark-web/releases/tag/v34.0.0)　·　第 34 轮　·　2026 年 12 月 29 日上线**
 
+[第 35 轮源码预览](CHANGELOG.md) 改进了作品返回、简历中英文切换和歌单键盘操作。可在本地运行体验，线上仍为 v34.0.0。
+
 [**进入网站 ↗**](https://znzskylark.150-109-198-209.sslip.io/)　[English](https://znzskylark.150-109-198-209.sslip.io/?lang=en)　[作品选集](https://znzskylark.150-109-198-209.sslip.io/#work)　[简历](https://znzskylark.150-109-198-209.sslip.io/#resume)　[记录空间](https://znzskylark.150-109-198-209.sslip.io/#notes)　[重播开屏](https://znzskylark.150-109-198-209.sslip.io/?splash=1)　[历代个人网站](#历代个人网站)
 
 [![黑胶首页上的站宠惠正在回复访客，左侧为个人简介，右侧是对话折卡](studio/docs/round33/ask-megumi.jpg)](https://znzskylark.150-109-198-209.sslip.io/)
@@ -92,7 +94,12 @@ npm run test:legacy
 
 `test:ui` 检查桌面和手机布局、双语、打印、开屏与旧链接。后两项启动临时服务，在隔离的浏览器中验证留言、配对、草稿同步、发布、置顶和删除。服务端单测可在 [deploy/private-notes](deploy/private-notes/) 目录运行 `python3 -B -m unittest test_server`，Windows 使用 `py -3 -B -m unittest test_server`。
 
-保持 `npm run dev` 的预览运行，在另一个终端执行 `npm run test:hui`，可在四种视口下验证中英文问答、身份边界和清空对话。问答服务的单元测试不需要浏览器，在仓库根目录运行 `python3 -B -m unittest discover -s studio/hui`，Windows 使用 `py -3 -B -m unittest discover -s studio/hui`。模拟接口不会产生真实调用。
+保持 `npm run dev` 的预览运行，在另一个终端依次执行以下两项。
+
+- `npm run test:navigation` 检查中英文、手机和桌面上的后退、前进、简历定位、记录搜索和歌单键盘操作。
+- `npm run test:hui` 在四种视口下验证中英文问答、身份边界和清空对话。
+
+问答服务的单元测试不需要浏览器，在仓库根目录运行 `python3 -B -m unittest discover -s studio/hui`，Windows 使用 `py -3 -B -m unittest discover -s studio/hui`。模拟接口不会产生真实调用。
 
 </details>
 

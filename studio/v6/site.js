@@ -211,7 +211,7 @@
       $('[data-sound-label]',btn).textContent=label;
       btn.setAttribute('aria-label',label);
     }
-    $('[data-listen]').setAttribute('aria-label',action+' '+track.name);
+    $('[data-listen]').setAttribute('aria-label',(music.error?t('重试','Retry'):action)+' '+track.name);
     $('[data-listen]').setAttribute('aria-pressed',String(playing));
     $('[data-length]').textContent=time(track.duration);
     volume.value=Math.round(music.volume*100);
@@ -269,16 +269,50 @@
     frame(t0);
   }
 
+  // popstate already points to the destination. Keep the outgoing entry's
+  // key until we have read its panel, including when traversing forward.
+  const positions=new Map();
+  let entry=null,serial=0;
+  const newEntry=()=>performance.timeOrigin+'-'+(++serial);
+  const atCollection=()=>['#collection','#liner'].includes(location.hash);
+  function savePosition(source){
+    if(!entry)return;
+    const panel=section(current()),button=source||document.activeElement;
+    positions.delete(entry);
+    positions.set(entry,{top:panel.scrollTop,opener:panel.contains(button)?button:null});
+    if(positions.size>64)positions.delete(positions.keys().next().value);
+    entry=null;
+  }
+  function trackPosition(view,record){
+    // The journal and favorites manage their own history and focus.
+    if(view==='notes'||atCollection())return;
+    entry=history.state?.skylarkEntry;
+    if(!entry){
+      entry=newEntry();
+      history.replaceState({...history.state,skylarkEntry:entry},'');
+    }
+    const saved=!record&&positions.get(entry);
+    if(!saved)return;
+    // Chapter scripts finish rebuilding the dates after this callback. Until
+    // then the panel can be shorter and clamp a saved position near the end.
+    const panel=section(view),key=entry;
+    requestAnimationFrame(()=>{
+      if(entry===key)panel.scrollTop=saved.top;
+    });
+    // The biography rebuilds its chapter link on every visit.
+    const opener=saved.opener?.matches('.more')?$('.words .more',panel):saved.opener;
+    if(panel.contains(opener))opener.focus({preventScroll:true});
+  }
   function remember(){
-
     let hash=current();
     if(hash==='detail')hash='work/'+projects[project].slug+'/'+(part+1);
     if(hash==='bio')hash+='/'+(chapter+1);
-    if(location.hash!=='#'+hash)history.pushState(null,'','#'+hash);
+    if(location.hash!=='#'+hash)history.pushState({skylarkEntry:newEntry()},'','#'+hash);
   }
   function enter(view,source,n,j,record=true){
     if(!routes.includes(view)||view==='home')return;
     const previous=current();
+    savePosition(source);
     if(previous==='home')origin=source||bio;
     if(modal.open)modal.close();
     // Returning from Favorites should retain both the reading position and its opener.
@@ -296,6 +330,7 @@
     if(view==='notes')window.nocturneJournal.open(section(view));
     else if(previous==='notes')window.nocturneJournal.close();
     sync();
+    trackPosition(view,record);
   }
   window.skylarkVisit=(slug,source)=>{
     const index=projects.findIndex(p=>p.slug===slug);
@@ -305,6 +340,7 @@
   function leave(record=true){
     if(modal.open)modal.close();
     if(current()==='home')return;
+    savePosition();
     if(current()==='notes')window.nocturneJournal.close();
     hero.style.visibility='';
     body.dataset.page='home';
@@ -315,8 +351,7 @@
     finish(0);sync();
   }
   function restore(){
-    const collection=['#collection','#liner'].includes(location.hash);
-    const hash=collection?history.state?.collection?.from||'#home':location.hash;
+    const hash=atCollection()?history.state?.collection?.from||'#home':location.hash;
     const [view,id,f]=hash.slice(1).split('/');
     const i=projects.findIndex(p=>p.slug===id);
     if(view==='work'&&i!==-1)enter('detail',null,i,['1','2','3'].includes(f)?+f-1:0,false);
@@ -363,7 +398,10 @@
         $('[data-project="'+((i+dir+projects.length)%projects.length)+'"]').focus();break;
       }
       case 'detail':enter('detail',null,project,shift(part));break;
-      case 'sound':music.step(dir);
+      case 'sound':
+        music.step(dir);
+        if(queue.contains(document.activeElement))queue.children[music.index].focus();
+        break;
     }
   }
   window.addEventListener('keydown',e=>{

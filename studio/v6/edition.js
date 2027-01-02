@@ -30,6 +30,30 @@
     find('[data-language]').setAttribute('aria-label','切换为中文');
     for(const [s,label] of Object.entries({'.noc-nav':'Site navigation','.noc-nav [data-go="hui"]':'Meet Megumi','.noc-player':'Tracks','.noc-identity':'About Enze','.noc-right':'About chapters','[data-step="-1"]':'Previous track','[data-step="1"]':'Next track'}))find(s).setAttribute('aria-label',label);
   }
+  // Both editions render the same résumé rows, but the text wraps differently.
+  // Keep the heading nearest the middle of the reading area in the same place.
+  const cvHeadings=()=>Array.from(document.querySelectorAll('.cv-sheet .cv-title,.cv-sheet .cv-side h3'));
+  function readingPlace(){
+    if(document.body.dataset.page!=='resume')return;
+    const panel=find('[data-view=resume]');
+    if(!panel.scrollTop)return;
+    const bounds=panel.getBoundingClientRect();
+    const headings=cvHeadings();
+    let best=Infinity,place;
+    headings.forEach((heading,index)=>{
+      const offset=heading.getBoundingClientRect().top-bounds.top;
+      const distance=Math.abs(offset-bounds.height/2);
+      if(distance<best){best=distance;place={index,offset}}
+    });
+    return place;
+  }
+  async function resumeReading(place){
+    if(!Number.isInteger(place?.index)||!Number.isFinite(place.offset))return;
+    await document.fonts.ready;
+    const panel=find('[data-view=resume]'),heading=cvHeadings()[place.index];
+    if(!heading||document.body.dataset.page!=='resume'||panel.scrollTop)return;
+    panel.scrollTop=heading.getBoundingClientRect().top-panel.getBoundingClientRect().top-place.offset;
+  }
   // Only a language switch hands off playback. A fresh visit always starts paused.
   const key='skylark:handoff';
   document.addEventListener('click',e=>{
@@ -37,7 +61,8 @@
     const audio=window.skylarkAudio, next=new URL(location.href);
     if(en)next.searchParams.delete('lang');else next.searchParams.set('lang','en');
     try{
-      sessionStorage.setItem(key,JSON.stringify({to:next.href,stamp:Date.now(),track:audio.index,at:audio.time,playing:audio.playing,volume:audio.volume,station:find('.journey').dataset.station}));
+      sessionStorage.setItem(key,JSON.stringify({to:next.href,stamp:Date.now(),track:audio.index,at:audio.time,
+        playing:audio.playing,volume:audio.volume,station:find('.journey').dataset.station,reading:readingPlace()}));
     }catch{/* Visiting with storage disabled still supports both languages. */}
     location.replace(next.href);
   });
@@ -52,5 +77,6 @@
     audio.select(state.track,false);
     audio.seek(state.at);
     if(state.playing)audio.toggle();
+    resumeReading(state.reading);
   });
 })();
